@@ -1,4 +1,4 @@
-﻿namespace HydraMenu.features
+﻿namespace SuperSkidMenu.features
 {
 	internal interface IGlobalPlayerToggle
 	{

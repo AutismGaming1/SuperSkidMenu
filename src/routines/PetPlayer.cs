@@ -1,10 +1,10 @@
-﻿using HydraMenu.features;
-using HydraMenu.modules;
-using HydraMenu.network;
+﻿using SuperSkidMenu.features;
+using SuperSkidMenu.modules;
+using SuperSkidMenu.network;
 using InnerNet;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace SuperSkidMenu.routines
 {
 
 	public class PetPlayerRoutine : Routine, IPlayerSpecificToggle
@@ -66,7 +66,7 @@ namespace HydraMenu.routines
 		{
 			if(client.Character != target) return;
 
-			Hydra.notifications.Send("Pet Player", "Pet Player was disabled as the player you were petting left the game.");
+			SuperSkidMenuPlugin.notifications.Send("Pet Player", "Pet Player was disabled as the player you were petting left the game.");
 			Enabled = false;
 		}
 

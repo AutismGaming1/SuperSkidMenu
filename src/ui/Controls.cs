@@ -1,12 +1,12 @@
 ﻿using AmongUs.GameOptions;
-using HydraMenu.assets;
-using HydraMenu.features;
+using SuperSkidMenu.assets;
+using SuperSkidMenu.features;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace HydraMenu.ui
+namespace SuperSkidMenu.ui
 {
 	internal class Controls
 	{
@@ -35,7 +35,95 @@ namespace HydraMenu.ui
 
 		public static void FeatureToggle(IFeature feature, string label)
 		{
-			feature.Enabled = GUILayout.Toggle(feature.Enabled, label);
+			feature.Enabled = Toggle(feature.Enabled, label);
+		}
+
+		// Returns the new value of a toggle row
+		public static bool Toggle(bool value, string label)
+		{
+			return ToggleRow(label, value) ? !value : value;
+		}
+
+		// Draws a full-width toggle row with a switch indicator on the right.
+		// Returns true when the row was clicked.
+		public static bool ToggleRow(string label, bool isOn)
+		{
+			float scale = MainUI.scale;
+			float height = 27f * scale;
+			Rect rect = GUILayoutUtility.GetRect(1f, height, GUILayout.ExpandWidth(true), GUILayout.Height(height));
+
+			Event currentEvent = Event.current;
+			bool hover = currentEvent != null && rect.Contains(currentEvent.mousePosition);
+
+			bool clicked = GUI.Button(rect, GUIContent.none, Styles.Plain);
+
+			GUIStyle background = isOn
+				? (hover ? Styles.ToggleRowOnHover : Styles.ToggleRowOn)
+				: (hover ? Styles.ToggleRowOffHover : Styles.ToggleRowOff);
+			GUI.Box(rect, GUIContent.none, background);
+
+			float pillWidth = 36f * scale;
+			float pillHeight = 17f * scale;
+			float padding = 11f * scale;
+
+			Rect labelRect = new Rect(rect.x + padding, rect.y, rect.width - pillWidth - padding * 2f - 8f * scale, rect.height);
+			GUI.Label(labelRect, label, isOn ? Styles.ToggleLabelOn : Styles.ToggleLabelOff);
+
+			Rect pillRect = new Rect(rect.xMax - pillWidth - 9f * scale, rect.y + (rect.height - pillHeight) * 0.5f, pillWidth, pillHeight);
+			GUI.Label(pillRect, isOn ? "ON" : "OFF", isOn ? Styles.TogglePillOn : Styles.TogglePillOff);
+
+			GUILayout.Space(3f * scale);
+			return clicked;
+		}
+
+		public static bool PrimaryButton(string label, params GUILayoutOption[] options)
+		{
+			return GUILayout.Button(label, Styles.PrimaryButton, options);
+		}
+
+		public static void BeginCard(string title = null, string subtitle = null)
+		{
+			float scale = MainUI.scale;
+			GUILayout.BeginVertical(Styles.Card);
+
+			if(!string.IsNullOrEmpty(title))
+			{
+				GUILayout.BeginHorizontal();
+				GUILayout.Box(GUIContent.none, Styles.AccentBar, GUILayout.Width(4f * scale), GUILayout.Height(18f * scale));
+				GUILayout.Space(8f * scale);
+				GUILayout.Label(title, Styles.CardTitle, GUILayout.Height(20f * scale));
+				GUILayout.EndHorizontal();
+			}
+
+			if(!string.IsNullOrEmpty(subtitle))
+			{
+				GUILayout.Space(3f * scale);
+				GUILayout.Label(subtitle, Styles.CardSubtitle);
+			}
+
+			if(!string.IsNullOrEmpty(title) || !string.IsNullOrEmpty(subtitle))
+			{
+				GUILayout.Space(8f * scale);
+			}
+		}
+
+		public static void EndCard()
+		{
+			GUILayout.EndVertical();
+		}
+
+		public static void Subheader(string text)
+		{
+			GUILayout.Space(8f * MainUI.scale);
+			GUILayout.Label(text, Styles.Subheader);
+			GUILayout.Space(2f * MainUI.scale);
+		}
+
+		public static void Divider()
+		{
+			GUILayout.Space(5f * MainUI.scale);
+			GUILayout.Box(GUIContent.none, Styles.Divider, GUILayout.ExpandWidth(true), GUILayout.Height(1f));
+			GUILayout.Space(5f * MainUI.scale);
 		}
 
 		private static string focusedTextInput = null;
@@ -61,7 +149,7 @@ namespace HydraMenu.ui
 			bool focused = focusedTextInput == id;
 
 			string displayText = focused ? text.Insert(caret, "|") : text;
-			GUILayout.Box(displayText, focused ? Styles.TextInputFocused : Styles.TextInput, GUILayout.ExpandWidth(true), GUILayout.Height(22 * MainUI.scale));
+			GUILayout.Box(displayText, focused ? Styles.TextInputFocused : Styles.TextInput, GUILayout.ExpandWidth(true), GUILayout.Height(28 * MainUI.scale));
 
 			Rect fieldRect = GUILayoutUtility.GetLastRect();
 			Event currentEvent = Event.current;
@@ -219,21 +307,9 @@ namespace HydraMenu.ui
 
 		public static void PlayerSpecificToggle(string label, IPlayerSpecificToggle feature, PlayerControl selectedPlayer)
 		{
-			GUIStyle toggle = new GUIStyle(GUI.skin.toggle);
-			// We do not want the toggle to appear as enabled if selectedPlayer and currentPlayer are both null
 			bool isCurrentSelection = selectedPlayer != null && selectedPlayer == feature.GetTarget();
 
-			if(isCurrentSelection)
-			{
-				toggle.normal = toggle.onNormal;
-				toggle.active = toggle.onActive;
-				toggle.hover = toggle.onHover;
-			}
-
-			// The GUILayout::Toggle function always returns the current state of the toggle
-			// It is possible to determine when the toggle is changed, however it requires messy hacks involving getters and setters
-			// Using a GUILayout.Button disguised as a toggle that triggers only when the button is pressed is more practical here
-			if(GUILayout.Button(label, toggle))
+			if(ToggleRow(label, isCurrentSelection))
 			{
 				feature.SetTarget(isCurrentSelection ? null : selectedPlayer);
 			}
@@ -241,20 +317,9 @@ namespace HydraMenu.ui
 
 		public static void PlayerSpecificToggle(string label, IMultiPlayerSpecificToggle feature, PlayerControl selectedPlayer)
 		{
-			GUIStyle toggle = new GUIStyle(GUI.skin.toggle);
 			bool isSelected = selectedPlayer != null && feature.IsTarget(selectedPlayer);
 
-			if(isSelected)
-			{
-				toggle.normal = toggle.onNormal;
-				toggle.active = toggle.onActive;
-				toggle.hover = toggle.onHover;
-			}
-
-			// The GUILayout::Toggle function always returns the current state of the toggle
-			// It is possible to determine when the toggle is changed, however it requires messy hacks involving getters and setters
-			// Using a GUILayout.Button disguised as a toggle that triggers only when the button is pressed is more practical here
-			if(GUILayout.Button(label, toggle) && selectedPlayer != null)
+			if(ToggleRow(label, isSelected) && selectedPlayer != null)
 			{
 				if(!isSelected)
 				{
@@ -269,17 +334,9 @@ namespace HydraMenu.ui
 
 		public static void GlobalPlayerSpecificToggle(string label, IGlobalPlayerToggle feature)
 		{
-			GUIStyle toggle = new GUIStyle(GUI.skin.toggle);
 			bool enabled = feature.IsGlobal();
 
-			if(enabled)
-			{
-				toggle.normal = toggle.onNormal;
-				toggle.active = toggle.onActive;
-				toggle.hover = toggle.onHover;
-			}
-
-			if(GUILayout.Button(label, toggle))
+			if(ToggleRow(label, enabled))
 			{
 				feature.SetGlobal(!enabled);
 			}

@@ -1,6 +1,6 @@
 ﻿using Hazel;
 
-namespace HydraMenu.anticheat.rpc
+namespace SuperSkidMenu.anticheat.rpc
 {
 	internal class PlayAnimation : RpcCheck
 	{

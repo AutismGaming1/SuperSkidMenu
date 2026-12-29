@@ -1,9 +1,9 @@
-﻿using HydraMenu.features;
-using HydraMenu.modules;
+﻿using SuperSkidMenu.features;
+using SuperSkidMenu.modules;
 using InnerNet;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace SuperSkidMenu.routines
 {
 	public class PlayerFollowerRoutine : Routine, IPlayerSpecificToggle
 	{
@@ -19,7 +19,7 @@ namespace HydraMenu.routines
 			float distance = Vector3.Distance(target.transform.position, PlayerControl.LocalPlayer.transform.position);
 			if(distance > 2)
 			{
-				Hydra.Log.LogInfo($"We drifted too far away from the player we are following, teleporting back to course. Distance: {distance}");
+				SuperSkidMenuPlugin.Log.LogInfo($"We drifted too far away from the player we are following, teleporting back to course. Distance: {distance}");
 				Teleporter.TeleportTo(target.transform.position);
 			}
 			*/
@@ -43,7 +43,7 @@ namespace HydraMenu.routines
 		{
 			if(client.Character != target) return;
 
-			Hydra.notifications.Send("Follow Player", "Follow Player was disabled as the player you were following left the game.");
+			SuperSkidMenuPlugin.notifications.Send("Follow Player", "Follow Player was disabled as the player you were following left the game.");
 			Enabled = false;
 		}
 

@@ -1,34 +1,31 @@
-﻿using HydraMenu.anticheat;
+﻿using SuperSkidMenu.anticheat;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal class AnticheatSection : Section
 	{
-		public AnticheatSection() : base("Anticheat") { }
+		public AnticheatSection() : base("Anticheat", "Detect and punish cheaters in your lobbies.") { }
 
 		public override void Render()
 		{
-			Anticheat.Enabled = GUILayout.Toggle(Anticheat.Enabled, "Enable Hydra Anticheat");
+			Controls.Subheader("Detection");
+			Anticheat.Enabled = Controls.Toggle(Anticheat.Enabled, "Enable SuperSkidMenu Anticheat");
+			Anticheat.CheckSpoofedPlatforms = Controls.Toggle(Anticheat.CheckSpoofedPlatforms, "Flag Spoofed Platform Data");
 
-			Anticheat.CheckSpoofedPlatforms = GUILayout.Toggle(Anticheat.CheckSpoofedPlatforms, "Flag Spoofed Platform Data");
-
-			GUILayout.Space(5);
+			Controls.Subheader("Checked RPCs");
 			GUILayout.Label("RPCs that should be checked by the anticheat:");
 			foreach((RpcCalls rpcCall, RpcCheck handler) in Anticheat.RpcHandlers)
 			{
 				Controls.FeatureToggle(handler, $"{rpcCall}");
 			}
 
-			GUILayout.Space(5);
-			GUILayout.Label("When a cheater is detected:");
-			Anticheat.sendNotification = GUILayout.Toggle(Anticheat.sendNotification, "Send notification");
-			Anticheat.discardRpc = GUILayout.Toggle(Anticheat.discardRpc, "Discard RPC");
+			Controls.Subheader("When a cheater is detected");
+			Anticheat.sendNotification = Controls.Toggle(Anticheat.sendNotification, "Send notification");
+			Anticheat.discardRpc = Controls.Toggle(Anticheat.discardRpc, "Discard RPC");
 
-			GUILayout.BeginHorizontal();
 			GUILayout.Label($"Punish the player with: {Anticheat.punishment}");
 			Anticheat.punishment = (Anticheat.Punishments)GUILayout.HorizontalSlider((float)Anticheat.punishment, 0, 3);
-			GUILayout.EndHorizontal();
 		}
 	}
 }

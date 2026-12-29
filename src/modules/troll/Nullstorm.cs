@@ -2,7 +2,7 @@
 using Hazel;
 using InnerNet;
 
-namespace HydraMenu.modules.troll
+namespace SuperSkidMenu.modules.troll
 {
 	// Ported from Nocturne's Nullstorm
 	// Sends raw SendChat RPCs with oversized messages directly to every other player in the lobby
@@ -19,7 +19,7 @@ namespace HydraMenu.modules.troll
 			PlayerControl me = PlayerControl.LocalPlayer;
 			if(net == null || me == null || me.Data == null || net.GameId == 0)
 			{
-				Hydra.notifications.Send("Nullstorm", "You must be in a game for this feature to work.");
+				SuperSkidMenuPlugin.notifications.Send("Nullstorm", "You must be in a game for this feature to work.");
 				return;
 			}
 
@@ -39,11 +39,11 @@ namespace HydraMenu.modules.troll
 
 			if(hits > 0)
 			{
-				Hydra.notifications.Send("Nullstorm", $"Stormed {hits} players.", 5);
+				SuperSkidMenuPlugin.notifications.Send("Nullstorm", $"Stormed {hits} players.", 5);
 			}
 			else
 			{
-				Hydra.notifications.Send("Nullstorm", "There are no other players in the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Nullstorm", "There are no other players in the lobby.");
 			}
 		}
 

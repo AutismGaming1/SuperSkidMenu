@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
-using HydraMenu.network;
+using SuperSkidMenu.network;
 
-namespace HydraMenu.modules.roles
+namespace SuperSkidMenu.modules.roles
 {
 	internal class NoKillChecks : Module
 	{

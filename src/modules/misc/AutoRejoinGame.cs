@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.misc
+namespace SuperSkidMenu.modules.misc
 {
 	internal class AutoRejoinGame : Module
 	{

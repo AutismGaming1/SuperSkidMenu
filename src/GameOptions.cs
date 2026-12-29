@@ -1,9 +1,9 @@
 ﻿using AmongUs.GameOptions;
 using Hazel;
-using HydraMenu.modules;
-using HydraMenu.network;
+using SuperSkidMenu.modules;
+using SuperSkidMenu.network;
 
-namespace HydraMenu
+namespace SuperSkidMenu
 {
 	internal class GameOptions
 	{
@@ -52,14 +52,14 @@ namespace HydraMenu
 			{
 				GameLogicComponent component = GameManager.Instance.LogicComponents[i];
 
-				Hydra.Log.LogMessage($"Found component {component.GetType()} at index {i}");
+				SuperSkidMenuPlugin.Log.LogMessage($"Found component {component.GetType()} at index {i}");
 				if(component.GetType() != typeof(LogicOptions)) continue;
 
 				logicIndex = i;
 				break;
 			}
 
-			Hydra.Log.LogMessage($"Found LogicOptions at index {logicIndex}");
+			SuperSkidMenuPlugin.Log.LogMessage($"Found LogicOptions at index {logicIndex}");
 			return logicIndex;
 		}
 	}

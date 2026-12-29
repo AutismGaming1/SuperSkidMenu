@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.visuals
+namespace SuperSkidMenu.modules.visuals
 {
 	internal class SkipShhhAnimation : Module
 	{

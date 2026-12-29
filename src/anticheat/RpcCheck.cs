@@ -1,8 +1,8 @@
 ﻿using Hazel;
-using HydraMenu.features;
+using SuperSkidMenu.features;
 using System;
 
-namespace HydraMenu.anticheat
+namespace SuperSkidMenu.anticheat
 {
 	internal abstract class RpcCheck : IFeature
 	{

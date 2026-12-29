@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.protections
+namespace SuperSkidMenu.modules.protections
 {
 	internal class BlockUnauthorizedUpdates : Module
 	{

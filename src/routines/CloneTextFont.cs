@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace SuperSkidMenu.routines
 {
 	// Small 5x7 bitmap font used to lay clones out in the shape of text.
 	// Supports Latin letters, Russian Cyrillic letters (including Ё/Й/Щ/Ъ/Ы/Ь/Э/Ю/Я),

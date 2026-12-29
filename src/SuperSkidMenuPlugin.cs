@@ -2,18 +2,18 @@
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
-using HydraMenu.assets;
-using HydraMenu.modules;
-using HydraMenu.routines;
-using HydraMenu.ui;
+using SuperSkidMenu.assets;
+using SuperSkidMenu.modules;
+using SuperSkidMenu.routines;
+using SuperSkidMenu.ui;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu;
+namespace SuperSkidMenu;
 
-[BepInPlugin("com.mrd.hydramenu", "Hydra", "2.3.0.0")]
+[BepInPlugin("com.autismgaming.superskidmenu", "SuperSkidMenu", "2.4.0.0")]
 [BepInProcess("Among Us.exe")]
-internal class Hydra : BasePlugin
+internal class SuperSkidMenuPlugin : BasePlugin
 {
 	internal static new ManualLogSource Log;
 	private static readonly Harmony harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
@@ -39,7 +39,7 @@ internal class Hydra : BasePlugin
 		}
 		catch
 		{
-			notifications.Send("Fatal Error", "Harmony patches failed to load, you are likely using an unsupported version. Check https://github.com/MrDiamond64/Hydra for more information.", 9999);
+			notifications.Send("Fatal Error", "Harmony patches failed to load, you are likely using an unsupported version. Check https://github.com/AutismGaming1/SuperSkidMenu for more information.", 9999);
 			throw;
 		}
 
@@ -59,11 +59,11 @@ internal class Hydra : BasePlugin
 		System.Collections.Generic.List<System.Type> allTypes = new System.Collections.Generic.List<System.Type>();
 		try
 		{
-			allTypes.AddRange(typeof(Hydra).Assembly.GetTypes());
+			allTypes.AddRange(typeof(SuperSkidMenuPlugin).Assembly.GetTypes());
 		}
 		catch(System.Reflection.ReflectionTypeLoadException e)
 		{
-			Log.LogError($"Some Hydra types failed to load on this platform: {e.Message}");
+			Log.LogError($"Some SuperSkidMenu types failed to load on this platform: {e.Message}");
 			foreach(System.Type loadedType in e.Types)
 			{
 				if(loadedType != null) allTypes.Add(loadedType);

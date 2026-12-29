@@ -2,82 +2,87 @@
 using System.Diagnostics;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal class MenuSection : Section
 	{
-		public MenuSection() : base("Menu") { }
+		public MenuSection() : base("Menu", "Appearance, configs and plugin controls.") { }
 
 		private byte configIndex = 0;
 
 		public override void Render()
 		{
-			// GUILayout.Label($"Texture 2D memory usage: {Texture2D.currentTextureMemory}");
-			Hydra.notifications.DisableNotifications = GUILayout.Toggle(Hydra.notifications.DisableNotifications, "Disable Notifications");
+			Controls.BeginCard("Appearance", "Tune the look of SuperSkidMenu. Theme changes apply immediately.");
+			SuperSkidMenuPlugin.notifications.DisableNotifications = Controls.Toggle(SuperSkidMenuPlugin.notifications.DisableNotifications, "Disable Notifications");
 
-			GUILayout.Label($"Primary Color: {Styles.primaryColor}");
+			GUILayout.Label($"Accent Color: {Styles.primaryColor}");
 			Styles.primaryColor = (Styles.UIColors)GUILayout.HorizontalSlider((float)Styles.primaryColor, 0, Styles.ColorValues.Count - 1);
 
-			GUILayout.Label($"Menu Opacity: {Styles.menuOpacity * 100:F0}%");
-			Styles.menuOpacity = (float)Math.Round(GUILayout.HorizontalSlider(Styles.menuOpacity, 0, 1), 4);
+			GUILayout.Label($"Window Opacity: {Styles.menuOpacity * 100:F0}%");
+			Styles.menuOpacity = (float)Math.Round(GUILayout.HorizontalSlider(Styles.menuOpacity, 0.35f, 1f), 2);
 
 			GUILayout.Label($"UI Scale: {MainUI.scale:F2}x");
 			MainUI.scale = (float)Math.Round(GUILayout.HorizontalSlider(MainUI.scale, 0.5f, 2.0f), 2);
 
+			GUILayout.BeginHorizontal();
 			if(GUILayout.Button("Apply Changes"))
 			{
 				Styles.ClearCache();
 			}
 
-			if(GUILayout.Button("Eject"))
+			if(GUILayout.Button("Eject Menu"))
 			{
-				Hydra.Eject();
+				SuperSkidMenuPlugin.Eject();
+				return;
 			}
+			GUILayout.EndHorizontal();
+			Controls.EndCard();
 
-			GUILayout.Space(5);
-			GUILayout.Label($"Config:\nCurrent Config: {Hydra.config.currentConfig}");
+			Controls.BeginCard("Configs", $"Current config: {SuperSkidMenuPlugin.config.currentConfig}");
+			configIndex = (byte)Math.Clamp((int)configIndex, 0, Math.Max(0, SuperSkidMenuPlugin.config.configList.Count - 1));
 
-			GUILayout.Label($"Selected Config: {Hydra.config.configList[configIndex]}");
-			configIndex = (byte)GUILayout.HorizontalSlider(configIndex, 0, Hydra.config.configList.Count - 1);
+			GUILayout.Label($"Selected Config: {SuperSkidMenuPlugin.config.configList[configIndex]}");
+			configIndex = (byte)GUILayout.HorizontalSlider(configIndex, 0, SuperSkidMenuPlugin.config.configList.Count - 1);
 
 			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Save"))
+			if(Controls.PrimaryButton("Save"))
 			{
-				Hydra.config.SaveConfig(Hydra.config.configList[configIndex]);
+				SuperSkidMenuPlugin.config.SaveConfig(SuperSkidMenuPlugin.config.configList[configIndex]);
 			}
 
 			if(GUILayout.Button("Load"))
 			{
-				Hydra.config.LoadConfig(Hydra.config.configList[configIndex]);
+				SuperSkidMenuPlugin.config.LoadConfig(SuperSkidMenuPlugin.config.configList[configIndex]);
 			}
 			GUILayout.EndHorizontal();
 
 			GUILayout.BeginHorizontal();
 			if(GUILayout.Button("New Config"))
 			{
-				string configName = Hydra.config.GetUnusedConfigName();
-				// I doubt anyone will actually have 255 configs with the pattern of "Hydra [1-255]", but just in case...
+				string configName = SuperSkidMenuPlugin.config.GetUnusedConfigName();
+				// I doubt anyone will actually have 255 configs with the pattern of "SuperSkidMenu [1-255]", but just in case...
 				if(configName == null)
 				{
-					Hydra.notifications.Send("Config", "Failed to find an unused config name.");
+					SuperSkidMenuPlugin.notifications.Send("Config", "Failed to find an unused config name.");
 					return;
 				}
 
-				Hydra.config.CreateNewConfig(configName);
+				SuperSkidMenuPlugin.config.CreateNewConfig(configName);
 			}
 
 			if(GUILayout.Button("Open Config Folder"))
 			{
 				if(MainUI.MobilePlatform)
 				{
-					Hydra.notifications.Send("Config", $"Configs are stored in {Hydra.config.CONFIG_PATH}");
+					SuperSkidMenuPlugin.notifications.Send("Config", $"Configs are stored in {SuperSkidMenuPlugin.config.CONFIG_PATH}");
 				}
 				else
 				{
-					Process.Start("explorer.exe", Hydra.config.CONFIG_PATH);
+					Process.Start("explorer.exe", SuperSkidMenuPlugin.config.CONFIG_PATH);
 				}
 			}
 			GUILayout.EndHorizontal();
+			Controls.EndCard();
 		}
 	}
 }

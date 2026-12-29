@@ -1,21 +1,20 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
-using HydraMenu.assets;
-using HydraMenu.modules;
-using HydraMenu.modules.troll;
-using HydraMenu.network;
+using SuperSkidMenu.assets;
+using SuperSkidMenu.modules;
+using SuperSkidMenu.modules.troll;
+using SuperSkidMenu.network;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal class TrollSection : Section
 	{
-		public TrollSection() : base("Troll") { }
+		public TrollSection() : base("Troll", "Chaos features for private lobbies with friends.") { }
 
 		private int selectedVent = 0;
-		private string cloneText = "";
 		private readonly System.Random rnd = new System.Random();
 
 		public override void Render()
@@ -24,64 +23,23 @@ namespace HydraMenu.ui.sections
 
 			if(PlayerControl.LocalPlayer == null)
 			{
-				GUILayout.Label("You are not currently in a game, these options will not work.");
+				GUILayout.Label("You are not currently in a game, these options will not work.", Styles.LabelMuted);
 			}
-
-			GUILayout.Space(5);
-			GUILayout.Label("Self Clones:" + (PlayerControl.LocalPlayer != null && AmongUsClient.Instance != null && !AmongUsClient.Instance.AmHost ? "\n(You must be the host of the lobby)" : ""));
-			GUILayout.Label($"Clones to spawn: {Hydra.routines.playerClones.SpawnCount}");
-			Hydra.routines.playerClones.SpawnCount = Mathf.RoundToInt(GUILayout.HorizontalSlider(Hydra.routines.playerClones.SpawnCount, 1, HydraMenu.routines.PlayerClonesRoutine.MaxClones));
-
-			int activeClones = Hydra.routines.playerClones.GetCloneCount();
-			int pendingClones = Hydra.routines.playerClones.GetPendingCount();
-			string cloneStatus = $"Active clones: {activeClones}";
-			if(pendingClones > 0)
-			{
-				cloneStatus += Hydra.routines.playerClones.IsRemovingClones()
-					? $" (clearing old clones, then spawning {pendingClones})"
-					: $" (spawning {pendingClones} more...)";
-			}
-			else if(Hydra.routines.playerClones.IsRemovingClones())
-			{
-				cloneStatus += " (clearing...)";
-			}
-			GUILayout.Label(cloneStatus);
-
-			GUILayout.BeginHorizontal();
-			if(GUILayout.Button("Spawn Clones"))
-			{
-				Hydra.routines.playerClones.SpawnClones(Hydra.routines.playerClones.SpawnCount);
-			}
-
-			if(GUILayout.Button("Clear Clones"))
-			{
-				Hydra.routines.playerClones.ClearClones();
-			}
-			GUILayout.EndHorizontal();
-
-			GUILayout.Label("Text from clones (supports Cyrillic):");
-			GUILayout.BeginHorizontal();
-			cloneText = Controls.TextInput("selfCloneText", cloneText, 24);
-			if(GUILayout.Button("Spawn Text", GUILayout.Width(100 * MainUI.scale)))
-			{
-				Hydra.routines.playerClones.SpawnText(cloneText);
-			}
-			GUILayout.EndHorizontal();
 
 			Controls.FeatureToggle(ModuleManager.blackout, "Blackout");
 			Controls.FeatureToggle(ModuleManager.crashLobby, "Queue Lobby Crash");
 			Controls.PlayerSpecificToggle("Auto Report Bodies", ModuleManager.autoReportBodies, PlayerControl.LocalPlayer);
-			Controls.FeatureToggle(Hydra.routines.autoTriggerSpores, "Auto Trigger Spores");
+			Controls.FeatureToggle(SuperSkidMenuPlugin.routines.autoTriggerSpores, "Auto Trigger Spores");
 			Controls.FeatureToggle(ModuleManager.disableCameras, "Disable Security Cameras");
 			Controls.FeatureToggle(ModuleManager.disableCloseDoors, "Disable Close Doors");
 			Controls.FeatureToggle(ModuleManager.disableSabotages, "Disable Sabotages");
 			Controls.FeatureToggle(ModuleManager.disableVents, "Disable Vents");
-			Controls.FeatureToggle(Hydra.routines.glitterBomb, "Glitterbomb");
+			Controls.FeatureToggle(SuperSkidMenuPlugin.routines.glitterBomb, "Glitterbomb");
 
 			if(!hasAnticheat)
 			{
-				Controls.FeatureToggle(Hydra.routines.spamInfluencerCues, "Spam Influencer Cues");
-				Controls.GlobalPlayerSpecificToggle("Zipline Spammer", Hydra.routines.ziplineSpammer);
+				Controls.FeatureToggle(SuperSkidMenuPlugin.routines.spamInfluencerCues, "Spam Influencer Cues");
+				Controls.GlobalPlayerSpecificToggle("Zipline Spammer", SuperSkidMenuPlugin.routines.ziplineSpammer);
 
 				GUILayout.BeginHorizontal();
 				if(GUILayout.Button("Randomize Start Timer"))
@@ -142,9 +100,8 @@ namespace HydraMenu.ui.sections
 
 			SortedList<int, string> vents = MapAssets.GetVents();
 
-			GUILayout.Space(5);
-			GUILayout.Label("Vent Teleport:");
-			Controls.GlobalPlayerSpecificToggle("Teleport Flooder", Hydra.routines.teleportSpammer);
+			Controls.Subheader("Vent Teleport");
+			Controls.GlobalPlayerSpecificToggle("Teleport Flooder", SuperSkidMenuPlugin.routines.teleportSpammer);
 
 			GUILayout.Label($"Teleport everyone to vent: {vents.GetValueOrDefault(selectedVent, "N/A")}");
 			selectedVent = Controls.HorizontalVentSlider(vents, selectedVent);
@@ -169,20 +126,18 @@ namespace HydraMenu.ui.sections
 				}
 			}
 
-			GUILayout.Space(5);
 			// Automatically close and open all doors at a set interval
-			GUILayout.Label("Door Troller:");
-			Controls.FeatureToggle(Hydra.routines.doorTroller, "Enabled");
+			Controls.Subheader("Door Troller");
+			Controls.FeatureToggle(SuperSkidMenuPlugin.routines.doorTroller, "Enabled");
 
-			GUILayout.Label($"Lock and Unlock Delay: {Hydra.routines.doorTroller.LockAndUnlockDelay:F2}s");
-			Hydra.routines.doorTroller.LockAndUnlockDelay = GUILayout.HorizontalSlider(Hydra.routines.doorTroller.LockAndUnlockDelay, 0.1f, 2.0f);
+			GUILayout.Label($"Lock and Unlock Delay: {SuperSkidMenuPlugin.routines.doorTroller.LockAndUnlockDelay:F2}s");
+			SuperSkidMenuPlugin.routines.doorTroller.LockAndUnlockDelay = GUILayout.HorizontalSlider(SuperSkidMenuPlugin.routines.doorTroller.LockAndUnlockDelay, 0.1f, 2.0f);
 
-			GUILayout.Space(5);
-			GUILayout.Label("Auto Expose Impostors:");
+			Controls.Subheader("Auto Expose Impostors");
 			Controls.FeatureToggle(ModuleManager.autoExposeImpostors, "Enabled");
-			ModuleManager.autoExposeImpostors.ExposeOnMurder = GUILayout.Toggle(ModuleManager.autoExposeImpostors.ExposeOnMurder, "Expose On Murder");
-			ModuleManager.autoExposeImpostors.ExposeOnShapeshift = GUILayout.Toggle(ModuleManager.autoExposeImpostors.ExposeOnShapeshift, "Expose On Shapeshift");
-			ModuleManager.autoExposeImpostors.ExposeOnPhantom = GUILayout.Toggle(ModuleManager.autoExposeImpostors.ExposeOnPhantom, "Expose On Phantom");
+			ModuleManager.autoExposeImpostors.ExposeOnMurder = Controls.Toggle(ModuleManager.autoExposeImpostors.ExposeOnMurder, "Expose On Murder");
+			ModuleManager.autoExposeImpostors.ExposeOnShapeshift = Controls.Toggle(ModuleManager.autoExposeImpostors.ExposeOnShapeshift, "Expose On Shapeshift");
+			ModuleManager.autoExposeImpostors.ExposeOnPhantom = Controls.Toggle(ModuleManager.autoExposeImpostors.ExposeOnPhantom, "Expose On Phantom");
 		}
 
 		private void VotekickAll()
@@ -212,7 +167,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(Utilities.GetCurrentMap() != MapNames.Fungle)
 			{
-				Hydra.notifications.Send("Trigger Spores", "This option only works on the Fungle map.");
+				SuperSkidMenuPlugin.notifications.Send("Trigger Spores", "This option only works on the Fungle map.");
 				return;
 			}
 
@@ -227,7 +182,7 @@ namespace HydraMenu.ui.sections
 
 			batch.FinishBatch();
 
-			Hydra.notifications.Send("Trigger Spores", "All spores have been triggered.", 5);
+			SuperSkidMenuPlugin.notifications.Send("Trigger Spores", "All spores have been triggered.", 5);
 		}
 
 		// In Hide and Seek, completing a task will reduce the HnS hide timer depending on the length of the task (short, common, or long)
@@ -237,7 +192,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(!GameManager.Instance.IsHideAndSeek())
 			{
-				Hydra.notifications.Send("Deplete HnS Timer", "This feature can only be used in Hide and Seek.");
+				SuperSkidMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature can only be used in Hide and Seek.");
 				yield break;
 			}
 
@@ -252,7 +207,7 @@ namespace HydraMenu.ui.sections
 
 			if(gameFlow.IsFinalCountdown)
 			{
-				Hydra.notifications.Send("Deplete HnS Timer", "This feature cannot be used during the final hide time.");
+				SuperSkidMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature cannot be used during the final hide time.");
 				yield break;
 			}
 
@@ -262,7 +217,7 @@ namespace HydraMenu.ui.sections
 				NormalPlayerTask normalTask = task.TryCast<NormalPlayerTask>();
 				if(normalTask == null) continue;
 
-				Hydra.Log.LogMessage($"Found applicable task {normalTask.TaskType}, task length of {normalTask.Length}");
+				SuperSkidMenuPlugin.Log.LogMessage($"Found applicable task {normalTask.TaskType}, task length of {normalTask.Length}");
 				applicableTask = normalTask;
 
 				if(normalTask.Length == NormalPlayerTask.TaskLength.Long) break;
@@ -270,7 +225,7 @@ namespace HydraMenu.ui.sections
 
 			if(applicableTask == null)
 			{
-				Hydra.notifications.Send("Deplete HnS Timer", "This feature requires you to have at least one task.");
+				SuperSkidMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature requires you to have at least one task.");
 				yield break;
 			}
 
@@ -294,7 +249,7 @@ namespace HydraMenu.ui.sections
 
 			int requiredCompletions = (int)Math.Ceiling(gameFlow.currentHideTime / completeDeduction);
 
-			Hydra.Log.LogInfo($"Current escape time is {gameFlow.currentHideTime} and each task completion reduces the timer by {completeDeduction}s. We need to send the CompleteTask RPC {requiredCompletions} times to deplete the HnS timer.");
+			SuperSkidMenuPlugin.Log.LogInfo($"Current escape time is {gameFlow.currentHideTime} and each task completion reduces the timer by {completeDeduction}s. We need to send the CompleteTask RPC {requiredCompletions} times to deplete the HnS timer.");
 
 			BatchedMessage batch = new BatchedMessage();
 

@@ -1,4 +1,4 @@
-﻿namespace HydraMenu.modules.troll
+﻿namespace SuperSkidMenu.modules.troll
 {
 	internal class CrashLobby : Module
 	{
@@ -7,7 +7,7 @@
 		private void OnGameStart()
 		{
 			PlayerControl.LocalPlayer.CmdReportDeadBody(null);
-			Hydra.notifications.Send("Lobby Crasher", "The lobby has been crashed.");
+			SuperSkidMenuPlugin.notifications.Send("Lobby Crasher", "The lobby has been crashed.");
 			Enabled = false;
 		}
 
@@ -15,7 +15,7 @@
 		{
 			EventCoordinator.OnGameStart += OnGameStart;
 
-			Hydra.notifications.Send("Lobby Crasher", "Crash Lobby has been enabled. This will crash the lobby as soon as the game starts.");
+			SuperSkidMenuPlugin.notifications.Send("Lobby Crasher", "Crash Lobby has been enabled. This will crash the lobby as soon as the game starts.");
 		}
 
 		protected override void OnDisable()

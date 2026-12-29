@@ -1,8 +1,9 @@
-﻿using HydraMenu.ui.sections;
+﻿using InnerNet;
+using SuperSkidMenu.ui.sections;
 using System;
 using UnityEngine;
 
-namespace HydraMenu.ui
+namespace SuperSkidMenu.ui
 {
 	public class MainUI : MonoBehaviour
 	{
@@ -25,16 +26,17 @@ namespace HydraMenu.ui
 		private bool isDragging = false;
 		private Vector2 mouseDelta = new Vector2();
 
-		public static Vector2 windowPosition = new Vector2(250, 100);
+		public static Vector2 windowPosition = new Vector2(240, 90);
+
 		public static Vector2 WindowSize
 		{
-			get { return new Vector2(500, 470) * scale; }
+			get { return new Vector2(780, 560) * scale; }
 		}
 
 		// UI Header
 		public static Vector2 HeaderSize
 		{
-			get { return new Vector2(WindowSize.x, 20 * scale); }
+			get { return new Vector2(WindowSize.x, 64 * scale); }
 		}
 
 		public static Vector2 HeaderPosition
@@ -42,35 +44,99 @@ namespace HydraMenu.ui
 			get { return new Vector2(windowPosition.x, windowPosition.y); }
 		}
 
-		// UI Section Pane
-		private readonly Section[] sections = { new GeneralSection(), new SelfSection(), new TrollSection(), new SabotageSection(), new HostSection(), new RolesSection(), new PlayersSection(), new MovementSection(), new VisualSection(), new ProtectionsSection(), new AnticheatSection(), new SpooferSection(), new MenuSection() };
-		public byte activeTab = 0;
+		// UI Footer
+		public static Vector2 FooterSize
+		{
+			get { return new Vector2(WindowSize.x, 28 * scale); }
+		}
 
+		public static Vector2 FooterPosition
+		{
+			get { return new Vector2(windowPosition.x, windowPosition.y + WindowSize.y - FooterSize.y); }
+		}
+
+		// Sidebar
+		public static float SidebarMargin
+		{
+			get { return 12 * scale; }
+		}
+
+		public static float SidebarWidth
+		{
+			get { return 152 * scale; }
+		}
+
+		public static Vector2 SidebarPosition
+		{
+			get { return new Vector2(windowPosition.x + SidebarMargin, HeaderPosition.y + HeaderSize.y + 2 * scale); }
+		}
+
+		public static Vector2 SidebarSize
+		{
+			get { return new Vector2(SidebarWidth, WindowSize.y - HeaderSize.y - FooterSize.y - 4 * scale); }
+		}
+
+		// Feature pane (right side, including the section header)
+		public static Vector2 FeaturePanePosition
+		{
+			get { return new Vector2(SidebarPosition.x + SidebarWidth + 12 * scale, HeaderPosition.y + HeaderSize.y); }
+		}
+
+		public static Vector2 FeaturePaneSize
+		{
+			get { return new Vector2(WindowSize.x - (SidebarMargin + SidebarWidth + 12 * scale) - SidebarMargin, WindowSize.y - HeaderSize.y - FooterSize.y); }
+		}
+
+		public static float SectionHeaderHeight
+		{
+			get { return 60 * scale; }
+		}
+
+		// Content area below the section header; used by section layouts and PlayersSection
+		public static Vector2 ContentPosition
+		{
+			get { return new Vector2(FeaturePanePosition.x, FeaturePanePosition.y + SectionHeaderHeight); }
+		}
+
+		public static Vector2 ContentSize
+		{
+			get { return new Vector2(FeaturePaneSize.x, FeaturePaneSize.y - SectionHeaderHeight); }
+		}
+
+		// UI Section Pane (kept for compatibility with older layout helpers)
 		public static Vector2 SectionListSize
 		{
-			get { return new Vector2(100 * scale, WindowSize.y - HeaderSize.y); }
+			get { return SidebarSize; }
 		}
 
 		public static Vector2 SectionListPosition
 		{
-			get { return new Vector2(windowPosition.x, windowPosition.y + HeaderSize.y); }
+			get { return SidebarPosition; }
 		}
 
 		public static Vector2 SectionButtonSize
 		{
-			get { return new Vector2(SectionListSize.x, 25 * scale); }
+			get { return new Vector2(SidebarWidth - 16 * scale, 27 * scale); }
 		}
 
-		// Feature Pane
-		public static Vector2 FeaturePaneSize
+		private readonly Section[] sections =
 		{
-			get { return new Vector2(WindowSize.x - SectionListSize.x, WindowSize.y - HeaderSize.y); }
-		}
+			new GeneralSection(),
+			new SelfSection(),
+			new TrollSection(),
+			new SabotageSection(),
+			new HostSection(),
+			new RolesSection(),
+			new PlayersSection(),
+			new MovementSection(),
+			new VisualSection(),
+			new ProtectionsSection(),
+			new AnticheatSection(),
+			new SpooferSection(),
+			new MenuSection()
+		};
 
-		public static Vector2 FeaturePanePosition
-		{
-			get { return new Vector2(SectionListPosition.x + SectionListSize.x, HeaderPosition.y + HeaderSize.y); }
-		}
+		public byte activeTab = 0;
 
 		public void Update()
 		{
@@ -102,7 +168,7 @@ namespace HydraMenu.ui
 			if(Input.GetKeyDown(KeyCode.F6))
 			{
 				System.Random random = new System.Random();
-				Hydra.notifications.Send("Test", $"The quick brown fox jumps over the lazy dog. {random.Next(0, 100)}");
+				SuperSkidMenuPlugin.notifications.Send("Test", $"The quick brown fox jumps over the lazy dog. {random.Next(0, 100)}");
 			}
 
 			if(!visible) return;
@@ -136,7 +202,7 @@ namespace HydraMenu.ui
 
 			// Desktop builds keep the original behavior (hidden until Insert is pressed).
 			// On Android there is no Insert key, so the menu opens automatically, is scaled
-			// for phone screens and can be toggled back with a 3-finger tap or the floating H button.
+			// for phone screens and can be toggled back with a 3-finger tap or the floating S button.
 			if(!MobilePlatform) return;
 
 			visible = true;
@@ -191,14 +257,15 @@ namespace HydraMenu.ui
 
 			Vector2 guiPos = new Vector2(touch.position.x, Screen.height - touch.position.y);
 			bool inFeaturePane =
-				guiPos.x >= FeaturePanePosition.x &&
-				guiPos.x <= FeaturePanePosition.x + FeaturePaneSize.x &&
-				guiPos.y >= FeaturePanePosition.y &&
-				guiPos.y <= FeaturePanePosition.y + FeaturePaneSize.y;
+				guiPos.x >= ContentPosition.x &&
+				guiPos.x <= ContentPosition.x + ContentSize.x &&
+				guiPos.y >= ContentPosition.y &&
+				guiPos.y <= ContentPosition.y + ContentSize.y;
 
 			if(!inFeaturePane) return;
 
 			Section section = sections[activeTab];
+			if(!section.UseScrollView) return;
 			section.scrollVector.y = Mathf.Clamp(section.scrollVector.y + touch.deltaPosition.y * 1.1f, 0f, 100000f);
 		}
 
@@ -226,13 +293,15 @@ namespace HydraMenu.ui
 			// https://docs.unity3d.com/6000.3/Documentation/Manual/GUIScriptingGuide.html
 			if(!visible && !MobilePlatform) return;
 
-			// Floating H button is always available on Android (both when the menu is
+			Styles.ApplySkin();
+
+			// Floating S button is always available on Android (both when the menu is
 			// open and when it is hidden), so users never depend on a keyboard shortcut.
 			if(MobilePlatform)
 			{
 				float buttonSize = Mathf.Clamp(Screen.height * 0.075f, 52f, 84f);
 				Rect buttonRect = new Rect(18f, 18f, buttonSize, buttonSize);
-				if(GUI.Button(buttonRect, "H", Styles.FloatingButton))
+				if(GUI.Button(buttonRect, "S", Styles.FloatingButton))
 				{
 					ToggleVisibility();
 				}
@@ -240,28 +309,162 @@ namespace HydraMenu.ui
 				if(!visible) return;
 			}
 
-			GUI.skin.label.fontSize = (int)(13 * scale);
+			float s = scale;
+			Rect windowRect = new Rect(windowPosition.x, windowPosition.y, WindowSize.x, WindowSize.y);
 
-			// Render UI box
-			GUI.Box(new Rect(windowPosition.x, windowPosition.y, WindowSize.x, WindowSize.y), $"{MyPluginInfo.PLUGIN_NAME} - {MyPluginInfo.PLUGIN_VERSION}", Styles.MainBox);
+			// Soft drop shadow + main window
+			GUI.Box(new Rect(windowRect.x - 2 * s, windowRect.y + 6 * s, windowRect.width + 4 * s, windowRect.height + 2 * s), GUIContent.none, Styles.WindowShadow);
+			GUI.Box(windowRect, GUIContent.none, Styles.Window);
+
+			RenderHeader(windowRect, s);
+			RenderSidebar();
+			RenderFooter();
+
+			Section section = sections[activeTab];
+			RenderSectionHeader(section, s);
+
+			GUILayout.BeginArea(new Rect(ContentPosition.x, ContentPosition.y, ContentSize.x, ContentSize.y));
+			if(section.UseScrollView)
+			{
+				section.scrollVector = GUILayout.BeginScrollView(section.scrollVector);
+				GUILayout.Space(2 * s);
+				section.Render();
+				GUILayout.Space(10 * s);
+				GUILayout.EndScrollView();
+			}
+			else
+			{
+				section.Render();
+			}
+			GUILayout.EndArea();
+		}
+
+		private void RenderHeader(Rect windowRect, float s)
+		{
+			float headerHeight = HeaderSize.y;
+
+			// Brand mark
+			Rect markRect = new Rect(windowRect.x + 18 * s, windowRect.y + 15 * s, 34 * s, 34 * s);
+			GUI.Box(markRect, GUIContent.none, Styles.BrandMark);
+			GUI.Label(markRect, "S", Styles.BrandMarkText);
+
+			// Title + version pill + subtitle
+			string title = MyPluginInfo.PLUGIN_NAME;
+			GUIStyle titleStyle = Styles.BrandTitle;
+			float titleX = markRect.xMax + 10 * s;
+			float titleY = windowRect.y + 11 * s;
+			float titleWidth = Mathf.Min(titleStyle.CalcSize(new GUIContent(title)).x, 250 * s);
+			GUI.Label(new Rect(titleX, titleY, titleWidth, 26 * s), title, titleStyle);
+
+			string versionText = $"v{MyPluginInfo.PLUGIN_VERSION}";
+			GUIStyle versionStyle = Styles.PillAccent;
+			float versionWidth = versionStyle.CalcSize(new GUIContent(versionText)).x;
+			float versionX = Mathf.Min(titleX + titleWidth + 8 * s, windowRect.x + windowRect.width - 220 * s);
+			GUI.Label(new Rect(versionX, titleY + 3 * s, versionWidth, 20 * s), versionText, versionStyle);
+			GUI.Label(new Rect(titleX, titleY + 25 * s, 300 * s, 16 * s), "Among Us mod menu  ·  BepInEx / IL2CPP", Styles.BrandSubtitle);
+
+			// Close / hide button
+			float buttonSize = 28 * s;
+			Rect closeRect = new Rect(windowRect.xMax - 18 * s - buttonSize, windowRect.y + (headerHeight - buttonSize) * 0.5f, buttonSize, buttonSize);
+			if(GUI.Button(closeRect, "×", Styles.HeaderButton))
+			{
+				ToggleVisibility();
+				return;
+			}
+
+			// Live status pills, right to left
+			float pillX = closeRect.x - 10 * s;
+			float pillHeight = 22 * s;
+			float pillY = windowRect.y + (headerHeight - pillHeight) * 0.5f;
+
+			bool inGame = PlayerControl.LocalPlayer != null && AmongUsClient.Instance != null;
+			if(!inGame)
+			{
+				pillX = DrawPill(pillX, pillY, pillHeight, "MAIN MENU", Styles.PillMuted, s);
+				pillX = DrawPill(pillX, pillY, pillHeight, "NOT CONNECTED", Styles.PillNeutral, s);
+			}
+			else
+			{
+				bool host = AmongUsClient.Instance.AmHost;
+				bool inRound = AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started;
+
+				pillX = DrawPill(pillX, pillY, pillHeight, inRound ? "IN GAME" : "LOBBY", Styles.PillNeutral, s);
+				pillX = DrawPill(pillX, pillY, pillHeight, host ? "HOST" : "CLIENT", host ? Styles.PillAccent : Styles.PillMuted, s);
+			}
+
+			// Header separator
+			GUI.Box(new Rect(windowRect.x + 16 * s, windowRect.y + headerHeight - 1 * s, windowRect.width - 32 * s, 1 * s), GUIContent.none, Styles.Divider);
+		}
+
+		private static float DrawPill(float rightX, float y, float height, string text, GUIStyle style, float s)
+		{
+			float width = style.CalcSize(new GUIContent(text)).x;
+			float x = rightX - width;
+			GUI.Label(new Rect(x, y, width, height), text, style);
+			return x - 6 * s;
+		}
+
+		private void RenderSidebar()
+		{
+			float s = scale;
+			Rect sidebarRect = new Rect(SidebarPosition.x, SidebarPosition.y, SidebarSize.x, SidebarSize.y);
+			GUI.Box(sidebarRect, GUIContent.none, Styles.Sidebar);
+
+			float tabX = sidebarRect.x + 8 * s;
+			float tabY = sidebarRect.y + 10 * s;
+			float tabWidth = sidebarRect.width - 16 * s;
+			float tabHeight = 27 * s;
+			float tabGap = 3 * s;
 
 			for(byte i = 0; i < sections.Length; i++)
 			{
-				Section section = sections[i];
+				Rect tabRect = new Rect(tabX, tabY + i * (tabHeight + tabGap), tabWidth, tabHeight);
+				GUIStyle style = activeTab == i ? Styles.TabActive : Styles.TabInactive;
 
-				// Add the tab to the left-pane
-				RenderTab(i, section);
-
-				if(i == activeTab)
+				if(GUI.Button(tabRect, sections[i].name, style))
 				{
-					GUILayout.BeginArea(new Rect(FeaturePanePosition.x, FeaturePanePosition.y, FeaturePaneSize.x, FeaturePaneSize.y));
-					section.scrollVector = GUILayout.BeginScrollView(section.scrollVector);
-
-					section.Render();
-
-					GUILayout.EndScrollView();
-					GUILayout.EndArea();
+					SetActiveTab(i);
 				}
+			}
+
+			int totalTabs = sections.Length;
+			Rect hintRect = new Rect(sidebarRect.x + 12 * s, sidebarRect.yMax - 30 * s, sidebarRect.width - 24 * s, 20 * s);
+			GUI.Label(hintRect, $"{totalTabs} sections  ·  ↑↓ to switch", Styles.LabelMuted);
+		}
+
+		private void RenderFooter()
+		{
+			float s = scale;
+			Rect footer = new Rect(FooterPosition.x, FooterPosition.y, FooterSize.x, FooterSize.y);
+
+			GUI.Box(new Rect(footer.x + 16 * s, footer.y, footer.width - 32 * s, 1 * s), GUIContent.none, Styles.Divider);
+
+			GUIStyle style = Styles.LabelMuted;
+			style.wordWrap = false;
+			style.alignment = TextAnchor.MiddleLeft;
+			style.clipping = TextClipping.Clip;
+
+			string hint = MobilePlatform ? "S button / 3-finger tap  ·  toggle menu" : $"{menuKey}  ·  toggle menu";
+			GUI.Label(new Rect(footer.x + 20 * s, footer.y + 4 * s, footer.width * 0.55f, footer.height - 4 * s), hint, style);
+
+			GUIStyle rightStyle = new GUIStyle(style);
+			rightStyle.alignment = TextAnchor.MiddleRight;
+			string configText = $"config: {SuperSkidMenuPlugin.config.currentConfig}";
+			GUI.Label(new Rect(footer.x + footer.width * 0.4f, footer.y + 4 * s, footer.width * 0.6f - 20 * s, footer.height - 4 * s), configText, rightStyle);
+		}
+
+		private void RenderSectionHeader(Section section, float s)
+		{
+			Rect accentRect = new Rect(FeaturePanePosition.x, FeaturePanePosition.y + 9 * s, 4 * s, 24 * s);
+			GUI.Box(accentRect, GUIContent.none, Styles.AccentBar);
+
+			float textX = accentRect.xMax + 10 * s;
+			float textWidth = FeaturePaneSize.x - (textX - FeaturePanePosition.x);
+			GUI.Label(new Rect(textX, FeaturePanePosition.y + 4 * s, textWidth, 32 * s), section.name, Styles.SectionTitle);
+
+			if(!string.IsNullOrEmpty(section.description))
+			{
+				GUI.Label(new Rect(textX, FeaturePanePosition.y + 34 * s, textWidth, 20 * s), section.description, Styles.SectionDescription);
 			}
 		}
 
@@ -303,23 +506,7 @@ namespace HydraMenu.ui
 				mousePos.x >= windowPosition.x &&
 				mousePos.x <= (windowPosition.x + WindowSize.x) &&
 				mousePos.y >= windowPosition.y &&
-				mousePos.y <= (windowPosition.y + HeaderSize.y + 4f * scale);
-		}
-
-		private void RenderTab(byte position, Section section)
-		{
-			Rect rect = new Rect(
-				SectionListPosition.x,
-				SectionListPosition.y + (position * SectionButtonSize.y),
-				SectionButtonSize.x,
-				SectionButtonSize.y
-			);
-
-			GUIStyle style = activeTab == position ? Styles.SectionBoxActive : Styles.SectionBox;
-			if(GUI.Button(rect, section.name, style))
-			{
-				SetActiveTab(position);
-			}
+				mousePos.y <= (windowPosition.y + HeaderSize.y);
 		}
 
 		public void OnDestroy()
@@ -344,7 +531,7 @@ namespace HydraMenu.ui
 				PrimaryColor = Styles.primaryColor,
 				MenuOpacity = Styles.menuOpacity,
 				UiScale = scale,
-				DisableNotifications = Hydra.notifications.DisableNotifications
+				DisableNotifications = SuperSkidMenuPlugin.notifications.DisableNotifications
 			};
 		}
 
@@ -354,13 +541,13 @@ namespace HydraMenu.ui
 
 			if(configData.MenuKey != KeyCode.None)
 			{
-				Hydra.mainUI.menuKey = configData.MenuKey;
+				SuperSkidMenuPlugin.mainUI.menuKey = configData.MenuKey;
 			}
 
 			Styles.primaryColor = (Styles.UIColors)Math.Clamp((int)configData.PrimaryColor, 0, Styles.ColorValues.Count - 1);
 			Styles.menuOpacity = Mathf.Clamp(configData.MenuOpacity, 0.0f, 1.0f);
 			scale = Mathf.Clamp(configData.UiScale, 0.5f, 2.0f);
-			Hydra.notifications.DisableNotifications = configData.DisableNotifications;
+			SuperSkidMenuPlugin.notifications.DisableNotifications = configData.DisableNotifications;
 		}
 	}
 }

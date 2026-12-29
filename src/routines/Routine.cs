@@ -1,10 +1,10 @@
-﻿using HydraMenu.features;
+﻿using SuperSkidMenu.features;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text.Json;
 
-namespace HydraMenu.routines
+namespace SuperSkidMenu.routines
 {
 	public abstract class Routine : IFeature
 	{
@@ -64,7 +64,7 @@ namespace HydraMenu.routines
 				PropertyInfo property = type.GetProperty(propertyName);
 				if(property == null)
 				{
-					Hydra.Log.LogWarning($"Config has setting {propertyName} for routine {name} when this routine has no such setting");
+					SuperSkidMenuPlugin.Log.LogWarning($"Config has setting {propertyName} for routine {name} when this routine has no such setting");
 					continue;
 				}
 

@@ -1,11 +1,11 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using HarmonyLib;
 using Hazel;
-using HydraMenu.anticheat;
-using HydraMenu.modules;
+using SuperSkidMenu.anticheat;
+using SuperSkidMenu.modules;
 using InnerNet;
 
-namespace HydraMenu.network
+namespace SuperSkidMenu.network
 {
 	internal class DataHandler
 	{

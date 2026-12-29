@@ -1,21 +1,21 @@
-﻿using HydraMenu.modules;
+﻿using SuperSkidMenu.modules;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal class MovementSection : Section
 	{
-		public MovementSection() : base("Movement") { }
+		public MovementSection() : base("Movement", "Speed, noclip and teleportation.") { }
 
 		public override void Render()
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				GUILayout.Label("You are not currently in a game, these options will not work.");
+				GUILayout.Label("You are not currently in a game, these options will not work.", Styles.LabelMuted);
 
 				// Having all possible options shown at once (even if the player isn't in a game) is nice user experience
-				GUILayout.Toggle(false, "Noclip");
+				Controls.Toggle(false, "Noclip");
 			}
 			else
 			{
@@ -23,14 +23,15 @@ namespace HydraMenu.ui.sections
 				Vector2 position = PlayerControl.LocalPlayer.transform.position;
 
 				GUILayout.Label($"Current Map: {Utilities.GetCurrentMap()}\nCurrent Position:\nX: {position.x:F2}\nY: {position.y:F2}");
-
-				PlayerControl.LocalPlayer.Collider.enabled = !GUILayout.Toggle(!PlayerControl.LocalPlayer.Collider.enabled, "Noclip");
+				PlayerControl.LocalPlayer.Collider.enabled = !Controls.Toggle(!PlayerControl.LocalPlayer.Collider.enabled, "Noclip");
 			}
 
+			Controls.Subheader("Speed");
 			GUILayout.Label($"Speed Modifier: {ModuleManager.speedModifier.Multiplier:F2}x");
 			ModuleManager.speedModifier.Multiplier = GUILayout.HorizontalSlider(ModuleManager.speedModifier.Multiplier, 0f, 5f);
 
-			Teleporter.UseSnapToRPC = GUILayout.Toggle(Teleporter.UseSnapToRPC, "Use SnapTo RPC For Teleports");
+			Controls.Subheader("Teleport");
+			Teleporter.UseSnapToRPC = Controls.Toggle(Teleporter.UseSnapToRPC, "Use SnapTo RPC For Teleports");
 			GUILayout.Label("Teleport To Location:");
 
 			Dictionary<string, Vector2> teleportLocations = Teleporter.GetTeleportLocations();
@@ -41,7 +42,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				Hydra.notifications.Send("Teleport", "This option can only be used inside of a game.");
+				SuperSkidMenuPlugin.notifications.Send("Teleport", "This option can only be used inside of a game.");
 				return;
 			}
 

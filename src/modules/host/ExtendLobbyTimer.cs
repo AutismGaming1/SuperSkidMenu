@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
 using Hazel;
-using HydraMenu.network;
+using SuperSkidMenu.network;
 
-namespace HydraMenu.modules.host
+namespace SuperSkidMenu.modules.host
 {
 	internal class ExtendLobbyTimer : Module
 	{
@@ -46,7 +46,7 @@ namespace HydraMenu.modules.host
 					extensionTime = reader.ReadPackedInt32();
 				}
 
-				Hydra.Log.LogMessage($"Time remaining: {timeRemaining}, Extension Available: {extensionAvailable}, Host ID: {hostId}, Extension ID: {extensionId}, Extension Time: {extensionTime}");
+				SuperSkidMenuPlugin.Log.LogMessage($"Time remaining: {timeRemaining}, Extension Available: {extensionAvailable}, Host ID: {hostId}, Extension ID: {extensionId}, Extension Time: {extensionTime}");
 				if(!extensionAvailable) return true;
 
 				BatchedMessage batch = new BatchedMessage();

@@ -1,8 +1,8 @@
-﻿using HydraMenu.features;
+﻿using SuperSkidMenu.features;
 using InnerNet;
 using UnityEngine;
 
-namespace HydraMenu.modules.visuals
+namespace SuperSkidMenu.modules.visuals
 {
 	internal class SpectatePlayer : Module, IPlayerSpecificToggle
 	{
@@ -31,7 +31,7 @@ namespace HydraMenu.modules.visuals
 		{
 			if(client.Character != target) return;
 
-			Hydra.notifications.Send("Spectate Player", "Spectate Player was disabled as the player you were spectating left the game.");
+			SuperSkidMenuPlugin.notifications.Send("Spectate Player", "Spectate Player was disabled as the player you were spectating left the game.");
 			Enabled = false;
 		}
 

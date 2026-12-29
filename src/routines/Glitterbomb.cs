@@ -1,9 +1,9 @@
 ﻿using AmongUs.GameOptions;
-using HydraMenu.modules;
-using HydraMenu.network;
+using SuperSkidMenu.modules;
+using SuperSkidMenu.network;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace SuperSkidMenu.routines
 {
 	public class GlitterBomb : Routine
 	{
@@ -33,7 +33,7 @@ namespace HydraMenu.routines
 		{
 			if(target != PlayerControl.LocalPlayer) return;
 
-			Hydra.notifications.Send("Glitter Bomb", "Glitter Bomb was disabled as you have been killed.", 10);
+			SuperSkidMenuPlugin.notifications.Send("Glitter Bomb", "Glitter Bomb was disabled as you have been killed.", 10);
 			Enabled = false;
 		}
 
@@ -43,7 +43,7 @@ namespace HydraMenu.routines
 
 			if(PlayerControl.LocalPlayer == null || PlayerControl.LocalPlayer.Data == null)
 			{
-				Hydra.notifications.Send("Glitter Bomb", "You must be inside of a game in order for this feature to work.", 10);
+				SuperSkidMenuPlugin.notifications.Send("Glitter Bomb", "You must be inside of a game in order for this feature to work.", 10);
 				Enabled = false;
 				return;
 			}
@@ -56,7 +56,7 @@ namespace HydraMenu.routines
 
 			if(!amPhantom && !canChangeRole)
 			{
-				Hydra.notifications.Send("Glitter Bomb", "You must be Phantom in order for this feature to work.", 10);
+				SuperSkidMenuPlugin.notifications.Send("Glitter Bomb", "You must be Phantom in order for this feature to work.", 10);
 				Enabled = false;
 				return;
 			}

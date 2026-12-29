@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using InnerNet;
 
-namespace HydraMenu.modules.self
+namespace SuperSkidMenu.modules.self
 {
 	internal class Immortality : Module
 	{
@@ -37,10 +37,10 @@ namespace HydraMenu.modules.self
 			{
 				if(Instance.Enabled && ventId != CUSTOM_VENT_ID && (op == VentilationSystem.Operation.Enter || op == VentilationSystem.Operation.Exit || op == VentilationSystem.Operation.Move))
 				{
-					// Hydra.Log.LogInfo($"Our client send VentilationSystem operation {op} for vent {ventId}. Resending Immortality RPC");
+					// SuperSkidMenuPlugin.Log.LogInfo($"Our client send VentilationSystem operation {op} for vent {ventId}. Resending Immortality RPC");
 					// VentilationSystem.Update(VentilationSystem.Operation.Enter, CUSTOM_VENT_ID);
 
-					Hydra.Log.LogInfo($"Our client sent VentilationSystem operation {op} for vent {ventId}, cancelling..");
+					SuperSkidMenuPlugin.Log.LogInfo($"Our client sent VentilationSystem operation {op} for vent {ventId}, cancelling..");
 					return false;
 				}
 
@@ -52,7 +52,7 @@ namespace HydraMenu.modules.self
 		{
 			if(!EventCoordinator.ShipNetObjects.Contains(obj.GetIl2CppType())) return;
 
-			Hydra.Log.LogMessage($"A new instance of ShipStatus has spawned, sending the immortality RPC");
+			SuperSkidMenuPlugin.Log.LogMessage($"A new instance of ShipStatus has spawned, sending the immortality RPC");
 			VentilationSystem.Update(VentilationSystem.Operation.Enter, CUSTOM_VENT_ID);
 		}
 
@@ -60,14 +60,14 @@ namespace HydraMenu.modules.self
 		{
 			if(victim != PlayerControl.LocalPlayer) return;
 
-			Hydra.notifications.Send("Immortality", $"{murderer.Data.PlayerName} attempted to kill you!", 5);
+			SuperSkidMenuPlugin.notifications.Send("Immortality", $"{murderer.Data.PlayerName} attempted to kill you!", 5);
 		}
 
 		private void OnMeetingEnd()
 		{
 			if(PlayerControl.LocalPlayer.Data.IsDead) return;
 
-			Hydra.Log.LogInfo("Meeting has ended, resending Immortality RPC to retain immortal status");
+			SuperSkidMenuPlugin.Log.LogInfo("Meeting has ended, resending Immortality RPC to retain immortal status");
 			VentilationSystem.Update(VentilationSystem.Operation.Enter, CUSTOM_VENT_ID);
 		}
 
@@ -79,7 +79,7 @@ namespace HydraMenu.modules.self
 
 			if(PlayerControl.LocalPlayer != null)
 			{
-				Hydra.Log.LogInfo("Immortality was enabled, sending a VentilationSystem update with operation Enter");
+				SuperSkidMenuPlugin.Log.LogInfo("Immortality was enabled, sending a VentilationSystem update with operation Enter");
 				VentilationSystem.Update(VentilationSystem.Operation.Enter, CUSTOM_VENT_ID);
 			}
 		}
@@ -92,7 +92,7 @@ namespace HydraMenu.modules.self
 
 			if(PlayerControl.LocalPlayer != null)
 			{
-				Hydra.Log.LogInfo("Immortality was disabled, sending a VentilationSystem update with operation Exit");
+				SuperSkidMenuPlugin.Log.LogInfo("Immortality was disabled, sending a VentilationSystem update with operation Exit");
 				VentilationSystem.Update(VentilationSystem.Operation.Exit, CUSTOM_VENT_ID);
 			}
 		}

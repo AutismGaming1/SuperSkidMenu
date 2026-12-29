@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.host
+namespace SuperSkidMenu.modules.host
 {
 	internal class DisableVentClean : Module
 	{

@@ -1,11 +1,11 @@
 ﻿using AmongUs.QuickChat;
 using HarmonyLib;
-using HydraMenu.features;
-using HydraMenu.network;
+using SuperSkidMenu.features;
+using SuperSkidMenu.network;
 using InnerNet;
 using UnityEngine;
 
-namespace HydraMenu.modules.misc
+namespace SuperSkidMenu.modules.misc
 {
 	internal class Whisper : Module, IPlayerSpecificToggle
 	{
@@ -103,19 +103,19 @@ namespace HydraMenu.modules.misc
 		{
 			if(client.Character != target) return;
 
-			Hydra.notifications.Send("Whisper", "Whisper was disabled as the player you were whispering to left the game.");
+			SuperSkidMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as the player you were whispering to left the game.");
 			Enabled = false;
 		}
 
 		private void OnGameEnd(EndGameResult result)
 		{
-			Hydra.notifications.Send("Whisper", "Whisper was disabled as the game has ended.", 10);
+			SuperSkidMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as the game has ended.", 10);
 			Enabled = false;
 		}
 
 		private void OnDisconnect()
 		{
-			Hydra.notifications.Send("Whisper", "Whisper was disabled as you left the game.");
+			SuperSkidMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as you left the game.");
 			Enabled = false;
 		}
 

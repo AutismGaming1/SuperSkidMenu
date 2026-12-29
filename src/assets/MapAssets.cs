@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace HydraMenu.assets
+namespace SuperSkidMenu.assets
 {
 	internal class MapAssets
 	{

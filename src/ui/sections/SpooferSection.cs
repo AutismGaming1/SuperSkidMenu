@@ -1,29 +1,28 @@
-﻿using HydraMenu.assets;
-using HydraMenu.modules;
+﻿using SuperSkidMenu.assets;
+using SuperSkidMenu.modules;
 using System;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal class SpooferSection : Section
 	{
-		public SpooferSection() : base("Spoofer") { }
+		public SpooferSection() : base("Spoofer", "Spoof game version, level and platform.") { }
 
 		public override void Render()
 		{
-			GUILayout.Label("Version Spoofer:");
+			Controls.Subheader("Version Spoofer");
 			Controls.FeatureToggle(ModuleManager.spoofVersion, "Enable Version Spoofing");
 
 			GUILayout.Label($"Spoofed Version: {GameAssets.BroadcastVersions[ModuleManager.spoofVersion.SpoofedVersion]} ({ModuleManager.spoofVersion.SpoofedVersion})");
 			ModuleManager.spoofVersion.SpoofedVersion = Controls.HorizontalListSlider(GameAssets.BroadcastVersions, ModuleManager.spoofVersion.SpoofedVersion);
 
-			ModuleManager.spoofVersion.UseModdedProtocol = GUILayout.Toggle(ModuleManager.spoofVersion.UseModdedProtocol, "Use Modded Protocol");
+			ModuleManager.spoofVersion.UseModdedProtocol = Controls.Toggle(ModuleManager.spoofVersion.UseModdedProtocol, "Use Modded Protocol");
 
 			GUILayout.Label($"Spoof Mod Registration: {GameAssets.ModRegistrationGuids[CurrentModRegistration.ModRegistrationGuidString]}");
 			CurrentModRegistration.ModRegistrationGuidString = Controls.HorizontalListSlider(GameAssets.ModRegistrationGuids, CurrentModRegistration.ModRegistrationGuidString);
 
-			GUILayout.Space(5);
-			GUILayout.Label("Level Spoofer:");
+			Controls.Subheader("Level Spoofer");
 			Controls.FeatureToggle(ModuleManager.spoofLevel, "Enabled");
 
 			GUILayout.Label($"Spoofed Level: {ModuleManager.spoofLevel.SpoofedLevel}");
@@ -51,21 +50,19 @@ namespace HydraMenu.ui.sections
 			}
 			GUILayout.EndHorizontal();
 
-			if(GUILayout.Button("Send Level Update"))
+			if(Controls.PrimaryButton("Send Level Update"))
 			{
 				PlayerControl.LocalPlayer.RpcSetLevel(ModuleManager.spoofLevel.SpoofedLevel - 1);
-				Hydra.notifications.Send("Level Updater", $"Your level has been changed to {ModuleManager.spoofLevel.SpoofedLevel}", 5);
+				SuperSkidMenuPlugin.notifications.Send("Level Updater", $"Your level has been changed to {ModuleManager.spoofLevel.SpoofedLevel}", 5);
 			}
 
-			GUILayout.Space(5);
-			GUILayout.Label("Platform Spoofer:");
-
+			Controls.Subheader("Platform Spoofer");
 			GUILayout.Label($"Spoofed Platform: {GameAssets.GetPlatformName(ModuleManager.spoofDevice.SpoofedPlatform)}");
 			ModuleManager.spoofDevice.SpoofedPlatform = (Platforms)Controls.HorizontalListSlider(GameAssets.PlayerPlatforms, (int)ModuleManager.spoofDevice.SpoofedPlatform);
 
 			GUILayout.Label("Spoofed Platform Name:");
 			ModuleManager.spoofDevice.CustomPlatformName = Controls.TextInput("SpoofDevicePlatformName", ModuleManager.spoofDevice.CustomPlatformName, 32);
-			GUILayout.Label("Click to edit. Leave blank for the built-in name.");
+			GUILayout.Label("Click to edit. Leave blank for the built-in name.", Styles.LabelMuted);
 		}
 
 		private void ClampSelectedLevel(uint newLevel)

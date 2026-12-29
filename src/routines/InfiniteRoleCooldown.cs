@@ -1,9 +1,9 @@
-﻿using HydraMenu.features;
-using HydraMenu.network;
+﻿using SuperSkidMenu.features;
+using SuperSkidMenu.network;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace SuperSkidMenu.routines
 {
 	internal class InfiniteRoleCooldown : Routine, IMultiPlayerSpecificToggle
 	{
@@ -81,14 +81,14 @@ namespace HydraMenu.routines
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Infinite Role Cooldown", "You must be the host of the lobby in order to use this feature.");
+				SuperSkidMenuPlugin.notifications.Send("Infinite Role Cooldown", "You must be the host of the lobby in order to use this feature.");
 				Enabled = false;
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNet.InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Infinite Role Cooldown", "The game must have started in order for this feature to work.");
+				SuperSkidMenuPlugin.notifications.Send("Infinite Role Cooldown", "The game must have started in order for this feature to work.");
 				Enabled = false;
 				return;
 			}

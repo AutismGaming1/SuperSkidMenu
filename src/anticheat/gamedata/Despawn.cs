@@ -1,9 +1,9 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using Hazel;
-using HydraMenu.network;
+using SuperSkidMenu.network;
 using InnerNet;
 
-namespace HydraMenu.anticheat.gamedata
+namespace SuperSkidMenu.anticheat.gamedata
 {
 	internal class Despawn : GameDataCheck
 	{

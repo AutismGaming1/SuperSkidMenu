@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace HydraMenu.modules.spoofer
+namespace SuperSkidMenu.modules.spoofer
 {
 	internal class SpoofDevice : Module
 	{

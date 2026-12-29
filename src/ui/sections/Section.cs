@@ -1,15 +1,22 @@
 ﻿using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal abstract class Section
 	{
 		public readonly string name;
+		public readonly string description;
 		public Vector2 scrollVector;
 
-		protected Section(string name)
+		public virtual bool UseScrollView
+		{
+			get { return true; }
+		}
+
+		protected Section(string name, string description = "")
 		{
 			this.name = name;
+			this.description = description;
 		}
 
 		public virtual void HandleSubsectionMove(int offset) { }

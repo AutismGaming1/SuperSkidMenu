@@ -1,4 +1,4 @@
-﻿namespace HydraMenu.ui
+﻿namespace SuperSkidMenu.ui
 {
 	public class Notification
 	{

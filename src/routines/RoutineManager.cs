@@ -1,10 +1,10 @@
-﻿using HydraMenu.modules;
+﻿using SuperSkidMenu.modules;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace SuperSkidMenu.routines
 {
 	internal class RoutineManager : MonoBehaviour
 	{
@@ -49,7 +49,7 @@ namespace HydraMenu.routines
 			{
 				if(!routine.Enabled) continue;
 
-				Hydra.notifications.Send(routine.name, $"{routine.name} was disabled as you left the game.", 10);
+				SuperSkidMenuPlugin.notifications.Send(routine.name, $"{routine.name} was disabled as you left the game.", 10);
 				routine.Enabled = false;
 			}
 		}
@@ -60,7 +60,7 @@ namespace HydraMenu.routines
 			{
 				if(!routine.Enabled) continue;
 
-				Hydra.notifications.Send(routine.name, $"{routine.name} was disabled as the game has ended.", 10);
+				SuperSkidMenuPlugin.notifications.Send(routine.name, $"{routine.name} was disabled as the game has ended.", 10);
 				routine.Enabled = false;
 			}
 		}
@@ -96,7 +96,7 @@ namespace HydraMenu.routines
 				int routineIndex = Array.FindIndex(routineList, r => r.name == routineName);
 				if(routineIndex == -1)
 				{
-					Hydra.Log.LogWarning($"Config has entry for routine {routineName} when there is no such routine");
+					SuperSkidMenuPlugin.Log.LogWarning($"Config has entry for routine {routineName} when there is no such routine");
 					continue;
 				}
 

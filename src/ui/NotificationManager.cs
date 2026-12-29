@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.ui
+namespace SuperSkidMenu.ui
 {
 	internal class NotificationManager : MonoBehaviour
 	{
@@ -11,27 +11,17 @@ namespace HydraMenu.ui
 
 		public static Vector2 BoxSize
 		{
-			get { return new Vector2(325, 90) * MainUI.scale; }
+			get { return new Vector2(350, 92) * MainUI.scale; }
 		}
 
-		public static Vector2 BoxHeaderSize
+		public static float BoxGap
 		{
-			get { return new Vector2(BoxSize.x, 17 * MainUI.scale); }
+			get { return 10 * MainUI.scale; }
 		}
 
-		public static Vector2 BoxContentPadding
+		public static float BoxMargin
 		{
-			get { return new Vector2(10, 0) * MainUI.scale; }
-		}
-
-		public static Vector2 BoxContentSize
-		{
-			get { return new Vector2(BoxSize.x - BoxContentPadding.x, BoxSize.y - BoxHeaderSize.y - BoxSliderSize.y); }
-		}
-
-		public static Vector2 BoxSliderSize
-		{
-			get { return new Vector2(BoxSize.x, 20 * MainUI.scale); }
+			get { return 16 * MainUI.scale; }
 		}
 
 		public void Update()
@@ -41,7 +31,7 @@ namespace HydraMenu.ui
 			for(int i = 0; i < notificationCount; i++)
 			{
 				Notification notification = notifications[i];
-				notification.lifetime += Time.deltaTime;
+				notification.lifetime += Time.unscaledDeltaTime;
 
 				if(notification.HasExpired)
 				{
@@ -60,6 +50,8 @@ namespace HydraMenu.ui
 		{
 			if(DisableNotifications) return;
 
+			Styles.ApplySkin();
+
 			int notificationCount = Math.Min(GetMaxNotifications(), notifications.Count);
 
 			for(byte i = 0; i < notificationCount; i++)
@@ -70,25 +62,60 @@ namespace HydraMenu.ui
 
 		private void RenderNotification(byte position, Notification notification)
 		{
-			float boxX = Screen.width - BoxSize.x;
-			float boxY = Screen.height - (int)(BoxSize.y * (position + 1));
+			float s = MainUI.scale;
+			Vector2 boxSize = BoxSize;
 
-			GUI.Box(new Rect(boxX, boxY, BoxSize.x, BoxSize.y), notification.title);
+			float fadeIn = Mathf.Clamp01(notification.lifetime / 0.18f);
+			float fadeOut = Mathf.Clamp01((notification.ttl - notification.lifetime) / 0.35f);
+			float alpha = Mathf.Min(fadeIn, fadeOut);
+			float slideIn = 1f - fadeIn;
+			float slide = slideIn * slideIn * 28f * s;
 
-			GUI.Label(new Rect(boxX + BoxContentPadding.x, boxY + BoxHeaderSize.y, BoxContentSize.x, BoxContentSize.y), notification.message);
+			float boxX = Screen.width - boxSize.x - BoxMargin + slide;
+			float boxY = Screen.height - BoxMargin - boxSize.y - position * (boxSize.y + BoxGap);
+			Rect cardRect = new Rect(boxX, boxY, boxSize.x, boxSize.y);
 
-			GUI.HorizontalSlider(new Rect(boxX, boxY + BoxHeaderSize.y + BoxContentSize.y, BoxSize.x, BoxSize.y), notification.ttl - notification.lifetime, 0, notification.ttl);
+			Color oldColor = GUI.color;
+			GUI.color = new Color(1f, 1f, 1f, alpha);
+
+			GUI.Box(cardRect, GUIContent.none, Styles.NotificationCard);
+
+			// Accent stripe
+			Rect stripeRect = new Rect(boxX + 12 * s, boxY + 13 * s, 4 * s, boxSize.y - 26 * s);
+			GUI.Box(stripeRect, GUIContent.none, Styles.NotificationStripe);
+
+			// Title + message
+			Rect titleRect = new Rect(boxX + 25 * s, boxY + 11 * s, boxSize.x - 39 * s, 19 * s);
+			GUI.Label(titleRect, notification.title, Styles.NotificationTitle);
+
+			Rect messageRect = new Rect(boxX + 25 * s, boxY + 31 * s, boxSize.x - 39 * s, 41 * s);
+			GUI.Label(messageRect, notification.message, Styles.NotificationMessage);
+
+			// Lifetime progress bar
+			Rect trackRect = new Rect(boxX + 25 * s, boxY + boxSize.y - 17 * s, boxSize.x - 50 * s, 4 * s);
+			GUI.Box(trackRect, GUIContent.none, Styles.ProgressTrack);
+
+			float progress = Mathf.Clamp01(1f - notification.lifetime / Mathf.Max(0.01f, notification.ttl));
+			if(progress > 0f)
+			{
+				Rect fillRect = new Rect(trackRect.x, trackRect.y, trackRect.width * progress, trackRect.height);
+				GUI.Box(fillRect, GUIContent.none, Styles.ProgressFill);
+			}
+
+			GUI.color = oldColor;
 		}
 
 		public int GetMaxNotifications()
 		{
-			return Screen.height / 2 / (int)BoxSize.y;
+			float s = MainUI.scale;
+			float availableHeight = Mathf.Max(BoxSize.y + BoxGap, Screen.height - 2f * BoxMargin);
+			return Mathf.Max(1, (int)(availableHeight / (BoxSize.y + BoxGap)));
 		}
 
-		// The time to live value for a notification should be five seconds if it is a success message, and ten seconds if it is a failure message
+		// The time to live value for a notification should be five seconds if it's a success message, and ten seconds if it's a failure message
 		public void Send(string title, string message, float ttl = 10)
 		{
-			Hydra.Log.LogMessage($"[Notification] [{title}] {message}");
+			SuperSkidMenuPlugin.Log.LogMessage($"[Notification] [{title}] {message}");
 
 			if(DisableNotifications) return;
 

@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
-using HydraMenu.assets;
+using SuperSkidMenu.assets;
 using InnerNet;
 
-namespace HydraMenu.anticheat
+namespace SuperSkidMenu.anticheat
 {
 	internal class PlatformSpoofer
 	{

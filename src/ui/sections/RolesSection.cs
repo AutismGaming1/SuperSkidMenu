@@ -1,42 +1,44 @@
 ﻿using AmongUs.GameOptions;
-using HydraMenu.modules;
+using SuperSkidMenu.modules;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal class RolesSection : Section
 	{
-		public RolesSection() : base("Roles") { }
+		public RolesSection() : base("Roles", "Role-specific tweaks and role assignment.") { }
 
 		private RoleTypes selectedRole = RoleTypes.Crewmate;
 
 		public override void Render()
 		{
+			Controls.Subheader("Crewmate & Impostor Abilities");
 			Controls.FeatureToggle(ModuleManager.ventAsCrewmate, "Vent As Crewmate");
 			Controls.FeatureToggle(ModuleManager.moveInVents, "Move In Vents");
 
-			ModuleManager.unlockSabotageButton.SabotageAsCrewmate = GUILayout.Toggle(ModuleManager.unlockSabotageButton.SabotageAsCrewmate, "Sabotage As Crewmate");
-			ModuleManager.unlockSabotageButton.SabotageInVents = GUILayout.Toggle(ModuleManager.unlockSabotageButton.SabotageInVents, "Allow Sabotaging In Vents As Imposter");
+			ModuleManager.unlockSabotageButton.SabotageAsCrewmate = Controls.Toggle(ModuleManager.unlockSabotageButton.SabotageAsCrewmate, "Sabotage As Crewmate");
+			ModuleManager.unlockSabotageButton.SabotageInVents = Controls.Toggle(ModuleManager.unlockSabotageButton.SabotageInVents, "Allow Sabotaging In Vents As Imposter");
 			Controls.FeatureToggle(ModuleManager.noSabotageCooldown, "No Sabotage Cooldown");
 
+			Controls.Subheader("Shapeshifter & Phantom");
 			Controls.FeatureToggle(ModuleManager.noPhantomAnimation, "No Phantom Animation");
 			Controls.FeatureToggle(ModuleManager.noShapeshiftAnimation, "No Shapeshift Animation");
 			Controls.FeatureToggle(ModuleManager.fakeShapeshiftBubble, "Fake Shapeshift Bubble");
 
-			GUILayout.Space(5);
-			GUILayout.Label($"No Kill Checks:");
+			Controls.Subheader("No Kill Checks");
 			Controls.FeatureToggle(ModuleManager.noKillChecks, "Enabled");
-			ModuleManager.noKillChecks.KillOtherImpostors = GUILayout.Toggle(ModuleManager.noKillChecks.KillOtherImpostors, "Kill Other Impostors");
-			ModuleManager.noKillChecks.KillAsPhantom = GUILayout.Toggle(ModuleManager.noKillChecks.KillAsPhantom, "Kill While Vanished");
-			ModuleManager.noKillChecks.KillVentedPlayers = GUILayout.Toggle(ModuleManager.noKillChecks.KillVentedPlayers, "Kill Players In Vents (Host-only)");
-			ModuleManager.noKillChecks.KillGhosts = GUILayout.Toggle(ModuleManager.noKillChecks.KillGhosts, "Kill Ghosts (Host-only)");
-			ModuleManager.noKillChecks.NoKillCooldown = GUILayout.Toggle(ModuleManager.noKillChecks.NoKillCooldown, "No Kill Cooldown (Host-only)");
+			ModuleManager.noKillChecks.KillOtherImpostors = Controls.Toggle(ModuleManager.noKillChecks.KillOtherImpostors, "Kill Other Impostors");
+			ModuleManager.noKillChecks.KillAsPhantom = Controls.Toggle(ModuleManager.noKillChecks.KillAsPhantom, "Kill While Vanished");
+			ModuleManager.noKillChecks.KillVentedPlayers = Controls.Toggle(ModuleManager.noKillChecks.KillVentedPlayers, "Kill Players In Vents (Host-only)");
+			ModuleManager.noKillChecks.KillGhosts = Controls.Toggle(ModuleManager.noKillChecks.KillGhosts, "Kill Ghosts (Host-only)");
+			ModuleManager.noKillChecks.NoKillCooldown = Controls.Toggle(ModuleManager.noKillChecks.NoKillCooldown, "No Kill Cooldown (Host-only)");
 
-			GUILayout.Label($"Change role to: {selectedRole}");
+			Controls.Subheader("Change Local Role");
+			GUILayout.Label($"Role to apply: {selectedRole}");
 			GUILayout.BeginHorizontal();
 			selectedRole = Controls.HorizontalRoleSlider(selectedRole);
 
-			if(GUILayout.Button("Apply Role" + (AmongUsClient.Instance.AmHost ? "" : " (Local)")))
+			if(Controls.PrimaryButton("Apply Role" + (AmongUsClient.Instance.AmHost ? "" : " (Local)")))
 			{
 				UpdateRole(selectedRole);
 			}
@@ -46,7 +48,7 @@ namespace HydraMenu.ui.sections
 
 		public static void UpdateRole(RoleTypes role)
 		{
-			Hydra.Log.LogInfo($"Updating role to {role}");
+			SuperSkidMenuPlugin.Log.LogInfo($"Updating role to {role}");
 
 			bool isGhost = RoleManager.IsGhostRole(role);
 
@@ -59,11 +61,11 @@ namespace HydraMenu.ui.sections
 
 			if(AmongUsClient.Instance.AmHost)
 			{
-				Hydra.Log.LogInfo("Since we are host, we can send the SetRole RPC to sync the new role to the server");
+				SuperSkidMenuPlugin.Log.LogInfo("Since we are host, we can send the SetRole RPC to sync the new role to the server");
 				PlayerControl.LocalPlayer.RpcSetRole(role, true);
 			}
 
-			Hydra.notifications.Send("Update Role", $"Your role has been updated to {role}.");
+			SuperSkidMenuPlugin.notifications.Send("Update Role", $"Your role has been updated to {role}.");
 		}
 	}
 }

@@ -1,7 +1,7 @@
 ﻿using Hazel;
 using System;
 
-namespace HydraMenu.anticheat.rpc
+namespace SuperSkidMenu.anticheat.rpc
 {
 	internal class CloseDoorsOfType : RpcCheck
 	{

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace HydraMenu.network
+namespace SuperSkidMenu.network
 {
 	public enum OwnerIds
 	{

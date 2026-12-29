@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using InnerNet;
 
-namespace HydraMenu.modules.protections
+namespace SuperSkidMenu.modules.protections
 {
 	internal class ForceDTLS : Module
 	{

@@ -1,8 +1,8 @@
 ﻿using AmongUs.GameOptions;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Hazel;
-using HydraMenu.modules;
-using HydraMenu.network;
+using SuperSkidMenu.modules;
+using SuperSkidMenu.network;
 using InnerNet;
 using System;
 using System.Collections;
@@ -11,14 +11,15 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal class HostSection : Section
 	{
-		public HostSection() : base("Host") { }
+		public HostSection() : base("Host", "Host-only lobby controls, including networked self clones.") { }
 
 		private byte selectedMap = 0;
 		private Controls.PlayerColors selectedColor = 0;
+		private string cloneText = "";
 
 		public static readonly Queue<InnerNetObject> lobbyList = new Queue<InnerNetObject>();
 		public static readonly Queue<InnerNetObject> shipList = new Queue<InnerNetObject>();
@@ -27,15 +28,18 @@ namespace HydraMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				GUILayout.Label("You are not currently in a game, these options will not work.");
+				GUILayout.Label("You are not currently in a game, these options will not work.", Styles.LabelMuted);
 			}
 			else if(!AmongUsClient.Instance.AmHost)
 			{
-				GUILayout.Label("You are not the host of the current lobby. Using these options will either do nothing or get you banned by the anticheat");
+				GUILayout.Label("You are not the host of the current lobby. Using these options will either do nothing or get you banned by the anticheat.", Styles.LabelMuted);
 			}
 
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 
+			RenderSelfClonesCard();
+
+			Controls.Subheader("Lobby Controls");
 			Controls.FeatureToggle(ModuleManager.banMidGame, "Be able to ban players mid-game");
 			Controls.FeatureToggle(ModuleManager.extendLobbyTimer, "Extend Lobby Timer");
 
@@ -50,10 +54,8 @@ namespace HydraMenu.ui.sections
 				Controls.FeatureToggle(ModuleManager.disableZipline, "Disable Ziplines");
 			}
 
-			GUILayout.BeginHorizontal();
 			Controls.FeatureToggle(ModuleManager.blockLowLevels, $"Kick players with less than {ModuleManager.blockLowLevels.MinLevel} levels");
 			ModuleManager.blockLowLevels.MinLevel = (uint)GUILayout.HorizontalSlider(ModuleManager.blockLowLevels.MinLevel, 0, 100);
-			GUILayout.EndHorizontal();
 
 			if(GUILayout.Button("Force Start Game"))
 			{
@@ -76,7 +78,7 @@ namespace HydraMenu.ui.sections
 				GameOverReason reason = GameManager.Instance.IsNormal() ? GameOverReason.CrewmatesByTask : GameOverReason.HideAndSeek_CrewmatesByTimer;
 
 				EndGame(reason, false);
-				Hydra.notifications.Send("Game Finished", "You ended the game with a crewmate victory.", 5);
+				SuperSkidMenuPlugin.notifications.Send("Game Finished", "You ended the game with a crewmate victory.", 5);
 			}
 
 			if(GUILayout.Button("Force Imposter Victory"))
@@ -84,7 +86,7 @@ namespace HydraMenu.ui.sections
 				GameOverReason reason = GameManager.Instance.IsNormal() ? GameOverReason.ImpostorsByKill : GameOverReason.HideAndSeek_ImpostorsByKills;
 
 				EndGame(reason, false);
-				Hydra.notifications.Send("Game Finished", "You ended the game with an imposter victory.", 5);
+				SuperSkidMenuPlugin.notifications.Send("Game Finished", "You ended the game with an imposter victory.", 5);
 			}
 			GUILayout.EndHorizontal();
 
@@ -93,8 +95,7 @@ namespace HydraMenu.ui.sections
 				ModuleManager.tempBanAll.Enabled = true;
 			}
 
-			GUILayout.Space(5);
-			GUILayout.Label("Map Spawner:");
+			Controls.Subheader("Map Spawner");
 
 			GUILayout.Label($"Selected map: {(MapNames)selectedMap}");
 			selectedMap = (byte)GUILayout.HorizontalSlider(selectedMap, 0, 5);
@@ -123,26 +124,23 @@ namespace HydraMenu.ui.sections
 			}
 			GUILayout.EndHorizontal();
 
-			GUILayout.Space(5);
-			GUILayout.Label("Assign roles for next round:");
+			Controls.Subheader("Assign roles for next round");
 			Controls.FeatureToggle(ModuleManager.assignRoles, "Enabled");
 			GUILayout.Label($"Role to assign: {ModuleManager.assignRoles.AssignedRole}");
 			ModuleManager.assignRoles.AssignedRole = Controls.HorizontalRoleSlider(ModuleManager.assignRoles.AssignedRole);
 
-			GUILayout.Space(5);
-			GUILayout.Label("Meeting Controls:");
+			Controls.Subheader("Meeting Controls");
 			Controls.FeatureToggle(ModuleManager.disableMeetings, "Disable Meetings");
-			Controls.FeatureToggle(Hydra.routines.reportBodySpam, "Spam Report Bodies");
+			Controls.FeatureToggle(SuperSkidMenuPlugin.routines.reportBodySpam, "Spam Report Bodies");
 			Controls.PlayerSpecificToggle("Vote Immune", ModuleManager.voteImmune, PlayerControl.LocalPlayer);
-			Controls.GlobalPlayerSpecificToggle("Spam Votes", Hydra.routines.voteSpammer);
+			Controls.GlobalPlayerSpecificToggle("Spam Votes", SuperSkidMenuPlugin.routines.voteSpammer);
 
 			if(GUILayout.Button("Close Meeting"))
 			{
 				CloseMeeting();
 			}
 
-			GUILayout.Space(5);
-			GUILayout.Label("Shapeshift Controls:");
+			Controls.Subheader("Shapeshift Controls");
 			if(GUILayout.Button("Shapeshift Everyone Into Me"))
 			{
 				ShapeshiftAll(PlayerControl.LocalPlayer);
@@ -159,8 +157,7 @@ namespace HydraMenu.ui.sections
 				RevertAllShapeshift();
 			}
 
-			GUILayout.Space(5);
-			GUILayout.Label("Color Controls:");
+			Controls.Subheader("Color Controls");
 
 			GUILayout.Label($"Change everyone's color to: {selectedColor}");
 			selectedColor = Controls.HorizontalColorSlider(selectedColor);
@@ -177,10 +174,62 @@ namespace HydraMenu.ui.sections
 				batch.FinishBatch();
 			}
 
-			Controls.GlobalPlayerSpecificToggle("Disco Party", Hydra.routines.discoHost);
+			Controls.GlobalPlayerSpecificToggle("Disco Party", SuperSkidMenuPlugin.routines.discoHost);
 
-			GUILayout.Label($"Color randomization delay: {Hydra.routines.discoHost.RandomizationDelay:F2}s");
-			Hydra.routines.discoHost.RandomizationDelay = GUILayout.HorizontalSlider(Hydra.routines.discoHost.RandomizationDelay, 0.1f, 2.0f);
+			GUILayout.Label($"Color randomization delay: {SuperSkidMenuPlugin.routines.discoHost.RandomizationDelay:F2}s");
+			SuperSkidMenuPlugin.routines.discoHost.RandomizationDelay = GUILayout.HorizontalSlider(SuperSkidMenuPlugin.routines.discoHost.RandomizationDelay, 0.1f, 2.0f);
+		}
+
+		private void RenderSelfClonesCard()
+		{
+			Controls.BeginCard("Self Clones", "Spawn networked copies of yourself that every player in the lobby can see. Grid and text formations are host-only and are cleared when the round starts.");
+
+			if(PlayerControl.LocalPlayer != null && AmongUsClient.Instance != null && !AmongUsClient.Instance.AmHost)
+			{
+				GUILayout.Label("You must be the host of the lobby to spawn clones.", Styles.LabelMuted);
+			}
+
+			GUILayout.Label($"Clones to spawn: {SuperSkidMenuPlugin.routines.playerClones.SpawnCount}");
+			SuperSkidMenuPlugin.routines.playerClones.SpawnCount = Mathf.RoundToInt(GUILayout.HorizontalSlider(SuperSkidMenuPlugin.routines.playerClones.SpawnCount, 1, SuperSkidMenu.routines.PlayerClonesRoutine.MaxClones));
+
+			int activeClones = SuperSkidMenuPlugin.routines.playerClones.GetCloneCount();
+			int pendingClones = SuperSkidMenuPlugin.routines.playerClones.GetPendingCount();
+			string cloneStatus = $"Active clones: {activeClones}";
+			if(pendingClones > 0)
+			{
+				cloneStatus += SuperSkidMenuPlugin.routines.playerClones.IsRemovingClones()
+					? $" (clearing old clones, then spawning {pendingClones})"
+					: $" (spawning {pendingClones} more...)";
+			}
+			else if(SuperSkidMenuPlugin.routines.playerClones.IsRemovingClones())
+			{
+				cloneStatus += " (clearing...)";
+			}
+			GUILayout.Label(cloneStatus, activeClones > 0 || pendingClones > 0 ? Styles.LabelAccent : Styles.LabelMuted);
+
+			GUILayout.BeginHorizontal();
+			if(Controls.PrimaryButton("Spawn Clones"))
+			{
+				SuperSkidMenuPlugin.routines.playerClones.SpawnClones(SuperSkidMenuPlugin.routines.playerClones.SpawnCount);
+			}
+
+			if(GUILayout.Button("Clear Clones"))
+			{
+				SuperSkidMenuPlugin.routines.playerClones.ClearClones();
+			}
+			GUILayout.EndHorizontal();
+
+			GUILayout.Space(4 * MainUI.scale);
+			GUILayout.Label("Text from clones (supports Cyrillic and Latin):");
+			GUILayout.BeginHorizontal();
+			cloneText = Controls.TextInput("selfCloneText", cloneText, 24);
+			if(Controls.PrimaryButton("Spawn Text", GUILayout.Width(112 * MainUI.scale)))
+			{
+				SuperSkidMenuPlugin.routines.playerClones.SpawnText(cloneText);
+			}
+			GUILayout.EndHorizontal();
+
+			Controls.EndCard();
 		}
 
 		private void ForceStartGame()
@@ -188,7 +237,7 @@ namespace HydraMenu.ui.sections
 			// Local lobbies are the only lobbies where we can start the game without host
 			if(AmongUsClient.Instance.NetworkMode != NetworkModes.LocalGame && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Start Game", "This feature can only be used if you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Start Game", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
@@ -196,7 +245,7 @@ namespace HydraMenu.ui.sections
 			// If we attempt to start the game twice, then all players will send another ClientReady message, and the entire lobby will be kicked
 			if(AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started && Utilities.IsAnticheatPresent())
 			{
-				Hydra.notifications.Send("Start Game", "The game has already been started.");
+				SuperSkidMenuPlugin.notifications.Send("Start Game", "The game has already been started.");
 				return;
 			}
 
@@ -215,13 +264,13 @@ namespace HydraMenu.ui.sections
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("End Game", "You must be the host of the lobby in order to use this feature.");
+				SuperSkidMenuPlugin.notifications.Send("End Game", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("End Game", "The game must have started in order for this feature to work.");
+				SuperSkidMenuPlugin.notifications.Send("End Game", "The game must have started in order for this feature to work.");
 				return;
 			}
 
@@ -235,7 +284,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				Hydra.notifications.Send("Murder Player", "This option can only be used inside of a game.");
+				SuperSkidMenuPlugin.notifications.Send("Murder Player", "This option can only be used inside of a game.");
 				return;
 			}
 
@@ -243,13 +292,13 @@ namespace HydraMenu.ui.sections
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Murder Player", "This feature can only be used once the game has started.");
+				SuperSkidMenuPlugin.notifications.Send("Murder Player", "This feature can only be used once the game has started.");
 				return;
 			}
 
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Murder Player", "This feature can only be used if you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Murder Player", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
@@ -274,18 +323,18 @@ namespace HydraMenu.ui.sections
 
 		private static void SpawnLobby()
 		{
-			Hydra.Log.LogInfo($"Attempting to spawn lobby");
+			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to spawn lobby");
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Spawn Lobby", "This feature can only be used if you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Spawn Lobby", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
 			InnerNetObject lobbyPrefab = AmongUsClient.Instance.NonAddressableSpawnableObjects.First((obj) => obj.SpawnId == (uint)SpawnType.LobbyBehavior);
 			if(lobbyPrefab == null)
 			{
-				Hydra.Log.LogError($"Failed to find LobbyBehavior prefab in NonAddressableSpawnableObjects");
+				SuperSkidMenuPlugin.Log.LogError($"Failed to find LobbyBehavior prefab in NonAddressableSpawnableObjects");
 				return;
 			}
 
@@ -295,41 +344,41 @@ namespace HydraMenu.ui.sections
 			batch.QueueSpawn(lobby, -2, SpawnFlags.None);
 			batch.FinishBatch();
 
-			Hydra.notifications.Send("Spawn Lobby", "A new instance of the lobby has been spawned.", 5);
+			SuperSkidMenuPlugin.notifications.Send("Spawn Lobby", "A new instance of the lobby has been spawned.", 5);
 		}
 
 		private static void DespawnLobby()
 		{
-			Hydra.Log.LogInfo($"Attempting to despawn lobby");
+			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to despawn lobby");
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Despawn Lobby", "This feature can only be used if you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Despawn Lobby", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
 			if(lobbyList.Count == 0)
 			{
-				Hydra.notifications.Send("Despawn Lobby", "The lobby map has already been despawned.", 10);
+				SuperSkidMenuPlugin.notifications.Send("Despawn Lobby", "The lobby map has already been despawned.", 10);
 				return;
 			}
 
 			InnerNetObject lobby = lobbyList.Dequeue();
 			lobby.Despawn();
 
-			Hydra.notifications.Send("Despawn Lobby", "The lobby map has been despawned.", 5);
+			SuperSkidMenuPlugin.notifications.Send("Despawn Lobby", "The lobby map has been despawned.", 5);
 		}
 
 		public static IEnumerator SpawnMap(byte mapId)
 		{
-			Hydra.Log.LogInfo($"Attempting to spawn in map id {mapId}");
+			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to spawn in map id {mapId}");
 
 			// The Utilities::IsAnticheatPresent function does not work perfectly here
 			// We are able to spawn in any maps we want without host in local, or even skeld.net lobbies
 			// however +25 modded protocol lobbies, while having much of their anticheat checks disabled, still has checks against non-hosts sending spawn messages
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Spawn Map", "This feature can only be used if you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Spawn Map", "This feature can only be used if you are the host of the lobby.");
 				yield break;
 			}
 
@@ -342,42 +391,42 @@ namespace HydraMenu.ui.sections
 			batch.QueueSpawn(ship, -2, SpawnFlags.None);
 			batch.FinishBatch();
 
-			Hydra.notifications.Send("Spawn Map", $"{(MapNames)mapId} has been spawned.", 5);
+			SuperSkidMenuPlugin.notifications.Send("Spawn Map", $"{(MapNames)mapId} has been spawned.", 5);
 		}
 
 		private static void DespawnMap()
 		{
-			Hydra.Log.LogInfo($"Attempting to despawn map");
+			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to despawn map");
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Despawn Map", "This feature can only be used if you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Despawn Map", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
 			if(shipList.Count == 0)
 			{
-				Hydra.notifications.Send("Despawn Map", "The current map has already been despawned.", 10);
+				SuperSkidMenuPlugin.notifications.Send("Despawn Map", "The current map has already been despawned.", 10);
 				return;
 			}
 
 			InnerNetObject ship = shipList.Dequeue();
 			ship.Despawn();
 
-			Hydra.notifications.Send("Despawn Map", "The current map has been despawned.", 5);
+			SuperSkidMenuPlugin.notifications.Send("Despawn Map", "The current map has been despawned.", 5);
 		}
 
 		private void CloseMeeting()
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Close Meeting", "This feature can only be used if you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Close Meeting", "This feature can only be used if you are the host of the lobby.");
 				return;
 			}
 
 			if(MeetingHud.Instance == null)
 			{
-				Hydra.notifications.Send("Close Meeting", "This option can only be during a meeting.");
+				SuperSkidMenuPlugin.notifications.Send("Close Meeting", "This option can only be during a meeting.");
 				return;
 			}
 
@@ -392,19 +441,19 @@ namespace HydraMenu.ui.sections
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
+				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
+				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
 				return;
 			}
 
 			if(hasAnticheat && ModuleManager.npiShim.Enabled)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "This feature is unavailable.");
+				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "This feature is unavailable.");
 				return;
 			}
 
@@ -445,19 +494,19 @@ namespace HydraMenu.ui.sections
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
+				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
+				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
 				return;
 			}
 
 			if(hasAnticheat && ModuleManager.npiShim.Enabled)
 			{
-				Hydra.notifications.Send("Shapeshift Player", "This feature is unavailable.");
+				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "This feature is unavailable.");
 				return;
 			}
 

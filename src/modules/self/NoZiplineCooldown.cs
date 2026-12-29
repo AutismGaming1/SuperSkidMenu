@@ -1,4 +1,4 @@
-﻿namespace HydraMenu.modules.self
+﻿namespace SuperSkidMenu.modules.self
 {
 	internal class NoZiplineCooldown : Module
 	{

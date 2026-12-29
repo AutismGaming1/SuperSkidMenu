@@ -1,10 +1,10 @@
-using HydraMenu.modules;
-using HydraMenu.network;
+using SuperSkidMenu.modules;
+using SuperSkidMenu.network;
 using InnerNet;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.routines
+namespace SuperSkidMenu.routines
 {
 	// Spawns networked copies of the local player. The clones are real PlayerControl net objects owned by the host,
 	// so every client in the lobby receives and renders them. They use the local player's PlayerId, which means
@@ -25,7 +25,7 @@ namespace HydraMenu.routines
 		// disconnects us, so despawns are sent in small chunks instead of all at once.
 		private const int MAX_DESPAWNS_PER_CHUNK = 8;
 
-		// Persisted in the Hydra config
+		// Persisted in the SuperSkidMenu config
 		public int SpawnCount { get; set; } = 10;
 
 		private readonly List<PlayerControl> clones = new List<PlayerControl>();
@@ -90,7 +90,7 @@ namespace HydraMenu.routines
 			if(pendingPositions.Count == 0)
 			{
 				int count = clones.Count;
-				Hydra.notifications.Send(DISPLAY_NAME, $"Spawned {count} clone{(count == 1 ? "" : "s")}.", 5);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, $"Spawned {count} clone{(count == 1 ? "" : "s")}.", 5);
 			}
 		}
 
@@ -99,25 +99,25 @@ namespace HydraMenu.routines
 			AmongUsClient client = AmongUsClient.Instance;
 			if(PlayerControl.LocalPlayer == null || PlayerControl.LocalPlayer.Data == null)
 			{
-				Hydra.notifications.Send(DISPLAY_NAME, "You must be inside of a lobby or game in order for this feature to work.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "You must be inside of a lobby or game in order for this feature to work.", 10);
 				return false;
 			}
 
 			if(client == null || (client.GameState != InnerNetClient.GameStates.Joined && client.GameState != InnerNetClient.GameStates.Started))
 			{
-				Hydra.notifications.Send(DISPLAY_NAME, "Clones can only be spawned in a lobby or during a game.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "Clones can only be spawned in a lobby or during a game.", 10);
 				return false;
 			}
 
 			if(!client.AmHost)
 			{
-				Hydra.notifications.Send(DISPLAY_NAME, "You must be the host of the lobby in order to spawn clones.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "You must be the host of the lobby in order to spawn clones.", 10);
 				return false;
 			}
 
 			if(client.PlayerPrefab == null)
 			{
-				Hydra.notifications.Send(DISPLAY_NAME, "The player prefab is not available right now.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The player prefab is not available right now.", 10);
 				return false;
 			}
 
@@ -140,26 +140,26 @@ namespace HydraMenu.routines
 			string normalizedText = CloneTextFont.NormalizeText(text);
 			if(string.IsNullOrEmpty(normalizedText))
 			{
-				Hydra.notifications.Send(DISPLAY_NAME, "Enter some supported text to spawn from clones.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "Enter some supported text to spawn from clones.", 10);
 				return;
 			}
 
 			if(!CloneTextFont.TryGetCellSize(normalizedText, out float cellSize))
 			{
-				Hydra.notifications.Send(DISPLAY_NAME, "The text is too long. Use a shorter message.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The text is too long. Use a shorter message.", 10);
 				return;
 			}
 
 			List<Vector2> cells = CloneTextFont.GetPositions(normalizedText, cellSize);
 			if(cells.Count == 0)
 			{
-				Hydra.notifications.Send(DISPLAY_NAME, "The text contains no characters that can be drawn.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The text contains no characters that can be drawn.", 10);
 				return;
 			}
 
 			if(cells.Count > MaxTextClones)
 			{
-				Hydra.notifications.Send(DISPLAY_NAME, $"That text needs {cells.Count} clones, but the limit is {MaxTextClones}. Use a shorter message.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, $"That text needs {cells.Count} clones, but the limit is {MaxTextClones}. Use a shorter message.", 10);
 				return;
 			}
 
@@ -192,7 +192,7 @@ namespace HydraMenu.routines
 			nextActionTime = 0f;
 			if(!Enabled) Enabled = true;
 
-			Hydra.notifications.Send(DISPLAY_NAME, notification, 5);
+			SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, notification, 5);
 		}
 
 		public void ClearClones()
@@ -359,7 +359,7 @@ namespace HydraMenu.routines
 			}
 			catch(System.Exception e)
 			{
-				Hydra.Log.LogWarning($"Failed to despawn clone chunk cleanly: {e}");
+				SuperSkidMenuPlugin.Log.LogWarning($"Failed to despawn clone chunk cleanly: {e}");
 			}
 		}
 
@@ -385,7 +385,7 @@ namespace HydraMenu.routines
 				}
 				catch(System.Exception e)
 				{
-					Hydra.Log.LogWarning($"Failed to despawn clones cleanly: {e}");
+					SuperSkidMenuPlugin.Log.LogWarning($"Failed to despawn clones cleanly: {e}");
 				}
 			}
 

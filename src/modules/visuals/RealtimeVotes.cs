@@ -1,9 +1,9 @@
-﻿using HydraMenu.network;
+﻿using SuperSkidMenu.network;
 using InnerNet;
 using System.Linq;
 using UnityEngine;
 
-namespace HydraMenu.modules.visuals
+namespace SuperSkidMenu.modules.visuals
 {
 	internal class RealtimeVotes : Module
 	{

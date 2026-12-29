@@ -1,42 +1,47 @@
 ﻿using AmongUs.Data;
 using AmongUs.GameOptions;
-using HydraMenu.assets;
-using HydraMenu.modules;
-using HydraMenu.network;
+using SuperSkidMenu.assets;
+using SuperSkidMenu.modules;
+using SuperSkidMenu.network;
 using InnerNet;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace HydraMenu.ui.sections
+namespace SuperSkidMenu.ui.sections
 {
 	internal class PlayersSection : Section
 	{
-		public PlayersSection() : base("Players") { }
+		public PlayersSection() : base("Players", "Inspect players and run targeted actions.") { }
+
+		public override bool UseScrollView
+		{
+			get { return false; }
+		}
 
 		public static Vector2 PlayerPaneSize
 		{
-			get { return new Vector2(100 * MainUI.scale, MainUI.WindowSize.y - MainUI.HeaderSize.y); }
+			get { return new Vector2(152 * MainUI.scale, MainUI.ContentSize.y); }
 		}
 
 		public static Vector2 PlayerPanePosition
 		{
-			get { return new Vector2(MainUI.SectionListPosition.x + MainUI.SectionListSize.x, MainUI.HeaderSize.y + MainUI.HeaderPosition.y); }
+			get { return new Vector2(MainUI.ContentPosition.x, MainUI.ContentPosition.y); }
 		}
 
 		public static Vector2 PlayerButtonSize
 		{
-			get { return new Vector2(PlayerPaneSize.x, 30 * MainUI.scale); }
+			get { return new Vector2(PlayerPaneSize.x, 27 * MainUI.scale); }
 		}
 
 		public static Vector2 PlayerOptionsSize
 		{
-			get { return new Vector2(MainUI.WindowSize.x - MainUI.SectionListSize.x - PlayerPaneSize.x, MainUI.WindowSize.y - MainUI.HeaderSize.y); }
+			get { return new Vector2(MainUI.ContentSize.x - PlayerPaneSize.x, MainUI.ContentSize.y); }
 		}
 
 		public static Vector2 PlayerOptionsPosition
 		{
-			get { return new Vector2(PlayerPanePosition.x + PlayerPaneSize.x, MainUI.HeaderPosition.y + MainUI.HeaderSize.y); }
+			get { return new Vector2(PlayerPaneSize.x, 0f); }
 		}
 
 		public static Vector2 PlayerColorBoxSize
@@ -65,7 +70,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(PlayerControl.AllPlayerControls.Count == 0)
 			{
-				GUILayout.Label("There are currently no online players.");
+				GUILayout.Label("There are currently no online players.", Styles.LabelMuted);
 				return;
 			}
 
@@ -155,14 +160,14 @@ namespace HydraMenu.ui.sections
 			GUILayout.Label(playerInfo);
 
 			Controls.PlayerSpecificToggle("Spectate", ModuleManager.spectatePlayer, target);
-			Controls.PlayerSpecificToggle("Pet Player", Hydra.routines.petPlayer, target);
-			Controls.PlayerSpecificToggle("Follow", Hydra.routines.playerFollower, target);
-			Controls.PlayerSpecificToggle("Place in Jail", Hydra.routines.jailPlayer, target);
-			Controls.PlayerSpecificToggle("Spam Teleports", Hydra.routines.teleportSpammer, target);
+			Controls.PlayerSpecificToggle("Pet Player", SuperSkidMenuPlugin.routines.petPlayer, target);
+			Controls.PlayerSpecificToggle("Follow", SuperSkidMenuPlugin.routines.playerFollower, target);
+			Controls.PlayerSpecificToggle("Place in Jail", SuperSkidMenuPlugin.routines.jailPlayer, target);
+			Controls.PlayerSpecificToggle("Spam Teleports", SuperSkidMenuPlugin.routines.teleportSpammer, target);
 
 			if(!hasAnticheat)
 			{
-				Controls.PlayerSpecificToggle("Spam Zipline", Hydra.routines.ziplineSpammer, target);
+				Controls.PlayerSpecificToggle("Spam Zipline", SuperSkidMenuPlugin.routines.ziplineSpammer, target);
 			}
 
 			Controls.PlayerSpecificToggle("Whisper", ModuleManager.whisper, target);
@@ -205,7 +210,7 @@ namespace HydraMenu.ui.sections
 			{
 				VoteBanSystem.Instance.CmdAddVote(target.OwnerId);
 
-				Hydra.notifications.Send("Votekick Player", $"{target.Data.PlayerName} has been votekicked. ({Utilities.GetVotekickCount(VoteBanSystem.Instance, target.OwnerId)}/3)");
+				SuperSkidMenuPlugin.notifications.Send("Votekick Player", $"{target.Data.PlayerName} has been votekicked. ({Utilities.GetVotekickCount(VoteBanSystem.Instance, target.OwnerId)}/3)");
 			}
 
 			if(GUILayout.Button("Kick Player"))
@@ -223,14 +228,13 @@ namespace HydraMenu.ui.sections
 				Teleporter.TeleportToVent(target, selectedVent);
 			}
 
-			GUILayout.Space(5);
-			GUILayout.Label("Host Only Features:" + (AmongUsClient.Instance.AmHost ? "" : "\n(Using these will get you kicked!)"));
+			Controls.Subheader("Host Only Features" + (AmongUsClient.Instance.AmHost ? "" : "\n(Using these will get you kicked!)"));
 
 			Controls.PlayerSpecificToggle("Auto Report Bodies As", ModuleManager.autoReportBodies, target);
-			Controls.PlayerSpecificToggle("Disco Mode", Hydra.routines.discoHost, target);
-			Controls.PlayerSpecificToggle("Infinite Role Cooldown", Hydra.routines.infiniteRoleCooldown, target);
+			Controls.PlayerSpecificToggle("Disco Mode", SuperSkidMenuPlugin.routines.discoHost, target);
+			Controls.PlayerSpecificToggle("Infinite Role Cooldown", SuperSkidMenuPlugin.routines.infiniteRoleCooldown, target);
 			Controls.PlayerSpecificToggle("Vote Immune", ModuleManager.voteImmune, target);
-			Controls.PlayerSpecificToggle("Spam Votes As", Hydra.routines.voteSpammer, target);
+			Controls.PlayerSpecificToggle("Spam Votes As", SuperSkidMenuPlugin.routines.voteSpammer, target);
 
 			if(GUILayout.Button("Revive Player"))
 			{
@@ -289,8 +293,7 @@ namespace HydraMenu.ui.sections
 			}
 			GUILayout.EndHorizontal();
 
-			GUILayout.Space(5);
-			GUILayout.Label("Game Options Modifier:");
+			Controls.Subheader("Game Options Modifier");
 
 			GUILayout.BeginHorizontal();
 			if(GUILayout.Button("Blind"))
@@ -368,7 +371,7 @@ namespace HydraMenu.ui.sections
 				GameOptions.SendGameOptionsToClient(gameOptions, target.OwnerId);
 			}
 
-			GUILayout.Space(5);
+			Controls.Subheader("Color & Level");
 			GUILayout.Label($"Change color to: {selectedColor}");
 			selectedColor = Controls.HorizontalColorSlider(selectedColor);
 
@@ -400,13 +403,13 @@ namespace HydraMenu.ui.sections
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Assign Tasks", "You must be the host of the lobby in order to use this feature.");
+				SuperSkidMenuPlugin.notifications.Send("Assign Tasks", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			target.Data.RpcSetTasks(tasks);
 
-			Hydra.notifications.Send("Assign Tasks", $"Assigned {target.Data.PlayerName} {tasks.Length} tasks.", 5f);
+			SuperSkidMenuPlugin.notifications.Send("Assign Tasks", $"Assigned {target.Data.PlayerName} {tasks.Length} tasks.", 5f);
 		}
 
 		private void AttemptMurder(PlayerControl target)
@@ -415,43 +418,43 @@ namespace HydraMenu.ui.sections
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Murder Player", $"You can only kill players once the game has started.");
+				SuperSkidMenuPlugin.notifications.Send("Murder Player", $"You can only kill players once the game has started.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.AmHost)
 			{
-				Hydra.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are the host so we can use the MurderPlayer RPC");
+				SuperSkidMenuPlugin.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are the host so we can use the MurderPlayer RPC");
 				PlayerControl.LocalPlayer.RpcMurderPlayer(target, true);
-				Hydra.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
+				SuperSkidMenuPlugin.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
 				return;
 			}
 
 			if(!hasAnticheat)
 			{
-				Hydra.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are are in a host-authoritative lobby so we can use the MurderPlayer RPC");
+				SuperSkidMenuPlugin.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are are in a host-authoritative lobby so we can use the MurderPlayer RPC");
 				PlayerControl.LocalPlayer.RpcMurderPlayer(target, true);
-				Hydra.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
+				SuperSkidMenuPlugin.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
 				return;
 			}
 
-			Hydra.Log.LogInfo($"Attempting to kill {target.Data.PlayerName}, we are not the host so we have to use the CheckMurder RPC");
+			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to kill {target.Data.PlayerName}, we are not the host so we have to use the CheckMurder RPC");
 
 			// The CheckMurder RPC handler will not authorize kills if you are not the imposter, or you are inside a meeting
 			// There are more checks, but I do not think it is worth adding them all here
 			if(!RoleManager.IsImpostorRole(PlayerControl.LocalPlayer.Data.RoleType))
 			{
-				Hydra.notifications.Send("Murder Player", "You can only murder players when you are an Impostor, unless you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Murder Player", "You can only murder players when you are an Impostor, unless you are the host of the lobby.");
 				return;
 			}
 
 			if(MeetingHud.Instance != null)
 			{
-				Hydra.notifications.Send("Murder Player", "You can only murder players outside of meetings, unless you are the host of the lobby.");
+				SuperSkidMenuPlugin.notifications.Send("Murder Player", "You can only murder players outside of meetings, unless you are the host of the lobby.");
 				return;
 			}
 
-			Hydra.notifications.Send("Murder Player", $"Attempted to kill {target.Data.PlayerName}.", 5);
+			SuperSkidMenuPlugin.notifications.Send("Murder Player", $"Attempted to kill {target.Data.PlayerName}.", 5);
 			PlayerControl.LocalPlayer.CmdCheckMurder(target);
 		}
 
@@ -459,13 +462,13 @@ namespace HydraMenu.ui.sections
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Force Votes", "You must be the host of the lobby in order to use this feature.");
+				SuperSkidMenuPlugin.notifications.Send("Force Votes", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(MeetingHud.Instance == null)
 			{
-				Hydra.notifications.Send("Force Votes", "This option can only be used when there is an active meeting.");
+				SuperSkidMenuPlugin.notifications.Send("Force Votes", "This option can only be used when there is an active meeting.");
 				return;
 			}
 
@@ -490,7 +493,7 @@ namespace HydraMenu.ui.sections
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Eject Player", "You must be the host of the lobby in order to use this feature.");
+				SuperSkidMenuPlugin.notifications.Send("Eject Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
@@ -512,18 +515,18 @@ namespace HydraMenu.ui.sections
 
 		private void AttemptFrameForKillingAll(PlayerControl target)
 		{
-			Hydra.Log.LogInfo($"Attempting to frame {target.Data.PlayerName} for killing all players...");
+			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to frame {target.Data.PlayerName} for killing all players...");
 
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				Hydra.notifications.Send("Framer", "You must be the host of the lobby in order to use this option.");
+				SuperSkidMenuPlugin.notifications.Send("Framer", "You must be the host of the lobby in order to use this option.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				Hydra.notifications.Send("Framer", "The game must have started for this option for this option to work.");
+				SuperSkidMenuPlugin.notifications.Send("Framer", "The game must have started for this option for this option to work.");
 				return;
 			}
 
@@ -551,7 +554,7 @@ namespace HydraMenu.ui.sections
 			}
 
 			batch.FinishBatch();
-			Hydra.notifications.Send("Framer", $"Framed {target.Data.PlayerName} for killing all players!");
+			SuperSkidMenuPlugin.notifications.Send("Framer", $"Framed {target.Data.PlayerName} for killing all players!");
 		}
 	}
 }

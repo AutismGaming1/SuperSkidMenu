@@ -1,8 +1,8 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using Hazel;
-using HydraMenu.features;
+using SuperSkidMenu.features;
 
-namespace HydraMenu.anticheat
+namespace SuperSkidMenu.anticheat
 {
 	internal abstract class GameDataCheck : IFeature
 	{

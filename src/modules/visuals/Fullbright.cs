@@ -1,4 +1,4 @@
-namespace HydraMenu.modules.visuals
+namespace SuperSkidMenu.modules.visuals
 {
 	internal class Fullbright : Module
 	{
