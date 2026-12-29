@@ -22,6 +22,9 @@ namespace SuperSkidMenu.ui
 		private static int _builtColor = -1;
 		private static float _builtOpacity = -1f;
 		private static float _builtScale = -1f;
+		// Kept as a liveness probe: if a scene load unloads runtime textures, this becomes null
+		// and Ensure() rebuilds the flat styles instead of rendering invisible backgrounds.
+		private static Texture2D _sentinel;
 
 		private static GUIStyle _plain, _label, _button, _primaryButton, _sliderTrack, _sliderThumb, _scrollTrack, _scrollThumb;
 		private static GUIStyle _labelStrong, _labelMuted, _labelAccent, _subheader, _sectionTitle, _sectionDescription;
@@ -75,6 +78,7 @@ namespace SuperSkidMenu.ui
 
 			texture = new Texture2D(1, 1, TextureFormat.RGBA32, false);
 			texture.name = "Lite_" + name;
+			texture.hideFlags = HideFlags.HideAndDontSave;
 			texture.wrapMode = TextureWrapMode.Clamp;
 			texture.filterMode = FilterMode.Point;
 			texture.SetPixel(0, 0, color);
@@ -117,6 +121,7 @@ namespace SuperSkidMenu.ui
 		public static void Clear()
 		{
 			_built = false;
+			_sentinel = null;
 			foreach(Texture2D texture in Textures.Values)
 			{
 				if(texture != null) Object.Destroy(texture);
@@ -127,7 +132,10 @@ namespace SuperSkidMenu.ui
 
 		public static void Ensure()
 		{
+			// A destroyed texture makes Unity's object compare equal to null, so this also
+			// catches textures unloaded on a scene change even if _built wasn't reset.
 			if(_built
+				&& _sentinel != null
 				&& _builtColor == (int)Styles.primaryColor
 				&& Mathf.Abs(_builtOpacity - Styles.menuOpacity) < 0.001f
 				&& Mathf.Abs(_builtScale - MainUI.scale) < 0.001f) return;
@@ -256,6 +264,7 @@ namespace SuperSkidMenu.ui
 			_notifMessage = Make(null, text2, Mathf.Max(8, (int)(10 * s)), TextAnchor.UpperLeft, wrap: true, clip: true);
 			_progressTrack = Make(Flat("ptrack", A(Color.white, 0.08f)), text2, 8, TextAnchor.MiddleCenter);
 			_progressFill = Make(Flat("pfill", accent), text2, 8, TextAnchor.MiddleCenter);
+			_sentinel = _window.normal.background;
 		}
 
 		public static GUIStyle GetColorBox(string colorName, Color color)

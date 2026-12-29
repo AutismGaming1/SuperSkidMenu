@@ -1048,6 +1048,7 @@ namespace SuperSkidMenu.ui
 
 			Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
 			texture.name = name;
+			texture.hideFlags = HideFlags.HideAndDontSave;
 			texture.wrapMode = TextureWrapMode.Clamp;
 			texture.filterMode = FilterMode.Bilinear;
 
@@ -1090,6 +1091,7 @@ namespace SuperSkidMenu.ui
 
 			Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
 			texture.name = name;
+			texture.hideFlags = HideFlags.HideAndDontSave;
 			texture.wrapMode = TextureWrapMode.Clamp;
 			texture.filterMode = FilterMode.Bilinear;
 
