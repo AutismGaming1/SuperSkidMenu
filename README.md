@@ -10,6 +10,7 @@ It is a community fork of **Hydra**, the classic Among Us mod menu originally cr
 - Dark rounded window with a live header that shows your current state (`HOST` / `CLIENT`, `LOBBY` / `IN GAME` or `MAIN MENU`)
 - Modern sidebar navigation, section descriptions, pill switches, rounded buttons, sliders, cards and toast notifications with a lifetime bar
 - Configurable accent color, window opacity and UI scale
+- **Lite GUI mode** for weaker PCs: flat compact window with a colored top bar, two-row horizontal tab strip, cached styles, solid 1×1 textures, no rounded corners/gradients/shadows and no notification animations — switch it on in **Menu → Appearance → Lite GUI** (saved as `LiteMode` in config)
 - Draggable window, arrow-key tab switching and mobile support (floating **S** button, three-finger tap, touch scrolling)
 
 ### Host tab — including Self Clones
@@ -51,6 +52,7 @@ Configs are stored in `BepInEx/config/SuperSkidMenu/SuperSkidMenu.json`.
 - Press **Insert** (default key, can be changed in the config / `Menu` section) to toggle the menu.
 - Use the sidebar or the **Up / Down** arrow keys to switch tabs.
 - Most features apply immediately when toggled. Host-only features are placed in the **Host** tab.
+- If the game lags while the menu is open on a weaker PC, enable **Lite GUI** in **Menu → Appearance**. Lite mode uses a compact flat layout (640×520), a two-row tab bar on top instead of the sidebar, and pre-built cached styles with no animations.
 - Notifications appear in the bottom-right corner and show their remaining lifetime.
 
 ### Self Clones tips

@@ -13,6 +13,12 @@ namespace SuperSkidMenu.ui.sections
 		public override void Render()
 		{
 			Controls.BeginCard("Appearance", "Tune the look of SuperSkidMenu. Theme changes apply immediately.");
+			bool lite = Controls.Toggle(Styles.liteMode, "Lite GUI (flat, cached, for weaker PCs)");
+			if(lite != Styles.liteMode)
+			{
+				Styles.SetLiteMode(lite);
+			}
+
 			SuperSkidMenuPlugin.notifications.DisableNotifications = Controls.Toggle(SuperSkidMenuPlugin.notifications.DisableNotifications, "Disable Notifications");
 
 			GUILayout.Label($"Accent Color: {Styles.primaryColor}");

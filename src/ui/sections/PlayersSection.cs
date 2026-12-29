@@ -31,7 +31,7 @@ namespace SuperSkidMenu.ui.sections
 
 		public static Vector2 PlayerButtonSize
 		{
-			get { return new Vector2(PlayerPaneSize.x, 27 * MainUI.scale); }
+			get { return new Vector2(PlayerPaneSize.x, (Styles.liteMode ? 24 : 27) * MainUI.scale); }
 		}
 
 		public static Vector2 PlayerOptionsSize

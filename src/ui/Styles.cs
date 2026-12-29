@@ -29,6 +29,15 @@ namespace SuperSkidMenu.ui
 
 		public static float menuOpacity = 0.92f;
 		public static UIColors primaryColor = UIColors.Cyan;
+		// Lite GUI mode: flat, compact and fully cached styles for weaker PCs
+		public static bool liteMode = false;
+
+		public static void SetLiteMode(bool value)
+		{
+			if(liteMode == value) return;
+			liteMode = value;
+			ClearCache();
+		}
 
 		public static readonly Color BgTop = Hex(0x162033);
 		public static readonly Color BgBottom = Hex(0x0A0F19);
@@ -97,6 +106,22 @@ namespace SuperSkidMenu.ui
 		{
 			GUISkin skin = GUI.skin;
 			if(skin == null) return;
+
+			if(liteMode)
+			{
+				LiteStyles.Ensure();
+				skin.label = LiteStyles.Label;
+				skin.button = LiteStyles.Button;
+				skin.box = LiteStyles.Plain;
+				skin.scrollView = LiteStyles.Plain;
+				skin.horizontalSlider = LiteStyles.SliderTrack;
+				skin.horizontalSliderThumb = LiteStyles.SliderThumb;
+				skin.verticalScrollbar = LiteStyles.ScrollbarTrack;
+				skin.verticalScrollbarThumb = LiteStyles.ScrollbarThumb;
+				skin.verticalScrollbarUpButton = LiteStyles.Plain;
+				skin.verticalScrollbarDownButton = LiteStyles.Plain;
+				return;
+			}
 
 			skin.label = Label;
 			skin.button = Button;
@@ -382,6 +407,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.LabelStrong;
 				GUIStyle style = new GUIStyle(Label);
 				style.normal.textColor = TextPrimary;
 				style.wordWrap = false;
@@ -393,6 +419,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.LabelMuted;
 				GUIStyle style = new GUIStyle(Label);
 				style.fontSize = Mathf.Max(8, (int)(10.5f * S));
 				style.normal.textColor = TextMuted;
@@ -404,6 +431,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.LabelAccent;
 				GUIStyle style = new GUIStyle(Label);
 				style.normal.textColor = Accent;
 				style.fontStyle = FontStyle.Bold;
@@ -416,6 +444,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.Subheader;
 				GUIStyle style = new GUIStyle();
 				style.fontSize = Mathf.Max(10, (int)(13 * S));
 				style.fontStyle = FontStyle.Bold;
@@ -457,6 +486,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.MainBox;
 				GUIStyle style = new GUIStyle();
 				style.normal.background = Rounded("panel", A(PanelFill, O(0.72f)), A(PanelFill, O(0.72f)), A(CardBorder, O(0.65f)), 10f, 1f);
 				style.border = RO(10, 10, 10, 10);
@@ -817,6 +847,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.TextInput;
 				GUIStyle style = new GUIStyle();
 				style.normal.background = Rounded("input", A(FieldFill, O(0.95f)), A(FieldFill, O(0.95f)), A(CardBorder, O(0.90f)), 8f, 1f);
 				style.normal.textColor = TextPrimary;
@@ -834,6 +865,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.TextInputFocused;
 				Color accent = Accent;
 				GUIStyle style = new GUIStyle(TextInput);
 				style.normal.background = Rounded("input_focused", A(FieldFill, O(0.98f)), A(FieldFill, O(0.98f)), accent, 8f, 1f);
@@ -850,6 +882,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.PlayerBox;
 				GUIStyle style = new GUIStyle();
 				style.normal.textColor = TextSecondary;
 				style.hover.textColor = TextPrimary;
@@ -868,6 +901,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.PlayerBoxActive;
 				Color accent = Accent;
 				GUIStyle style = new GUIStyle(PlayerBox);
 				style.normal.background = Rounded("player_active", Color.Lerp(accent, Color.white, 0.15f), Color.Lerp(accent, Color.black, 0.08f), A(Color.white, 0.20f), 8f, 1f);
@@ -886,6 +920,7 @@ namespace SuperSkidMenu.ui
 
 		public static GUIStyle CreateCrewmateColorBox(string colorName, Color color)
 		{
+			if(liteMode) return LiteStyles.GetColorBox(colorName, color);
 			GUIStyle style = new GUIStyle();
 			style.normal.background = Rounded("color_" + colorName, color, color, A(Color.white, 0.20f), 6f, 1f, 16);
 			style.border = RO(0, 0, 0, 0);
@@ -900,6 +935,7 @@ namespace SuperSkidMenu.ui
 		{
 			get
 			{
+				if(liteMode) return LiteStyles.FloatingButton;
 				Color accent = Accent;
 				GUIStyle style = new GUIStyle();
 				style.normal.background = Rounded("floating_btn", Color.Lerp(accent, Color.white, 0.18f), Color.Lerp(accent, Color.black, 0.12f), A(Color.white, 0.28f), 14f, 1f);
@@ -1089,6 +1125,7 @@ namespace SuperSkidMenu.ui
 				if(texture != null) Object.Destroy(texture);
 			}
 			CachedTextures.Clear();
+			LiteStyles.Clear();
 		}
 	}
 }

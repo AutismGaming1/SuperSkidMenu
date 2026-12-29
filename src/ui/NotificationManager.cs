@@ -14,14 +14,24 @@ namespace SuperSkidMenu.ui
 			get { return new Vector2(350, 92) * MainUI.scale; }
 		}
 
+		public static Vector2 LiteBoxSize
+		{
+			get { return new Vector2(310, 74) * MainUI.scale; }
+		}
+
 		public static float BoxGap
 		{
-			get { return 10 * MainUI.scale; }
+			get { return (Styles.liteMode ? 6 : 10) * MainUI.scale; }
 		}
 
 		public static float BoxMargin
 		{
-			get { return 16 * MainUI.scale; }
+			get { return (Styles.liteMode ? 12 : 16) * MainUI.scale; }
+		}
+
+		private static Vector2 CurrentBoxSize
+		{
+			get { return Styles.liteMode ? LiteBoxSize : BoxSize; }
 		}
 
 		public void Update()
@@ -56,7 +66,40 @@ namespace SuperSkidMenu.ui
 
 			for(byte i = 0; i < notificationCount; i++)
 			{
-				RenderNotification(i, notifications[i]);
+				if(Styles.liteMode)
+				{
+					RenderNotificationLite(i, notifications[i]);
+				}
+				else
+				{
+					RenderNotification(i, notifications[i]);
+				}
+			}
+		}
+
+		// Flat, animation-free notification used by Lite GUI mode
+		private void RenderNotificationLite(byte position, Notification notification)
+		{
+			float s = MainUI.scale;
+			Vector2 boxSize = LiteBoxSize;
+
+			float boxX = Screen.width - boxSize.x - BoxMargin;
+			float boxY = Screen.height - BoxMargin - boxSize.y - position * (boxSize.y + BoxGap);
+			Rect cardRect = new Rect(boxX, boxY, boxSize.x, boxSize.y);
+
+			GUI.Box(cardRect, GUIContent.none, LiteStyles.NotificationCard);
+			GUI.Box(new Rect(boxX, boxY, 3 * s, boxSize.y), GUIContent.none, LiteStyles.NotificationStripe);
+
+			GUI.Label(new Rect(boxX + 12 * s, boxY + 6 * s, boxSize.x - 20 * s, 18 * s), notification.title, LiteStyles.NotificationTitle);
+			GUI.Label(new Rect(boxX + 12 * s, boxY + 23 * s, boxSize.x - 20 * s, 37 * s), notification.message, LiteStyles.NotificationMessage);
+
+			Rect trackRect = new Rect(boxX + 12 * s, boxY + boxSize.y - 9 * s, boxSize.x - 24 * s, 3 * s);
+			GUI.Box(trackRect, GUIContent.none, LiteStyles.ProgressTrack);
+
+			float progress = Mathf.Clamp01(1f - notification.lifetime / Mathf.Max(0.01f, notification.ttl));
+			if(progress > 0f)
+			{
+				GUI.Box(new Rect(trackRect.x, trackRect.y, trackRect.width * progress, trackRect.height), GUIContent.none, LiteStyles.ProgressFill);
 			}
 		}
 
@@ -107,9 +150,11 @@ namespace SuperSkidMenu.ui
 
 		public int GetMaxNotifications()
 		{
-			float s = MainUI.scale;
-			float availableHeight = Mathf.Max(BoxSize.y + BoxGap, Screen.height - 2f * BoxMargin);
-			return Mathf.Max(1, (int)(availableHeight / (BoxSize.y + BoxGap)));
+			Vector2 boxSize = CurrentBoxSize;
+			float gap = BoxGap;
+			float margin = BoxMargin;
+			float availableHeight = Mathf.Max(boxSize.y + gap, Screen.height - 2f * margin);
+			return Mathf.Max(1, (int)(availableHeight / (boxSize.y + gap)));
 		}
 
 		// The time to live value for a notification should be five seconds if it's a success message, and ten seconds if it's a failure message

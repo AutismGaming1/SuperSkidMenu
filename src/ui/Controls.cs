@@ -48,6 +48,8 @@ namespace SuperSkidMenu.ui
 		// Returns true when the row was clicked.
 		public static bool ToggleRow(string label, bool isOn)
 		{
+			if(Styles.liteMode) return ToggleRowLite(label, isOn);
+
 			float scale = MainUI.scale;
 			float height = 27f * scale;
 			Rect rect = GUILayoutUtility.GetRect(1f, height, GUILayout.ExpandWidth(true), GUILayout.Height(height));
@@ -76,34 +78,68 @@ namespace SuperSkidMenu.ui
 			return clicked;
 		}
 
+		// Flat, cached variant for Lite GUI mode: no rounded pill textures, just a flat row and ON/OFF text
+		private static bool ToggleRowLite(string label, bool isOn)
+		{
+			float scale = MainUI.scale;
+			float height = 24f * scale;
+			Rect rect = GUILayoutUtility.GetRect(1f, height, GUILayout.ExpandWidth(true), GUILayout.Height(height));
+
+			Event currentEvent = Event.current;
+			bool hover = currentEvent != null && rect.Contains(currentEvent.mousePosition);
+
+			bool clicked = GUI.Button(rect, GUIContent.none, LiteStyles.Plain);
+
+			GUIStyle background = isOn
+				? (hover ? LiteStyles.ToggleRowOnHover : LiteStyles.ToggleRowOn)
+				: (hover ? LiteStyles.ToggleRowOffHover : LiteStyles.ToggleRowOff);
+			GUI.Box(rect, GUIContent.none, background);
+
+			float stateWidth = 40f * scale;
+			Rect labelRect = new Rect(rect.x + 9f * scale, rect.y, rect.width - stateWidth - 16f * scale, rect.height);
+			GUI.Label(labelRect, label, isOn ? LiteStyles.ToggleLabelOn : LiteStyles.ToggleLabelOff);
+
+			Rect stateRect = new Rect(rect.xMax - stateWidth, rect.y, stateWidth, rect.height);
+			GUI.Label(stateRect, isOn ? "ON" : "OFF", isOn ? LiteStyles.ToggleStateOn : LiteStyles.ToggleStateOff);
+
+			GUILayout.Space(2f * scale);
+			return clicked;
+		}
+
 		public static bool PrimaryButton(string label, params GUILayoutOption[] options)
 		{
-			return GUILayout.Button(label, Styles.PrimaryButton, options);
+			return GUILayout.Button(label, Styles.liteMode ? LiteStyles.PrimaryButton : Styles.PrimaryButton, options);
 		}
 
 		public static void BeginCard(string title = null, string subtitle = null)
 		{
 			float scale = MainUI.scale;
-			GUILayout.BeginVertical(Styles.Card);
+			bool lite = Styles.liteMode;
+			GUIStyle cardStyle = lite ? LiteStyles.Card : Styles.Card;
+			GUIStyle titleStyle = lite ? LiteStyles.CardTitle : Styles.CardTitle;
+			GUIStyle subtitleStyle = lite ? LiteStyles.CardSubtitle : Styles.CardSubtitle;
+			GUIStyle barStyle = lite ? LiteStyles.AccentBar : Styles.AccentBar;
+
+			GUILayout.BeginVertical(cardStyle);
 
 			if(!string.IsNullOrEmpty(title))
 			{
 				GUILayout.BeginHorizontal();
-				GUILayout.Box(GUIContent.none, Styles.AccentBar, GUILayout.Width(4f * scale), GUILayout.Height(18f * scale));
-				GUILayout.Space(8f * scale);
-				GUILayout.Label(title, Styles.CardTitle, GUILayout.Height(20f * scale));
+				GUILayout.Box(GUIContent.none, barStyle, GUILayout.Width(4f * scale), GUILayout.Height((lite ? 16f : 18f) * scale));
+				GUILayout.Space((lite ? 6f : 8f) * scale);
+				GUILayout.Label(title, titleStyle, GUILayout.Height((lite ? 18f : 20f) * scale));
 				GUILayout.EndHorizontal();
 			}
 
 			if(!string.IsNullOrEmpty(subtitle))
 			{
-				GUILayout.Space(3f * scale);
-				GUILayout.Label(subtitle, Styles.CardSubtitle);
+				GUILayout.Space((lite ? 2f : 3f) * scale);
+				GUILayout.Label(subtitle, subtitleStyle);
 			}
 
 			if(!string.IsNullOrEmpty(title) || !string.IsNullOrEmpty(subtitle))
 			{
-				GUILayout.Space(8f * scale);
+				GUILayout.Space((lite ? 5f : 8f) * scale);
 			}
 		}
 
@@ -114,15 +150,16 @@ namespace SuperSkidMenu.ui
 
 		public static void Subheader(string text)
 		{
-			GUILayout.Space(8f * MainUI.scale);
-			GUILayout.Label(text, Styles.Subheader);
-			GUILayout.Space(2f * MainUI.scale);
+			bool lite = Styles.liteMode;
+			GUILayout.Space((lite ? 5f : 8f) * MainUI.scale);
+			GUILayout.Label(text, lite ? LiteStyles.Subheader : Styles.Subheader);
+			GUILayout.Space((lite ? 1f : 2f) * MainUI.scale);
 		}
 
 		public static void Divider()
 		{
 			GUILayout.Space(5f * MainUI.scale);
-			GUILayout.Box(GUIContent.none, Styles.Divider, GUILayout.ExpandWidth(true), GUILayout.Height(1f));
+			GUILayout.Box(GUIContent.none, Styles.liteMode ? LiteStyles.Divider : Styles.Divider, GUILayout.ExpandWidth(true), GUILayout.Height(1f));
 			GUILayout.Space(5f * MainUI.scale);
 		}
 
@@ -149,7 +186,7 @@ namespace SuperSkidMenu.ui
 			bool focused = focusedTextInput == id;
 
 			string displayText = focused ? text.Insert(caret, "|") : text;
-			GUILayout.Box(displayText, focused ? Styles.TextInputFocused : Styles.TextInput, GUILayout.ExpandWidth(true), GUILayout.Height(28 * MainUI.scale));
+			GUILayout.Box(displayText, focused ? Styles.TextInputFocused : Styles.TextInput, GUILayout.ExpandWidth(true), GUILayout.Height((Styles.liteMode ? 24f : 28f) * MainUI.scale));
 
 			Rect fieldRect = GUILayoutUtility.GetLastRect();
 			Event currentEvent = Event.current;

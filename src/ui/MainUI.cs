@@ -30,13 +30,13 @@ namespace SuperSkidMenu.ui
 
 		public static Vector2 WindowSize
 		{
-			get { return new Vector2(780, 560) * scale; }
+			get { return (Styles.liteMode ? new Vector2(640, 520) : new Vector2(780, 560)) * scale; }
 		}
 
 		// UI Header
 		public static Vector2 HeaderSize
 		{
-			get { return new Vector2(WindowSize.x, 64 * scale); }
+			get { return new Vector2(WindowSize.x, (Styles.liteMode ? 38 : 64) * scale); }
 		}
 
 		public static Vector2 HeaderPosition
@@ -47,7 +47,7 @@ namespace SuperSkidMenu.ui
 		// UI Footer
 		public static Vector2 FooterSize
 		{
-			get { return new Vector2(WindowSize.x, 28 * scale); }
+			get { return new Vector2(WindowSize.x, (Styles.liteMode ? 20 : 28) * scale); }
 		}
 
 		public static Vector2 FooterPosition
@@ -55,15 +55,20 @@ namespace SuperSkidMenu.ui
 			get { return new Vector2(windowPosition.x, windowPosition.y + WindowSize.y - FooterSize.y); }
 		}
 
-		// Sidebar
+		// Sidebar (full mode only; Lite mode uses a compact two-row tab strip under the header)
 		public static float SidebarMargin
 		{
-			get { return 12 * scale; }
+			get { return (Styles.liteMode ? 8 : 12) * scale; }
 		}
 
 		public static float SidebarWidth
 		{
-			get { return 152 * scale; }
+			get { return (Styles.liteMode ? 0 : 152) * scale; }
+		}
+
+		public static float LiteTabStripHeight
+		{
+			get { return 56 * scale; }
 		}
 
 		public static Vector2 SidebarPosition
@@ -76,20 +81,35 @@ namespace SuperSkidMenu.ui
 			get { return new Vector2(SidebarWidth, WindowSize.y - HeaderSize.y - FooterSize.y - 4 * scale); }
 		}
 
-		// Feature pane (right side, including the section header)
+		// Feature pane (right side in full mode, full width below the tab strip in Lite mode)
 		public static Vector2 FeaturePanePosition
 		{
-			get { return new Vector2(SidebarPosition.x + SidebarWidth + 12 * scale, HeaderPosition.y + HeaderSize.y); }
+			get
+			{
+				if(Styles.liteMode)
+				{
+					return new Vector2(HeaderPosition.x + SidebarMargin, HeaderPosition.y + HeaderSize.y + LiteTabStripHeight + 4 * scale);
+				}
+				return new Vector2(SidebarPosition.x + SidebarWidth + 12 * scale, HeaderPosition.y + HeaderSize.y);
+			}
 		}
 
 		public static Vector2 FeaturePaneSize
 		{
-			get { return new Vector2(WindowSize.x - (SidebarMargin + SidebarWidth + 12 * scale) - SidebarMargin, WindowSize.y - HeaderSize.y - FooterSize.y); }
+			get
+			{
+				if(Styles.liteMode)
+				{
+					float height = WindowSize.y - HeaderSize.y - FooterSize.y - LiteTabStripHeight - 4 * scale;
+					return new Vector2(WindowSize.x - SidebarMargin * 2, height);
+				}
+				return new Vector2(WindowSize.x - (SidebarMargin + SidebarWidth + 12 * scale) - SidebarMargin, WindowSize.y - HeaderSize.y - FooterSize.y);
+			}
 		}
 
 		public static float SectionHeaderHeight
 		{
-			get { return 60 * scale; }
+			get { return (Styles.liteMode ? 36 : 60) * scale; }
 		}
 
 		// Content area below the section header; used by section layouts and PlayersSection
@@ -309,16 +329,30 @@ namespace SuperSkidMenu.ui
 				if(!visible) return;
 			}
 
+			// Keep the window on screen if the UI scale or Lite/Full mode changed its size
+			windowPosition.x = Mathf.Clamp(windowPosition.x, 0f, Mathf.Max(0f, Screen.width - WindowSize.x));
+			windowPosition.y = Mathf.Clamp(windowPosition.y, 0f, Mathf.Max(0f, Screen.height - WindowSize.y));
+
 			float s = scale;
 			Rect windowRect = new Rect(windowPosition.x, windowPosition.y, WindowSize.x, WindowSize.y);
 
-			// Soft drop shadow + main window
-			GUI.Box(new Rect(windowRect.x - 2 * s, windowRect.y + 6 * s, windowRect.width + 4 * s, windowRect.height + 2 * s), GUIContent.none, Styles.WindowShadow);
-			GUI.Box(windowRect, GUIContent.none, Styles.Window);
-
-			RenderHeader(windowRect, s);
-			RenderSidebar();
-			RenderFooter();
+			if(Styles.liteMode)
+			{
+				// Lite mode: no shadow, no gradients, no rounded textures
+				GUI.Box(windowRect, GUIContent.none, LiteStyles.Window);
+				RenderLiteHeader(windowRect, s);
+				RenderLiteTabs(s);
+				RenderLiteFooter();
+			}
+			else
+			{
+				// Soft drop shadow + main window
+				GUI.Box(new Rect(windowRect.x - 2 * s, windowRect.y + 6 * s, windowRect.width + 4 * s, windowRect.height + 2 * s), GUIContent.none, Styles.WindowShadow);
+				GUI.Box(windowRect, GUIContent.none, Styles.Window);
+				RenderHeader(windowRect, s);
+				RenderSidebar();
+				RenderFooter();
+			}
 
 			Section section = sections[activeTab];
 			RenderSectionHeader(section, s);
@@ -327,9 +361,9 @@ namespace SuperSkidMenu.ui
 			if(section.UseScrollView)
 			{
 				section.scrollVector = GUILayout.BeginScrollView(section.scrollVector);
-				GUILayout.Space(2 * s);
+				GUILayout.Space((Styles.liteMode ? 1 : 2) * s);
 				section.Render();
-				GUILayout.Space(10 * s);
+				GUILayout.Space((Styles.liteMode ? 6 : 10) * s);
 				GUILayout.EndScrollView();
 			}
 			else
@@ -337,6 +371,80 @@ namespace SuperSkidMenu.ui
 				section.Render();
 			}
 			GUILayout.EndArea();
+		}
+
+		// ---------------------------------------------------------------------
+		// Lite mode rendering (flat, compact, minimal draw calls)
+		// ---------------------------------------------------------------------
+
+		private void RenderLiteHeader(Rect windowRect, float s)
+		{
+			float headerHeight = HeaderSize.y;
+			GUI.Box(new Rect(windowRect.x, windowRect.y, windowRect.width, headerHeight), GUIContent.none, LiteStyles.LiteHeader);
+
+			GUI.Label(new Rect(windowRect.x + 12 * s, windowRect.y, 300 * s, headerHeight), MyPluginInfo.PLUGIN_NAME, LiteStyles.LiteHeaderText);
+
+			float closeSize = 24 * s;
+			Rect closeRect = new Rect(windowRect.xMax - 8 * s - closeSize, windowRect.y + (headerHeight - closeSize) * 0.5f, closeSize, closeSize);
+			if(GUI.Button(closeRect, "×", LiteStyles.LiteCloseButton))
+			{
+				ToggleVisibility();
+				return;
+			}
+
+			string status;
+			if(PlayerControl.LocalPlayer == null || AmongUsClient.Instance == null)
+			{
+				status = "LITE · MAIN MENU";
+			}
+			else
+			{
+				bool host = AmongUsClient.Instance.AmHost;
+				bool inRound = AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started;
+				status = $"LITE · v{MyPluginInfo.PLUGIN_VERSION} · {(host ? "HOST" : "CLIENT")} · {(inRound ? "IN GAME" : "LOBBY")}";
+			}
+
+			GUI.Label(new Rect(windowRect.x + 320 * s, windowRect.y, windowRect.width - 320 * s - closeSize - 16 * s, headerHeight), status, LiteStyles.LiteHeaderStatus);
+		}
+
+		private void RenderLiteTabs(float s)
+		{
+			float stripX = windowPosition.x + SidebarMargin;
+			float stripY = windowPosition.y + HeaderSize.y + 4 * s;
+			float stripWidth = WindowSize.x - SidebarMargin * 2;
+
+			const int columns = 7;
+			int rows = Mathf.CeilToInt(sections.Length / (float)columns);
+			float gap = 3 * s;
+			float tabHeight = 22 * s;
+			float tabWidth = (stripWidth - gap * (columns - 1)) / columns;
+
+			for(byte i = 0; i < sections.Length; i++)
+			{
+				int row = i / columns;
+				int col = i % columns;
+				Rect tabRect = new Rect(stripX + col * (tabWidth + gap), stripY + row * (tabHeight + gap), tabWidth, tabHeight);
+				GUIStyle style = activeTab == i ? LiteStyles.TabActive : LiteStyles.TabInactive;
+
+				if(GUI.Button(tabRect, sections[i].name, style))
+				{
+					SetActiveTab(i);
+				}
+			}
+
+			float lineY = stripY + rows * tabHeight + (rows - 1) * gap + 4 * s;
+			GUI.Box(new Rect(stripX, lineY, stripWidth, 1 * s), GUIContent.none, LiteStyles.Divider);
+		}
+
+		private void RenderLiteFooter()
+		{
+			float s = scale;
+			Rect footer = new Rect(FooterPosition.x, FooterPosition.y, FooterSize.x, FooterSize.y);
+			GUI.Box(footer, GUIContent.none, LiteStyles.Footer);
+
+			string hint = MobilePlatform ? "S button / 3-finger tap · toggle menu" : $"{menuKey} · toggle menu";
+			GUI.Label(new Rect(footer.x, footer.y, footer.width * 0.55f, footer.height), "LITE · " + hint, LiteStyles.FooterText);
+			GUI.Label(new Rect(footer.x + footer.width * 0.45f, footer.y, footer.width * 0.55f, footer.height), "config: " + SuperSkidMenuPlugin.config.currentConfig, LiteStyles.FooterTextRight);
 		}
 
 		private void RenderHeader(Rect windowRect, float s)
@@ -455,6 +563,21 @@ namespace SuperSkidMenu.ui
 
 		private void RenderSectionHeader(Section section, float s)
 		{
+			if(Styles.liteMode)
+			{
+				GUI.Box(new Rect(FeaturePanePosition.x, FeaturePanePosition.y + 3 * s, 3 * s, 16 * s), GUIContent.none, LiteStyles.AccentBar);
+
+				float liteTextX = FeaturePanePosition.x + 9 * s;
+				float liteTextWidth = FeaturePaneSize.x - 9 * s;
+				GUI.Label(new Rect(liteTextX, FeaturePanePosition.y + 1 * s, liteTextWidth, 20 * s), section.name, LiteStyles.SectionTitle);
+
+				if(!string.IsNullOrEmpty(section.description))
+				{
+					GUI.Label(new Rect(liteTextX, FeaturePanePosition.y + 20 * s, liteTextWidth, 14 * s), section.description, LiteStyles.SectionDescription);
+				}
+				return;
+			}
+
 			Rect accentRect = new Rect(FeaturePanePosition.x, FeaturePanePosition.y + 9 * s, 4 * s, 24 * s);
 			GUI.Box(accentRect, GUIContent.none, Styles.AccentBar);
 
@@ -521,6 +644,7 @@ namespace SuperSkidMenu.ui
 			public float MenuOpacity { get; set; }
 			public float UiScale { get; set; }
 			public bool DisableNotifications { get; set; }
+			public bool LiteMode { get; set; }
 		}
 
 		public MainUIConfig GetConfigData()
@@ -531,7 +655,8 @@ namespace SuperSkidMenu.ui
 				PrimaryColor = Styles.primaryColor,
 				MenuOpacity = Styles.menuOpacity,
 				UiScale = scale,
-				DisableNotifications = SuperSkidMenuPlugin.notifications.DisableNotifications
+				DisableNotifications = SuperSkidMenuPlugin.notifications.DisableNotifications,
+				LiteMode = Styles.liteMode
 			};
 		}
 
@@ -548,6 +673,7 @@ namespace SuperSkidMenu.ui
 			Styles.menuOpacity = Mathf.Clamp(configData.MenuOpacity, 0.0f, 1.0f);
 			scale = Mathf.Clamp(configData.UiScale, 0.5f, 2.0f);
 			SuperSkidMenuPlugin.notifications.DisableNotifications = configData.DisableNotifications;
+			Styles.SetLiteMode(configData.LiteMode);
 		}
 	}
 }
