@@ -21,6 +21,7 @@ namespace SuperSkidMenu.routines
 		private const float SPAWN_DELAY = 0.14f;
 		private const float CLONE_SPACING = 0.85f;
 		private const float TEXT_TOP_OFFSET = -0.95f;
+		private const float TEXT_BLOCK_CENTER_OFFSET = -0.65f;
 		// Vanilla lobbies only allow around 12 packed game data messages per packet. Going over that limit
 		// disconnects us, so despawns are sent in small chunks instead of all at once.
 		private const int MAX_DESPAWNS_PER_CHUNK = 8;
@@ -144,13 +145,12 @@ namespace SuperSkidMenu.routines
 				return;
 			}
 
-			if(!CloneTextFont.TryGetCellSize(normalizedText, out float cellSize))
+			if(!CloneTextFont.TryBuildLayout(normalizedText, out List<Vector2> cells, out int lineCount, out _, out float blockHeight))
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The text is too long. Use a shorter message.", 10);
+				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The text is too long. Use fewer words or a shorter message.", 10);
 				return;
 			}
 
-			List<Vector2> cells = CloneTextFont.GetPositions(normalizedText, cellSize);
 			if(cells.Count == 0)
 			{
 				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The text contains no characters that can be drawn.", 10);
@@ -163,10 +163,11 @@ namespace SuperSkidMenu.routines
 				return;
 			}
 
-			Vector2 origin = new Vector2(
-				PlayerControl.LocalPlayer.transform.position.x,
-				PlayerControl.LocalPlayer.transform.position.y + TEXT_TOP_OFFSET
-			);
+			// Single-line text is placed below the player like before. Multi-line text is centered vertically
+			// around a point slightly below the player so wrapped lines stay on screen.
+			float originY = PlayerControl.LocalPlayer.transform.position.y
+				+ (lineCount == 1 ? TEXT_TOP_OFFSET : TEXT_BLOCK_CENTER_OFFSET + blockHeight * 0.5f);
+			Vector2 origin = new Vector2(PlayerControl.LocalPlayer.transform.position.x, originY);
 
 			Vector2[] positions = new Vector2[cells.Count];
 			for(int i = 0; i < cells.Count; i++)
@@ -174,7 +175,8 @@ namespace SuperSkidMenu.routines
 				positions[i] = origin + cells[i];
 			}
 
-			QueueSpawnPositions(positions, $"Queued {cells.Count} clone{(cells.Count == 1 ? "" : "s")} for text.");
+			string lineSuffix = lineCount > 1 ? $" in {lineCount} lines" : "";
+			QueueSpawnPositions(positions, $"Queued {cells.Count} clone{(cells.Count == 1 ? "" : "s")} for text{lineSuffix}.");
 		}
 
 		private void QueueSpawnPositions(Vector2[] positions, string notification)

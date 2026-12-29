@@ -2,7 +2,7 @@
 
 SuperSkidMenu is an Among Us mod menu built with [BepInEx](https://github.com/BepInEx/BepInEx) for IL2CPP. It combines host tools, quality-of-life tweaks, visual overrides, protections and an anticheat in a redesigned, modern interface.
 
-It is a community fork of the classic Among Us menu originally created by MrDiamond64, rebuilt with a new UI, rebranded as SuperSkidMenu and extended with networked clone tools.
+It is a community fork of **Hydra**, the classic Among Us mod menu originally created by **MrDiamond64**, rebuilt with a new UI and extended with networked clone tools.
 
 ## Features
 
@@ -16,6 +16,7 @@ It is a community fork of the classic Among Us menu originally created by MrDiam
 - **Self Clones**: spawn networked copies of yourself that every player in the lobby can see — works in the lobby and during a round
   - Grid formation of up to 50 clones
   - **Spawn Text**: form letters and words out of clones, with support for Russian Cyrillic (`А–Я`, `Ё`, `Й`, `Щ`, `Ъ`, `Ы`, `Ь`, `Э`, `Ю`, `Я`), Latin letters, digits and `! ? . , - :`
+  - Long words are split and multi-word phrases wrap onto up to 3 centered lines so clones always keep a readable distance from each other instead of being squeezed together
   - Clones are spawned gradually (0.14 s per clone) and removed in safe packet-sized chunks so the vanilla anticheat does not kick the host for exceeding packed-message limits
   - Clones are cleared automatically when the round starts, when the game ends or when you disconnect
   - Host-only (in normal lobbies the server does not allow non-hosts to spawn net objects)
@@ -25,7 +26,7 @@ It is a community fork of the classic Among Us menu originally created by MrDiam
 ### Other tabs
 - **General** — auto-rejoin, chat logger and notification tools
 - **Self** — immortality, task animations, unlimited meetings, avatar randomizer and restore, medbay scan animations
-- **Troll** — blackout, lobby crash, auto report/expose, glitterbomb, vent teleports, door troller, Nullstorm and more
+- **Troll** — blackout, lobby crash, auto report/expose, glitterbomb, vent teleports, door troller, Nullstorm (originally by Kawasaki) and more
 - **Sabotage** — trigger or fix sabotages, close/unlock doors
 - **Roles** — vent as crewmate, no sabotage cooldown, no kill checks, phantom/shapeshift tweaks, role changer
 - **Players** — inspect players, teleport, murder, copy avatar, reports, votes, kicks, game-option modifiers, color/level changes
@@ -53,7 +54,8 @@ Configs are stored in `BepInEx/config/SuperSkidMenu/SuperSkidMenu.json`.
 - Notifications appear in the bottom-right corner and show their remaining lifetime.
 
 ### Self Clones tips
-- Type a message into the text box in **Host → Self Clones** and press **Spawn Text**. The clones appear below your character; walk away after spawning to make the word fully readable.
+- Type a message into the text box in **Host → Self Clones** and press **Spawn Text**. The clones appear below your character (multi-line text is centered slightly below you); walk away after spawning to make the word fully readable.
+- Long words are split into balanced chunks and phrases wrap onto multiple lines, so Latin and Cyrillic text keep the same comfortable clone spacing.
 - Short words (for example `ПРИВЕТ` or `HELLO`) spawn in roughly 10–15 seconds because each clone is sent separately to stay within server rate limits.
 - Spawning a new grid or text replaces the previous clones, cleaning up old clones first in chunks of at most 8 per packet.
 - **Clear Clones** removes the current clone army.
@@ -71,6 +73,11 @@ dotnet build SuperSkidMenu.sln -c Release
 ```
 
 The built plugin is placed at `src/bin/Release/net6.0/SuperSkidMenu.dll`. If your Among Us version differs, update the `AmongUs.GameLibs.Steam` package version in `src/SuperSkidMenu.csproj` and rebuild.
+
+## Credits
+
+- **MrDiamond64** — creator of the original **Hydra** mod menu, which SuperSkidMenu is forked from.
+- **Kawasaki** — creator of the mod menu where the **Nullstorm** feature originated; Nullstorm in SuperSkidMenu was taken from his menu.
 
 ## Disclaimer
 
