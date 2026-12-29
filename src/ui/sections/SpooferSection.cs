@@ -62,6 +62,10 @@ namespace HydraMenu.ui.sections
 
 			GUILayout.Label($"Spoofed Platform: {GameAssets.GetPlatformName(ModuleManager.spoofDevice.SpoofedPlatform)}");
 			ModuleManager.spoofDevice.SpoofedPlatform = (Platforms)Controls.HorizontalListSlider(GameAssets.PlayerPlatforms, (int)ModuleManager.spoofDevice.SpoofedPlatform);
+
+			GUILayout.Label("Spoofed Platform Name:");
+			ModuleManager.spoofDevice.CustomPlatformName = Controls.TextInput("SpoofDevicePlatformName", ModuleManager.spoofDevice.CustomPlatformName, 32);
+			GUILayout.Label("Click to edit. Leave blank for the built-in name.");
 		}
 
 		private void ClampSelectedLevel(uint newLevel)

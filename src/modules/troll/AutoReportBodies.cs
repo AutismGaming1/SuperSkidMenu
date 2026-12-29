@@ -16,12 +16,13 @@ namespace HydraMenu.modules.troll
 			if(AmongUsClient.Instance.AmHost)
 			{
 				Utilities.OpenMeeting(target ?? PlayerControl.LocalPlayer, victim.Data);
+				return;
 			}
-			else if(!target.Data.IsDead)
-			{
-				Hydra.notifications.Send("Auto Report Bodies", $"{victim.Data.PlayerName} was killed by {murderer.Data.PlayerName} ({Utilities.GetPlayerColor(murderer.Data)}), their body has been automatically reported.");
-				target.CmdReportDeadBody(victim.Data);
-			}
+
+			if(PlayerControl.LocalPlayer.Data.IsDead) return;
+
+			Hydra.notifications.Send("Auto Report Bodies", $"{victim.Data.PlayerName} was killed by {murderer.Data.PlayerName} ({Utilities.GetPlayerColor(murderer.Data)}), their body has been automatically reported.");
+			PlayerControl.LocalPlayer.CmdReportDeadBody(victim.Data);
 		}
 
 		public PlayerControl GetTarget()
@@ -31,21 +32,16 @@ namespace HydraMenu.modules.troll
 
 		public void SetTarget(PlayerControl target)
 		{
-			if((Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost) && target != PlayerControl.LocalPlayer && target != null)
-			{
-				Hydra.notifications.Send("Auto Report Bodies", "You must be the host in order to make other players automatically report bodies.");
-				return;
-			}
-
 			this.target = target;
-			Enabled = target != null;
+			if(target != null)
+			{
+				Enabled = true;
+			}
 		}
 
 		protected override void OnEnable()
 		{
 			EventCoordinator.OnPlayerMurder += OnPlayerMurder;
-
-			base.OnEnable();
 		}
 
 		protected override void OnDisable()
@@ -53,8 +49,6 @@ namespace HydraMenu.modules.troll
 			target = null;
 
 			EventCoordinator.OnPlayerMurder -= OnPlayerMurder;
-
-			base.OnDisable();
 		}
 	}
 }

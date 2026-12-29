@@ -1,7 +1,5 @@
 ﻿using AmongUs.Data;
 using HarmonyLib;
-using Hazel;
-using InnerNet;
 
 namespace HydraMenu.modules.spoofer
 {

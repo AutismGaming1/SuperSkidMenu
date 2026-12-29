@@ -11,6 +11,17 @@ namespace HydraMenu.ui
 		public bool visible = false;
 		public static float scale = 1.0f;
 
+		private bool mobileInitialized = false;
+		private int lastScreenWidth = -1;
+		private int lastScreenHeight = -1;
+		private float lastTouchToggle = -10f;
+		private const float MobileToggleCooldown = 0.6f;
+
+		public static bool MobilePlatform
+		{
+			get { return Application.platform == RuntimePlatform.Android; }
+		}
+
 		private bool isDragging = false;
 		private Vector2 mouseDelta = new Vector2();
 
@@ -63,6 +74,20 @@ namespace HydraMenu.ui
 
 		public void Update()
 		{
+			InitializeMobileUI();
+
+			if(MobilePlatform)
+			{
+				if(Screen.width != lastScreenWidth || Screen.height != lastScreenHeight)
+				{
+					lastScreenWidth = Screen.width;
+					lastScreenHeight = Screen.height;
+					ApplyMobileLayout(false);
+				}
+
+				HandleMobileInput();
+			}
+
 			Event currentEvent = Event.current;
 			if(currentEvent == null) return;
 
@@ -70,7 +95,7 @@ namespace HydraMenu.ui
 			// so we have to rely on Event.current here
 			if(currentEvent.type == EventType.KeyDown && currentEvent.keyCode == menuKey)
 			{
-				visible = !visible;
+				ToggleVisibility();
 			}
 
 			// Tool to test the notifications system
@@ -82,28 +107,138 @@ namespace HydraMenu.ui
 
 			if(!visible) return;
 
-			// Handle changing the current section through arrow keys
-			if(Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow))
+			// Arrow keys move the caret while a text input is focused, so only change sections otherwise
+			if(!Controls.IsTextInputFocused)
 			{
-				int offset = Input.GetKeyDown(KeyCode.UpArrow) ? -1 : 1;
+				// Handle changing the current section through arrow keys
+				if(Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow))
+				{
+					int offset = Input.GetKeyDown(KeyCode.UpArrow) ? -1 : 1;
 
-				activeTab = (byte)Math.Clamp(activeTab + offset, 0, sections.Length - 1);
-			}
+					SetActiveTab((byte)Math.Clamp(activeTab + offset, 0, sections.Length - 1));
+				}
 
-			if(Input.GetKeyDown(KeyCode.PageUp) || Input.GetKeyDown(KeyCode.PageDown))
-			{
-				int offset = Input.GetKeyDown(KeyCode.PageUp) ? -1 : 1;
+				if(Input.GetKeyDown(KeyCode.PageUp) || Input.GetKeyDown(KeyCode.PageDown))
+				{
+					int offset = Input.GetKeyDown(KeyCode.PageUp) ? -1 : 1;
 
-				sections[activeTab].HandleSubsectionMove(offset);
+					sections[activeTab].HandleSubsectionMove(offset);
+				}
 			}
 
 			HandleBoxMovement();
 		}
 
+		private void InitializeMobileUI()
+		{
+			if(mobileInitialized) return;
+			mobileInitialized = true;
+
+			// Desktop builds keep the original behavior (hidden until Insert is pressed).
+			// On Android there is no Insert key, so the menu opens automatically, is scaled
+			// for phone screens and can be toggled back with a 3-finger tap or the floating H button.
+			if(!MobilePlatform) return;
+
+			visible = true;
+			lastScreenWidth = Screen.width;
+			lastScreenHeight = Screen.height;
+			ApplyMobileLayout(true);
+		}
+
+		private void ApplyMobileLayout(bool centerWindow)
+		{
+			scale = Mathf.Clamp(Screen.height / 720f, 0.85f, 2.0f);
+
+			if(centerWindow)
+			{
+				windowPosition = new Vector2(
+					Mathf.Max(10f, (Screen.width - WindowSize.x) * 0.5f),
+					Mathf.Max(10f, (Screen.height - WindowSize.y) * 0.5f)
+				);
+			}
+			else
+			{
+				// Keep the window on screen after a resolution change.
+				windowPosition.x = Mathf.Clamp(windowPosition.x, 0f, Mathf.Max(0f, Screen.width - WindowSize.x));
+				windowPosition.y = Mathf.Clamp(windowPosition.y, 0f, Mathf.Max(0f, Screen.height - WindowSize.y));
+			}
+		}
+
+		private void HandleMobileInput()
+		{
+			// Three-finger tap toggles the menu (works while the menu is hidden too).
+			if(Input.touchCount >= 3 && Time.unscaledTime - lastTouchToggle >= MobileToggleCooldown)
+			{
+				for(int i = 0; i < Input.touchCount; i++)
+				{
+					if(Input.GetTouch(i).phase == TouchPhase.Began)
+					{
+						lastTouchToggle = Time.unscaledTime;
+						ToggleVisibility();
+						return;
+					}
+				}
+			}
+
+			if(!visible || Input.touchCount != 1) return;
+
+			Touch touch = Input.GetTouch(0);
+			if(touch.phase != TouchPhase.Moved) return;
+
+			// Drag vertically inside the feature pane to scroll the active section.
+			// Horizontal-dominant drags are left alone so sliders keep working.
+			if(Mathf.Abs(touch.deltaPosition.y) <= Mathf.Abs(touch.deltaPosition.x)) return;
+
+			Vector2 guiPos = new Vector2(touch.position.x, Screen.height - touch.position.y);
+			bool inFeaturePane =
+				guiPos.x >= FeaturePanePosition.x &&
+				guiPos.x <= FeaturePanePosition.x + FeaturePaneSize.x &&
+				guiPos.y >= FeaturePanePosition.y &&
+				guiPos.y <= FeaturePanePosition.y + FeaturePaneSize.y;
+
+			if(!inFeaturePane) return;
+
+			Section section = sections[activeTab];
+			section.scrollVector.y = Mathf.Clamp(section.scrollVector.y + touch.deltaPosition.y * 1.1f, 0f, 100000f);
+		}
+
+		public void ToggleVisibility()
+		{
+			visible = !visible;
+
+			if(!visible)
+			{
+				Controls.ClearTextInputFocus();
+			}
+		}
+
+		private void SetActiveTab(byte tab)
+		{
+			if(activeTab == tab) return;
+
+			activeTab = tab;
+			Controls.ClearTextInputFocus();
+			sections[activeTab].scrollVector = Vector2.zero;
+		}
+
 		public void OnGUI()
 		{
 			// https://docs.unity3d.com/6000.3/Documentation/Manual/GUIScriptingGuide.html
-			if(!visible) return;
+			if(!visible && !MobilePlatform) return;
+
+			// Floating H button is always available on Android (both when the menu is
+			// open and when it is hidden), so users never depend on a keyboard shortcut.
+			if(MobilePlatform)
+			{
+				float buttonSize = Mathf.Clamp(Screen.height * 0.075f, 52f, 84f);
+				Rect buttonRect = new Rect(18f, 18f, buttonSize, buttonSize);
+				if(GUI.Button(buttonRect, "H", Styles.FloatingButton))
+				{
+					ToggleVisibility();
+				}
+
+				if(!visible) return;
+			}
 
 			GUI.skin.label.fontSize = (int)(13 * scale);
 
@@ -141,7 +276,9 @@ namespace HydraMenu.ui
 				// I tried using currentEvent.delta to get the delta between the last mouse position and the current one,
 				// however I noticed it would 'skip' quite frequently resulting in the window box not properly lining up where it should actually be dragged
 				case EventType.MouseDown:
-					if(!IsInBox(mousePos)) break;
+					// Only the title bar drags the window. This keeps touch scrolling and
+					// slider dragging inside the feature pane from moving the whole menu.
+					if(!IsInHeader(mousePos)) break;
 
 					isDragging = true;
 					mouseDelta = currentEvent.mousePosition - windowPosition;
@@ -150,8 +287,8 @@ namespace HydraMenu.ui
 				case EventType.MouseDrag:
 					if(!isDragging) break;
 
-					windowPosition.x = mousePos.x - mouseDelta.x;
-					windowPosition.y = mousePos.y - mouseDelta.y;
+					windowPosition.x = Mathf.Clamp(mousePos.x - mouseDelta.x, 0f, Mathf.Max(0f, Screen.width - WindowSize.x));
+					windowPosition.y = Mathf.Clamp(mousePos.y - mouseDelta.y, 0f, Mathf.Max(0f, Screen.height - WindowSize.y));
 					break;
 
 				case EventType.MouseUp:
@@ -160,13 +297,13 @@ namespace HydraMenu.ui
 			}
 		}
 
-		private bool IsInBox(Vector2 mousePos)
+		private bool IsInHeader(Vector2 mousePos)
 		{
 			return
 				mousePos.x >= windowPosition.x &&
 				mousePos.x <= (windowPosition.x + WindowSize.x) &&
 				mousePos.y >= windowPosition.y &&
-				mousePos.y <= (windowPosition.y + WindowSize.y);
+				mousePos.y <= (windowPosition.y + HeaderSize.y + 4f * scale);
 		}
 
 		private void RenderTab(byte position, Section section)
@@ -181,7 +318,7 @@ namespace HydraMenu.ui
 			GUIStyle style = activeTab == position ? Styles.SectionBoxActive : Styles.SectionBox;
 			if(GUI.Button(rect, section.name, style))
 			{
-				activeTab = position;
+				SetActiveTab(position);
 			}
 		}
 

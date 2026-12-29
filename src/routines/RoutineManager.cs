@@ -15,6 +15,7 @@ namespace HydraMenu.routines
 		public readonly InfiniteRoleCooldown infiniteRoleCooldown = new InfiniteRoleCooldown();
 		public readonly JailPlayerRoutine jailPlayer = new JailPlayerRoutine();
 		public readonly PetPlayerRoutine petPlayer = new PetPlayerRoutine();
+		public readonly PlayerClonesRoutine playerClones = new PlayerClonesRoutine();
 		public readonly PlayerFollowerRoutine playerFollower = new PlayerFollowerRoutine();
 		public readonly ReportBodySpam reportBodySpam = new ReportBodySpam();
 		public readonly SpamInfluencerCues spamInfluencerCues = new SpamInfluencerCues();
@@ -26,7 +27,7 @@ namespace HydraMenu.routines
 
 		public RoutineManager()
 		{
-			routineList = [ autoTriggerSpores, discoHost, doorTroller, glitterBomb, infiniteRoleCooldown, jailPlayer, petPlayer, playerFollower, reportBodySpam, spamInfluencerCues, teleportSpammer, voteSpammer, ziplineSpammer ];
+			routineList = [ autoTriggerSpores, discoHost, doorTroller, glitterBomb, infiniteRoleCooldown, jailPlayer, petPlayer, playerClones, playerFollower, reportBodySpam, spamInfluencerCues, teleportSpammer, voteSpammer, ziplineSpammer ];
 
 			EventCoordinator.OnDisconnect += OnDisconnect;
 			EventCoordinator.OnGameEnd += OnGameEnd;

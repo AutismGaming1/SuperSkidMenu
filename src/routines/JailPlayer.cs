@@ -44,7 +44,11 @@ namespace HydraMenu.routines
 			{
 				if(room.roomArea == null) continue;
 
-				if(player.Collider.IsTouching(room.roomArea)) return room.RoomId;
+				int collisions = room.roomArea.OverlapCollider(HudManager.Instance.roomTracker.filter, HudManager.Instance.roomTracker.detectiveBuffer);
+				if(RoomTracker.CheckHitsForPlayer(HudManager.Instance.roomTracker.detectiveBuffer, collisions, player))
+				{
+					return room.RoomId;
+				}
 			}
 
 			return (SystemTypes)255;

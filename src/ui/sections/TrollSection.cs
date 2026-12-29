@@ -1,6 +1,7 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
 using HydraMenu.assets;
 using HydraMenu.modules;
+using HydraMenu.modules.troll;
 using HydraMenu.network;
 using System;
 using System.Collections;
@@ -14,6 +15,7 @@ namespace HydraMenu.ui.sections
 		public TrollSection() : base("Troll") { }
 
 		private int selectedVent = 0;
+		private string cloneText = "";
 		private readonly System.Random rnd = new System.Random();
 
 		public override void Render()
@@ -24,6 +26,47 @@ namespace HydraMenu.ui.sections
 			{
 				GUILayout.Label("You are not currently in a game, these options will not work.");
 			}
+
+			GUILayout.Space(5);
+			GUILayout.Label("Self Clones:" + (PlayerControl.LocalPlayer != null && AmongUsClient.Instance != null && !AmongUsClient.Instance.AmHost ? "\n(You must be the host of the lobby)" : ""));
+			GUILayout.Label($"Clones to spawn: {Hydra.routines.playerClones.SpawnCount}");
+			Hydra.routines.playerClones.SpawnCount = Mathf.RoundToInt(GUILayout.HorizontalSlider(Hydra.routines.playerClones.SpawnCount, 1, HydraMenu.routines.PlayerClonesRoutine.MaxClones));
+
+			int activeClones = Hydra.routines.playerClones.GetCloneCount();
+			int pendingClones = Hydra.routines.playerClones.GetPendingCount();
+			string cloneStatus = $"Active clones: {activeClones}";
+			if(pendingClones > 0)
+			{
+				cloneStatus += Hydra.routines.playerClones.IsRemovingClones()
+					? $" (clearing old clones, then spawning {pendingClones})"
+					: $" (spawning {pendingClones} more...)";
+			}
+			else if(Hydra.routines.playerClones.IsRemovingClones())
+			{
+				cloneStatus += " (clearing...)";
+			}
+			GUILayout.Label(cloneStatus);
+
+			GUILayout.BeginHorizontal();
+			if(GUILayout.Button("Spawn Clones"))
+			{
+				Hydra.routines.playerClones.SpawnClones(Hydra.routines.playerClones.SpawnCount);
+			}
+
+			if(GUILayout.Button("Clear Clones"))
+			{
+				Hydra.routines.playerClones.ClearClones();
+			}
+			GUILayout.EndHorizontal();
+
+			GUILayout.Label("Text from clones (supports Cyrillic):");
+			GUILayout.BeginHorizontal();
+			cloneText = Controls.TextInput("selfCloneText", cloneText, 24);
+			if(GUILayout.Button("Spawn Text", GUILayout.Width(100 * MainUI.scale)))
+			{
+				Hydra.routines.playerClones.SpawnText(cloneText);
+			}
+			GUILayout.EndHorizontal();
 
 			Controls.FeatureToggle(ModuleManager.blackout, "Blackout");
 			Controls.FeatureToggle(ModuleManager.crashLobby, "Queue Lobby Crash");
@@ -80,6 +123,11 @@ namespace HydraMenu.ui.sections
 			{
 				PlayerControl randomPl = Utilities.GetRandomPlayer();
 				Utilities.CopyPlayer(randomPl);
+			}
+
+			if(GUILayout.Button("Nullstorm"))
+			{
+				Nullstorm.Trigger();
 			}
 
 			if(GUILayout.Button("Trigger All Spores"))

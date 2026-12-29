@@ -38,6 +38,137 @@ namespace HydraMenu.ui
 			feature.Enabled = GUILayout.Toggle(feature.Enabled, label);
 		}
 
+		private static string focusedTextInput = null;
+		private static int textInputCaret = 0;
+
+		public static bool IsTextInputFocused
+		{
+			get { return focusedTextInput != null; }
+		}
+
+		public static void ClearTextInputFocus()
+		{
+			focusedTextInput = null;
+		}
+
+		// Unity's IMGUI text fields are stripped in the current Among Us IL2CPP build (the desktop
+		// event handler throws NotSupportedException), so this implements a text field using
+		// controls that are actually present in the game: a box to draw it and Event.current for input
+		public static string TextInput(string id, string text, int maxLength = 32)
+		{
+			text ??= string.Empty;
+			int caret = Mathf.Clamp(textInputCaret, 0, text.Length);
+			bool focused = focusedTextInput == id;
+
+			string displayText = focused ? text.Insert(caret, "|") : text;
+			GUILayout.Box(displayText, focused ? Styles.TextInputFocused : Styles.TextInput, GUILayout.ExpandWidth(true), GUILayout.Height(22 * MainUI.scale));
+
+			Rect fieldRect = GUILayoutUtility.GetLastRect();
+			Event currentEvent = Event.current;
+			if(currentEvent == null) return text;
+
+			switch(currentEvent.type)
+			{
+				case EventType.MouseDown:
+					if(fieldRect.Contains(currentEvent.mousePosition))
+					{
+						focusedTextInput = id;
+						textInputCaret = text.Length;
+						currentEvent.Use();
+					}
+					else if(focused)
+					{
+						focusedTextInput = null;
+						textInputCaret = 0;
+					}
+					break;
+
+				case EventType.KeyDown:
+					if(!focused) break;
+
+					switch(currentEvent.keyCode)
+					{
+						case KeyCode.Escape:
+						case KeyCode.Return:
+						case KeyCode.KeypadEnter:
+							focusedTextInput = null;
+							currentEvent.Use();
+							break;
+
+						case KeyCode.Backspace:
+							if(caret > 0)
+							{
+								text = text.Remove(caret - 1, 1);
+								caret--;
+							}
+							textInputCaret = caret;
+							currentEvent.Use();
+							break;
+
+						case KeyCode.Delete:
+							if(caret < text.Length)
+							{
+								text = text.Remove(caret, 1);
+							}
+							textInputCaret = caret;
+							currentEvent.Use();
+							break;
+
+						case KeyCode.LeftArrow:
+							textInputCaret = Mathf.Max(0, caret - 1);
+							currentEvent.Use();
+							break;
+
+						case KeyCode.RightArrow:
+							textInputCaret = Mathf.Min(text.Length, caret + 1);
+							currentEvent.Use();
+							break;
+
+						case KeyCode.Home:
+							textInputCaret = 0;
+							currentEvent.Use();
+							break;
+
+						case KeyCode.End:
+							textInputCaret = text.Length;
+							currentEvent.Use();
+							break;
+
+						default:
+							if((currentEvent.control || currentEvent.command) && currentEvent.keyCode == KeyCode.V)
+							{
+								string clipboard = GUIUtility.systemCopyBuffer;
+								if(!string.IsNullOrEmpty(clipboard))
+								{
+									foreach(char clipboardChar in clipboard)
+									{
+										if(text.Length >= maxLength) break;
+										if(char.IsControl(clipboardChar)) continue;
+
+										text = text.Insert(caret, clipboardChar.ToString());
+										caret++;
+									}
+								}
+								textInputCaret = caret;
+								currentEvent.Use();
+								break;
+							}
+
+							char character = currentEvent.character;
+							if(character != '\0' && !char.IsControl(character) && text.Length < maxLength)
+							{
+								text = text.Insert(caret, character.ToString());
+								textInputCaret = caret + 1;
+								currentEvent.Use();
+							}
+							break;
+					}
+					break;
+			}
+
+			return text;
+		}
+
 		public static T HorizontalArraySlider<T>(T[] array, T currentValue)
 		{
 			int index = Array.IndexOf(array, currentValue);

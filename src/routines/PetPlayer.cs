@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace HydraMenu.routines
 {
+
 	public class PetPlayerRoutine : Routine, IPlayerSpecificToggle
 	{
 		public PetPlayerRoutine() : base("PetPlayer") { }

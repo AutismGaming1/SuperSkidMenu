@@ -17,6 +17,9 @@ namespace HydraMenu.modules.spoofer
 
 		public Platforms SpoofedPlatform { get; set; } = Constants.GetPlatformType();
 
+		// If this is not empty, it overrides the platform name for every spoofed platform
+		public string CustomPlatformName { get; set; } = "";
+
 		[HarmonyPatch(typeof(PlatformSpecificData), nameof(PlatformSpecificData.Serialize))]
 		class SerializeDevice
 		{
@@ -51,6 +54,12 @@ namespace HydraMenu.modules.spoofer
 						__instance.XboxPlatformId = 0;
 						__instance.PsnPlatformId = 0;
 						break;
+				}
+
+				// Let the user override the platform name with an arbitrary value
+				if(!string.IsNullOrEmpty(Instance.CustomPlatformName))
+				{
+					__instance.PlatformName = Instance.CustomPlatformName;
 				}
 			}
 		}

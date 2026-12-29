@@ -96,9 +96,7 @@ namespace HydraMenu.ui
 
 				style.normal.textColor = ColorValues[UIColors.White];
 				style.alignment = TextAnchor.MiddleLeft;
-				style.clipping = TextClipping.Clip;
 				style.padding.left = (int)(10 * MainUI.scale);
-				style.richText = true;
 				style.fontSize = (int)(13 * MainUI.scale);
 
 				return style;
@@ -116,10 +114,82 @@ namespace HydraMenu.ui
 
 				style.normal.textColor = ColorValues[UIColors.White];
 				style.alignment = TextAnchor.MiddleLeft;
-				style.clipping = TextClipping.Clip;
 				style.padding.left = (int)(10 * MainUI.scale);
-				style.richText = true;
 				style.fontSize = (int)(13 * MainUI.scale);
+
+				return style;
+			}
+		}
+
+		public static GUIStyle TextInput
+		{
+			get
+			{
+				GUIStyle style = new GUIStyle();
+
+				Texture2D background = CreateColoredTexture("TextInput", new Color(0.18f, 0.18f, 0.18f), 0.9f);
+				style.normal.background = background;
+
+				style.normal.textColor = ColorValues[UIColors.White];
+				style.alignment = TextAnchor.MiddleLeft;
+				style.padding.left = (int)(6 * MainUI.scale);
+				style.padding.right = (int)(6 * MainUI.scale);
+				style.fontSize = (int)(13 * MainUI.scale);
+
+				return style;
+			}
+		}
+
+		public static GUIStyle TextInputFocused
+		{
+			get
+			{
+				GUIStyle style = new GUIStyle();
+
+				Texture2D background = CreateColoredTexture("TextInputFocused", ColorValues[primaryColor], 0.55f);
+				style.normal.background = background;
+
+				style.normal.textColor = ColorValues[UIColors.White];
+				style.alignment = TextAnchor.MiddleLeft;
+				style.padding.left = (int)(6 * MainUI.scale);
+				style.padding.right = (int)(6 * MainUI.scale);
+				style.fontSize = (int)(13 * MainUI.scale);
+
+				return style;
+			}
+		}
+
+		public static GUIStyle FloatingButton
+		{
+			get
+			{
+				GUIStyle style = new GUIStyle(GUI.skin.button);
+
+				Texture2D background = CreateColoredTexture("FloatingButton", ColorValues[primaryColor], 0.92f);
+				style.normal.background = background;
+				style.hover.background = background;
+				style.active.background = background;
+				style.focused.background = background;
+				style.onNormal.background = background;
+				style.onHover.background = background;
+				style.onActive.background = background;
+				style.onFocused.background = background;
+
+				style.normal.textColor = Color.white;
+				style.hover.textColor = Color.white;
+				style.active.textColor = Color.white;
+				style.focused.textColor = Color.white;
+				style.fontSize = 28;
+				style.fontStyle = FontStyle.Bold;
+				style.alignment = TextAnchor.MiddleCenter;
+				RectOffset zero = new RectOffset();
+				zero.left = 0;
+				zero.right = 0;
+				zero.top = 0;
+				zero.bottom = 0;
+				style.border = zero;
+				style.margin = zero;
+				style.padding = zero;
 
 				return style;
 			}

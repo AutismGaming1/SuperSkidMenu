@@ -33,7 +33,6 @@ namespace HydraMenu.modules
 		public static AutoRejoinGame autoRejoinGame = new AutoRejoinGame();
 		public static ChatLogger chatLogger = new ChatLogger();
 		public static NPIShim npiShim = new NPIShim();
-		public static UnlockFPS unlockFPS = new UnlockFPS();
 		public static Whisper whisper = new Whisper();
 
 		// Protections
@@ -48,7 +47,6 @@ namespace HydraMenu.modules
 
 		// Roles
 		public static FakeShapeshiftBubble fakeShapeshiftBubble = new FakeShapeshiftBubble();
-		public static InfiniteInteractionRange infiniteInteractionRange = new InfiniteInteractionRange();
 		public static MoveInVents moveInVents = new MoveInVents();
 		public static NoKillChecks noKillChecks = new NoKillChecks();
 		public static NoPhantomAnimation noPhantomAnimation = new NoPhantomAnimation();
@@ -115,7 +113,6 @@ namespace HydraMenu.modules
 				autoRejoinGame,
 				chatLogger,
 				// npiShim,
-				unlockFPS,
 				whisper,
 
 				antiCrash,
@@ -128,7 +125,6 @@ namespace HydraMenu.modules
 				forceDtls,
 
 				fakeShapeshiftBubble,
-				infiniteInteractionRange,
 				moveInVents,
 				noKillChecks,
 				noPhantomAnimation,

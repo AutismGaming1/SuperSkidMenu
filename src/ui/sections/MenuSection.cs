@@ -68,7 +68,14 @@ namespace HydraMenu.ui.sections
 
 			if(GUILayout.Button("Open Config Folder"))
 			{
-				Process.Start("explorer.exe", Hydra.config.CONFIG_PATH);
+				if(MainUI.MobilePlatform)
+				{
+					Hydra.notifications.Send("Config", $"Configs are stored in {Hydra.config.CONFIG_PATH}");
+				}
+				else
+				{
+					Process.Start("explorer.exe", Hydra.config.CONFIG_PATH);
+				}
 			}
 			GUILayout.EndHorizontal();
 		}
