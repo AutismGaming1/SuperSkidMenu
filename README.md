@@ -80,6 +80,7 @@ The built plugin is placed at `src/bin/Release/net6.0/SuperSkidMenu.dll`. If you
 
 - **MrDiamond64** — creator of the original **Hydra** mod menu, which SuperSkidMenu is forked from.
 - **Kawasaki** — creator of the mod menu where the **Nullstorm** feature originated; Nullstorm in SuperSkidMenu was taken from his menu.
+- **DeepSeek V4.1 Flash 1214** - AI used in the process of making UI re-design, self clone feature, and porting Nullstorm to SuperSkidMenu.
 
 ## Disclaimer
 
