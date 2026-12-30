@@ -888,7 +888,7 @@ namespace SuperSkidMenu.ui
 				style.hover.textColor = TextPrimary;
 				style.active.textColor = TextPrimary;
 				style.alignment = TextAnchor.MiddleLeft;
-				style.padding = RO((int)(10 * S), (int)(4 * S), 0, 0);
+				style.padding = RO((int)(30 * S), (int)(4 * S), 0, 0);
 				style.fontSize = Mathf.Max(9, (int)(10.5f * S));
 				style.richText = true;
 				style.wordWrap = false;

@@ -46,7 +46,12 @@ namespace SuperSkidMenu.ui.sections
 
 		public static Vector2 PlayerColorBoxSize
 		{
-			get { return new Vector2(5 * MainUI.scale, PlayerButtonSize.y); }
+			get
+			{
+				float scale = MainUI.scale;
+				float size = Mathf.Min(16f * scale, PlayerButtonSize.y - 8f * scale);
+				return new Vector2(Mathf.Max(6f, size), Mathf.Max(6f, size));
+			}
 		}
 
 		public static PlayerControl selectedPlayer;
@@ -102,21 +107,24 @@ namespace SuperSkidMenu.ui.sections
 			Rect playerInfo = new Rect(0, position * PlayerButtonSize.y, PlayerButtonSize.x, PlayerButtonSize.y);
 
 			string playerName = player.Data.PlayerName;
+			if(player.OwnerId == AmongUsClient.Instance.HostId)
+			{
+				// Color only the host's name via rich text; never mutate the shared cached GUIStyle
+				playerName = $"<color=#FFD700>{playerName}</color>";
+			}
 			playerName += $"\n<color=\"{GetRoleColor(player.Data.RoleType)}\">{player.Data.RoleType}</color>";
 
 			GUIStyle style = player == selectedPlayer ? Styles.PlayerBoxActive : Styles.PlayerBox;
-
-			if(player.OwnerId == AmongUsClient.Instance.HostId)
-			{
-				style.normal.textColor = new Color(1.0f, 0.84f, 0.0f); // #FFD700
-			}
 
 			if(GUI.Button(playerInfo, playerName, style))
 			{
 				selectedPlayer = player;
 			}
 
-			Rect playerColor = new Rect(0, position * PlayerButtonSize.y, PlayerColorBoxSize.x, PlayerColorBoxSize.y);
+			Vector2 colorSize = PlayerColorBoxSize;
+			float colorX = 6f * MainUI.scale;
+			float colorY = position * PlayerButtonSize.y + (PlayerButtonSize.y - colorSize.y) * 0.5f;
+			Rect playerColor = new Rect(colorX, colorY, colorSize.x, colorSize.y);
 			Controls.DrawCrewmateColorBox(playerColor, player.Data);
 		}
 

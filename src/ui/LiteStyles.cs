@@ -32,7 +32,7 @@ namespace SuperSkidMenu.ui
 		private static GUIStyle _tabActive, _tabInactive;
 		private static GUIStyle _toggleOn, _toggleOnHover, _toggleOff, _toggleOffHover, _toggleLabelOn, _toggleLabelOff, _toggleStateOn, _toggleStateOff;
 		private static GUIStyle _textInput, _textInputFocused;
-		private static GUIStyle _playerBox, _playerBoxActive, _mainBox;
+		private static GUIStyle _playerBox, _playerBoxActive, _mainBox, _colorBoxFrame;
 		private static GUIStyle _window, _liteHeader, _liteHeaderText, _liteHeaderStatus, _liteCloseButton, _footer, _footerText, _footerTextRight, _floatingButton;
 		private static GUIStyle _notifCard, _notifStripe, _notifTitle, _notifMessage, _progressTrack, _progressFill;
 
@@ -233,15 +233,16 @@ namespace SuperSkidMenu.ui
 			_textInput = Make(Flat("input", A(LiteField, O(1f))), text, fs, TextAnchor.MiddleLeft, clip: true, pl: (int)(8 * s), pr: (int)(8 * s));
 			_textInputFocused = Make(Flat("input_f", Color.Lerp(LiteField, accent, 0.22f)), Color.white, fs, TextAnchor.MiddleLeft, clip: true, pl: (int)(8 * s), pr: (int)(8 * s));
 
-			_playerBox = Make(null, text2, Mathf.Max(8, (int)(9.5f * s)), TextAnchor.MiddleLeft, rich: true, clip: true, pl: (int)(8 * s), pr: (int)(3 * s));
+			_playerBox = Make(null, text2, Mathf.Max(8, (int)(9.5f * s)), TextAnchor.MiddleLeft, rich: true, clip: true, pl: (int)(30 * s), pr: (int)(3 * s));
 			_playerBox.hover.textColor = text;
 			_playerBox.active.textColor = text;
-			_playerBoxActive = Make(Flat("plr_a", accent), dark, Mathf.Max(8, (int)(9.5f * s)), TextAnchor.MiddleLeft, bold: true, rich: true, clip: true, pl: (int)(8 * s), pr: (int)(3 * s));
+			_playerBoxActive = Make(Flat("plr_a", accent), dark, Mathf.Max(8, (int)(9.5f * s)), TextAnchor.MiddleLeft, bold: true, rich: true, clip: true, pl: (int)(30 * s), pr: (int)(3 * s));
 			_playerBoxActive.hover.background = _playerBoxActive.normal.background;
 			_playerBoxActive.hover.textColor = dark;
 			_playerBoxActive.active.background = _playerBoxActive.normal.background;
 			_playerBoxActive.active.textColor = dark;
 			_mainBox = Make(Flat("panel", A(LitePanel, O(1f))), text2, fs, TextAnchor.UpperLeft);
+			_colorBoxFrame = Make(Flat("color_frame", A(Color.white, 0.28f)), Color.white, 9, TextAnchor.MiddleCenter);
 
 			_window = Make(Flat("win", A(LiteBg, O(1f))), text, fs, TextAnchor.UpperLeft);
 			_liteHeader = Make(Flat("lhead", accent), dark, fs, TextAnchor.MiddleLeft);
@@ -311,6 +312,7 @@ namespace SuperSkidMenu.ui
 		public static GUIStyle PlayerBox { get { Ensure(); return _playerBox; } }
 		public static GUIStyle PlayerBoxActive { get { Ensure(); return _playerBoxActive; } }
 		public static GUIStyle MainBox { get { Ensure(); return _mainBox; } }
+		public static GUIStyle ColorBoxFrame { get { Ensure(); return _colorBoxFrame; } }
 		public static GUIStyle Window { get { Ensure(); return _window; } }
 		public static GUIStyle LiteHeader { get { Ensure(); return _liteHeader; } }
 		public static GUIStyle LiteHeaderText { get { Ensure(); return _liteHeaderText; } }

@@ -382,6 +382,12 @@ namespace SuperSkidMenu.ui
 		public static void DrawCrewmateColorBox(Rect rect, NetworkedPlayerInfo player)
 		{
 			string colorName = Utilities.GetPlayerColor(player);
+			if(Styles.liteMode)
+			{
+				// 1x1 flat textures can't carry a border, so draw a thin frame behind the swatch
+				float border = Mathf.Max(1f, MainUI.scale);
+				GUI.Box(new Rect(rect.x - border, rect.y - border, rect.width + border * 2f, rect.height + border * 2f), "", LiteStyles.ColorBoxFrame);
+			}
 			GUI.Box(rect, "", Styles.CreateCrewmateColorBox(colorName, colorName != "Fortegreen" ? player.Color : Color.black));
 		}
 
