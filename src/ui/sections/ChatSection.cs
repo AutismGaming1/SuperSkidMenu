@@ -1,5 +1,6 @@
 using SuperSkidMenu.network;
 using System.Text;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 namespace SuperSkidMenu.ui.sections
@@ -12,36 +13,35 @@ namespace SuperSkidMenu.ui.sections
 			public readonly string SpriteTag;
 			public readonly string Label;
 
-			public EmojiEntry(string emoji, int spriteIndex, string label)
+			public EmojiEntry(string emoji, string spriteName, string label)
 			{
 				Emoji = emoji;
-				// Among Us' TMP Settings has no default sprite asset assigned, so unicode emoji
-				// characters render as missing-glyph squares. Explicitly referencing the built-in
-				// EmojiOne resource makes TMP render the sprite for every client (no mod needed).
-				SpriteTag = $"<sprite=\"EmojiOne\" index={spriteIndex}>";
+				// Explicitly reference the built-in EmojiOne resource so TMP renders the sprite
+				// even on clients without this mod, as long as the lobby allows raw chat tags.
+				SpriteTag = $"<sprite=\"EmojiOne\" name=\"{spriteName}\">";
 				Label = label;
 			}
 		}
 
-		// Indices match the spriteCharacterTable order of Among Us' built-in EmojiOne asset
-		// (Resources/Sprite Assets/EmojiOne). Index 12 is ".notdef", so it is skipped.
+		// Sprite names match the character table of Among Us' built-in EmojiOne asset
+		// (Resources/Sprite Assets/EmojiOne).
 		private static readonly EmojiEntry[] Emojis =
 		{
-			new EmojiEntry("😀", 4, "Grin"),
-			new EmojiEntry("😁", 5, "Beam"),
-			new EmojiEntry("😂", 6, "Laugh"),
-			new EmojiEntry("🤣", 13, "ROFL"),
-			new EmojiEntry("😃", 7, "Happy"),
-			new EmojiEntry("😄", 8, "Joy"),
-			new EmojiEntry("😅", 9, "Sweat"),
-			new EmojiEntry("😆", 10, "XD"),
-			new EmojiEntry("😉", 11, "Wink"),
-			new EmojiEntry("😊", 0, "Smile"),
-			new EmojiEntry("😋", 1, "Yum"),
-			new EmojiEntry("😍", 2, "Heart Eyes"),
-			new EmojiEntry("😎", 3, "Cool"),
-			new EmojiEntry("☺", 14, "Relaxed"),
-			new EmojiEntry("☹", 15, "Frown")
+			new EmojiEntry("😀", "Grinning face", "Grin"),
+			new EmojiEntry("😁", "1f601", "Beam"),
+			new EmojiEntry("😂", "Face with tears of joy", "Laugh"),
+			new EmojiEntry("🤣", "1f923", "ROFL"),
+			new EmojiEntry("😃", "1f603", "Happy"),
+			new EmojiEntry("😄", "1f604", "Joy"),
+			new EmojiEntry("😅", "1f605", "Sweat"),
+			new EmojiEntry("😆", "1f606", "XD"),
+			new EmojiEntry("😉", "1f609", "Wink"),
+			new EmojiEntry("😊", "Smiling face with smiling eyes", "Smile"),
+			new EmojiEntry("😋", "1f60b", "Yum"),
+			new EmojiEntry("😍", "1f60d", "Heart Eyes"),
+			new EmojiEntry("😎", "1f60e", "Cool"),
+			new EmojiEntry("☺", "263a", "Relaxed"),
+			new EmojiEntry("☹", "2639", "Frown")
 		};
 
 		private const int MaxSpriteMessageLength = 400;
@@ -57,7 +57,16 @@ namespace SuperSkidMenu.ui.sections
 				return;
 			}
 
+			bool serverAuthoritative = Utilities.IsAnticheatPresent();
+
 			Controls.BeginCard("Emoji Chat", "Click an emoji to send it to the lobby chat. Everyone in the lobby will see it.");
+			if(serverAuthoritative)
+			{
+				GUILayout.Label(
+					"Server-authoritative lobby: Among Us anti-cheat kicks for sprite emoji tags, so emojis are sent as normal Unicode text (shown as sprites for SuperSkidMenu users). To show sprites to all vanilla players, host a lobby with Version Spoofer → Enable Version Spoofing + Use Modded Protocol (+25).",
+					Styles.LabelMuted);
+			}
+
 			const int columns = 4;
 			for(int i = 0; i < Emojis.Length; i++)
 			{
@@ -68,7 +77,7 @@ namespace SuperSkidMenu.ui.sections
 
 				if(GUILayout.Button(Emojis[i].Label))
 				{
-					SendToChat(Emojis[i].SpriteTag);
+					SendEmoji(Emojis[i], serverAuthoritative);
 				}
 
 				if(i % columns == columns - 1 || i == Emojis.Length - 1)
@@ -83,7 +92,7 @@ namespace SuperSkidMenu.ui.sections
 			GUILayout.BeginHorizontal();
 			if(Controls.PrimaryButton("Send to Chat"))
 			{
-				if(SendToChat(customMessage))
+				if(SendMessage(customMessage, serverAuthoritative))
 				{
 					customMessage = string.Empty;
 					Controls.ClearTextInputFocus();
@@ -111,7 +120,12 @@ namespace SuperSkidMenu.ui.sections
 			}
 		}
 
-		private static bool SendToChat(string text)
+		private static void SendEmoji(EmojiEntry emoji, bool serverAuthoritative)
+		{
+			SendMessage(emoji.Emoji, serverAuthoritative);
+		}
+
+		private static bool SendMessage(string text, bool serverAuthoritative)
 		{
 			if(string.IsNullOrWhiteSpace(text)) return false;
 
@@ -137,6 +151,16 @@ namespace SuperSkidMenu.ui.sections
 
 			if(text.Length == 0) return false;
 
+			if(serverAuthoritative)
+			{
+				// Never send rich-text tags in server-authoritative lobbies: vanilla anti-cheat
+				// kicks for them. Plain Unicode emojis are safe and rendered by EmojiChatSupport.
+				text = StripMarkup(text);
+				if(string.IsNullOrWhiteSpace(text)) return false;
+
+				return PlayerControl.LocalPlayer.RpcSendChat(text);
+			}
+
 			text = ConvertEmojisToSpriteTags(text);
 			if(text.Length == 0) return false;
 
@@ -144,6 +168,12 @@ namespace SuperSkidMenu.ui.sections
 			batch.QueueSendChat(PlayerControl.LocalPlayer, text);
 			batch.FinishBatch();
 			return true;
+		}
+
+		private static string StripMarkup(string text)
+		{
+			text = Regex.Replace(text, "<.*?>", string.Empty);
+			return text.Replace("<", string.Empty).Replace(">", string.Empty).Trim();
 		}
 
 		private static string ConvertEmojisToSpriteTags(string text)
