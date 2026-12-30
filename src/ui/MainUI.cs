@@ -150,6 +150,7 @@ namespace SuperSkidMenu.ui
 			new PlayersSection(),
 			new MovementSection(),
 			new VisualSection(),
+			new ChatSection(),
 			new ProtectionsSection(),
 			new AnticheatSection(),
 			new SpooferSection(),

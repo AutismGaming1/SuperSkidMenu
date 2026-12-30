@@ -33,6 +33,7 @@ It is a community fork of **Hydra**, the classic Among Us mod menu originally cr
 - **Players** — inspect players, teleport, murder, copy avatar, reports, votes, kicks, game-option modifiers, color/level changes
 - **Movement** — noclip, speed modifier, teleport locations
 - **Visual** — fullbright, ghosts, ghost chat, anonymous/realtime votes, Hide & Seek animation skips
+- **Chat** — send emojis and custom messages to everyone in the lobby
 - **Protections** — anti-crash, anti-overload, anti-kick, DTLS enforcement, server update filters
 - **Anticheat** — SuperSkidMenu Anticheat: configurable RPC checks, spoofed-platform detection, notifications and punishments
 - **Spoofer** — version, level and platform spoofing

@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace SuperSkidMenu;
 
-[BepInPlugin("com.autismgaming.superskidmenu", "SuperSkidMenu", "2.4.0.0")]
+[BepInPlugin("com.autismgaming.superskidmenu", "SuperSkidMenu", "1.1")]
 [BepInProcess("Among Us.exe")]
 internal class SuperSkidMenuPlugin : BasePlugin
 {
