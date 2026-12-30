@@ -1,4 +1,5 @@
 using SuperSkidMenu.network;
+using System.Text;
 using UnityEngine;
 
 namespace SuperSkidMenu.ui.sections
@@ -8,36 +9,42 @@ namespace SuperSkidMenu.ui.sections
 		private struct EmojiEntry
 		{
 			public readonly string Emoji;
+			public readonly string SpriteTag;
 			public readonly string Label;
 
-			public EmojiEntry(string emoji, string label)
+			public EmojiEntry(string emoji, int spriteIndex, string label)
 			{
 				Emoji = emoji;
+				// Among Us' TMP Settings has no default sprite asset assigned, so unicode emoji
+				// characters render as missing-glyph squares. Explicitly referencing the built-in
+				// EmojiOne resource makes TMP render the sprite for every client (no mod needed).
+				SpriteTag = $"<sprite=\"EmojiOne\" index={spriteIndex}>";
 				Label = label;
 			}
 		}
 
-		// These are the emoji faces present in Among Us' built-in EmojiOne sprite asset,
-		// so they render properly in chat for every player in the lobby.
+		// Indices match the spriteCharacterTable order of Among Us' built-in EmojiOne asset
+		// (Resources/Sprite Assets/EmojiOne). Index 12 is ".notdef", so it is skipped.
 		private static readonly EmojiEntry[] Emojis =
 		{
-			new EmojiEntry("😀", "Grin"),
-			new EmojiEntry("😁", "Beam"),
-			new EmojiEntry("😂", "Laugh"),
-			new EmojiEntry("🤣", "ROFL"),
-			new EmojiEntry("😃", "Happy"),
-			new EmojiEntry("😄", "Joy"),
-			new EmojiEntry("😅", "Sweat"),
-			new EmojiEntry("😆", "XD"),
-			new EmojiEntry("😉", "Wink"),
-			new EmojiEntry("😊", "Smile"),
-			new EmojiEntry("😋", "Yum"),
-			new EmojiEntry("😍", "Heart Eyes"),
-			new EmojiEntry("😎", "Cool"),
-			new EmojiEntry("☺", "Relaxed"),
-			new EmojiEntry("☹", "Frown")
+			new EmojiEntry("😀", 4, "Grin"),
+			new EmojiEntry("😁", 5, "Beam"),
+			new EmojiEntry("😂", 6, "Laugh"),
+			new EmojiEntry("🤣", 13, "ROFL"),
+			new EmojiEntry("😃", 7, "Happy"),
+			new EmojiEntry("😄", 8, "Joy"),
+			new EmojiEntry("😅", 9, "Sweat"),
+			new EmojiEntry("😆", 10, "XD"),
+			new EmojiEntry("😉", 11, "Wink"),
+			new EmojiEntry("😊", 0, "Smile"),
+			new EmojiEntry("😋", 1, "Yum"),
+			new EmojiEntry("😍", 2, "Heart Eyes"),
+			new EmojiEntry("😎", 3, "Cool"),
+			new EmojiEntry("☺", 14, "Relaxed"),
+			new EmojiEntry("☹", 15, "Frown")
 		};
 
+		private const int MaxSpriteMessageLength = 400;
 		private string customMessage = string.Empty;
 
 		public ChatSection() : base("Chat", "Send emojis and messages visible to everyone in the lobby.") { }
@@ -61,7 +68,7 @@ namespace SuperSkidMenu.ui.sections
 
 				if(GUILayout.Button(Emojis[i].Label))
 				{
-					SendToChat(Emojis[i].Emoji);
+					SendToChat(Emojis[i].SpriteTag);
 				}
 
 				if(i % columns == columns - 1 || i == Emojis.Length - 1)
@@ -71,7 +78,7 @@ namespace SuperSkidMenu.ui.sections
 			}
 			Controls.EndCard();
 
-			Controls.BeginCard("Custom Message", "Send any text to the lobby chat, including emojis copied from your emoji keyboard.");
+			Controls.BeginCard("Custom Message", "Send any text to the lobby chat. Supported emojis copied from your emoji keyboard are converted automatically.");
 			customMessage = Controls.TextInput("chat_custom_message", customMessage, 100);
 			GUILayout.BeginHorizontal();
 			if(Controls.PrimaryButton("Send to Chat"))
@@ -130,10 +137,51 @@ namespace SuperSkidMenu.ui.sections
 
 			if(text.Length == 0) return false;
 
+			text = ConvertEmojisToSpriteTags(text);
+			if(text.Length == 0) return false;
+
 			BatchedMessage batch = new BatchedMessage();
 			batch.QueueSendChat(PlayerControl.LocalPlayer, text);
 			batch.FinishBatch();
 			return true;
+		}
+
+		private static string ConvertEmojisToSpriteTags(string text)
+		{
+			StringBuilder result = new StringBuilder(text.Length);
+			int index = 0;
+
+			while(index < text.Length && result.Length < MaxSpriteMessageLength)
+			{
+				bool matchedEmoji = false;
+
+				for(int i = 0; i < Emojis.Length; i++)
+				{
+					string emoji = Emojis[i].Emoji;
+					if(index + emoji.Length > text.Length) continue;
+					if(string.CompareOrdinal(text, index, emoji, 0, emoji.Length) != 0) continue;
+
+					result.Append(Emojis[i].SpriteTag);
+					index += emoji.Length;
+
+					// Skip an optional variation selector after BMP emojis like ☺️ / ☹️.
+					if(index < text.Length && text[index] == '\uFE0F')
+					{
+						index++;
+					}
+
+					matchedEmoji = true;
+					break;
+				}
+
+				if(!matchedEmoji)
+				{
+					result.Append(text[index]);
+					index++;
+				}
+			}
+
+			return result.ToString();
 		}
 	}
 }
