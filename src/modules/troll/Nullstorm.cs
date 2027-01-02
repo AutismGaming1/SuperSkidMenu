@@ -1,4 +1,6 @@
-﻿using AmongUs.InnerNet.GameDataMessages;
+﻿using AmongUs.Data;
+using AmongUs.GameOptions;
+using AmongUs.InnerNet.GameDataMessages;
 using Hazel;
 using InnerNet;
 
@@ -13,6 +15,30 @@ namespace SuperSkidMenu.modules.troll
 		private const int BurstsPerTarget = 7;
 		private const int PacketsPerBurst = 50;
 
+		public static string GetRestrictionReason()
+		{
+			if(DataManager.Settings != null && DataManager.Settings.Language != null && DataManager.Settings.Language.CurrentLanguage == SupportedLangs.Russian)
+			{
+				return "This feature is disabled when the game language is Russian.";
+			}
+
+			InnerNetClient net = AmongUsClient.Instance;
+			if(net == null || net.GameId == 0) return null;
+
+			if(!net.IsGamePublic)
+			{
+				return "This feature cannot be used in private lobbies.";
+			}
+
+			IGameOptions options = GameOptionsManager.Instance != null ? GameOptionsManager.Instance.CurrentGameOptions : null;
+			if(options != null && (options.Keywords & GameKeywords.Russian) != 0)
+			{
+				return "This feature cannot be used in Russian lobbies.";
+			}
+
+			return null;
+		}
+
 		public static void Trigger()
 		{
 			InnerNetClient net = AmongUsClient.Instance;
@@ -20,6 +46,13 @@ namespace SuperSkidMenu.modules.troll
 			if(net == null || me == null || me.Data == null || net.GameId == 0)
 			{
 				SuperSkidMenuPlugin.notifications.Send("Nullstorm", "You must be in a game for this feature to work.");
+				return;
+			}
+
+			string restriction = GetRestrictionReason();
+			if(restriction != null)
+			{
+				SuperSkidMenuPlugin.notifications.Send("Nullstorm", restriction);
 				return;
 			}
 

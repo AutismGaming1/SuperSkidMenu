@@ -83,9 +83,17 @@ namespace SuperSkidMenu.ui.sections
 				Utilities.CopyPlayer(randomPl);
 			}
 
+			bool previousGuiEnabled = GUI.enabled;
+			string nullstormRestriction = Nullstorm.GetRestrictionReason();
+			GUI.enabled = previousGuiEnabled && nullstormRestriction == null;
 			if(GUILayout.Button("Nullstorm"))
 			{
 				Nullstorm.Trigger();
+			}
+			GUI.enabled = previousGuiEnabled;
+			if(nullstormRestriction != null)
+			{
+				GUILayout.Label(nullstormRestriction, Styles.LabelMuted);
 			}
 
 			if(GUILayout.Button("Trigger All Spores"))
