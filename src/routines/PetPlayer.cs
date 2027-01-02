@@ -1,10 +1,10 @@
-﻿using SuperSkidMenu.features;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.network;
+﻿using PalladiumMenu.features;
+using PalladiumMenu.modules;
+using PalladiumMenu.network;
 using InnerNet;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 
 	public class PetPlayerRoutine : Routine, IPlayerSpecificToggle
@@ -66,7 +66,7 @@ namespace SuperSkidMenu.routines
 		{
 			if(client.Character != target) return;
 
-			SuperSkidMenuPlugin.notifications.Send("Pet Player", "Pet Player was disabled as the player you were petting left the game.");
+			PalladiumMenuPlugin.notifications.Send("Pet Player", "Pet Player was disabled as the player you were petting left the game.");
 			Enabled = false;
 		}
 

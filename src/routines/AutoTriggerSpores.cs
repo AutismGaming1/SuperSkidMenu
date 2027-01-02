@@ -1,7 +1,7 @@
-﻿using SuperSkidMenu.network;
+﻿using PalladiumMenu.network;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	public class AutoTriggerSporesRoutine : Routine
 	{
@@ -34,14 +34,14 @@ namespace SuperSkidMenu.routines
 		{
 			if(ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Trigger Spores", "Auto-Trigger Spores can only be used if the game has started.", 10);
+				PalladiumMenuPlugin.notifications.Send("Trigger Spores", "Auto-Trigger Spores can only be used if the game has started.", 10);
 				Enabled = false;
 				return;
 			}
 
 			if(Utilities.GetCurrentMap() != MapNames.Fungle)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Trigger Spores", "Auto-Trigger Spores can only be used in The Fungle.", 10);
+				PalladiumMenuPlugin.notifications.Send("Trigger Spores", "Auto-Trigger Spores can only be used in The Fungle.", 10);
 				Enabled = false;
 				return;
 			}

@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.protections
+namespace PalladiumMenu.modules.protections
 {
 	internal class BlockServerTeleports : Module
 	{
@@ -21,7 +21,7 @@ namespace SuperSkidMenu.modules.protections
 			{
 				if(!Instance.Enabled || callId != (byte)RpcCalls.SnapTo || __instance.myPlayer != PlayerControl.LocalPlayer) return true;
 
-				SuperSkidMenuPlugin.Log.LogMessage($"Received SnapTo RPC for our player, since block server teleports is enabled we will disregard the RPC");
+				PalladiumMenuPlugin.Log.LogMessage($"Received SnapTo RPC for our player, since block server teleports is enabled we will disregard the RPC");
 				return false;
 			}
 		}

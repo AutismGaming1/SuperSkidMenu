@@ -1,19 +1,19 @@
 ﻿using BepInEx;
-using SuperSkidMenu.anticheat;
-using SuperSkidMenu.ui;
+using PalladiumMenu.anticheat;
+using PalladiumMenu.ui;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-namespace SuperSkidMenu.modules
+namespace PalladiumMenu.modules
 {
 	internal class ConfigManager
 	{
-		public readonly string CONFIG_PATH = Path.Combine(Paths.ConfigPath, "SuperSkidMenu");
+		public readonly string CONFIG_PATH = Path.Combine(Paths.ConfigPath, "PalladiumMenu");
 
 		public readonly List<string> configList = new List<string>();
-		public string currentConfig = "SuperSkidMenu";
+		public string currentConfig = "PalladiumMenu";
 
 		public class ConfigData
 		{
@@ -27,7 +27,7 @@ namespace SuperSkidMenu.modules
 		{
 			if(!Directory.Exists(CONFIG_PATH))
 			{
-				SuperSkidMenuPlugin.Log.LogInfo("No config folder was found, creating...");
+				PalladiumMenuPlugin.Log.LogInfo("No config folder was found, creating...");
 				Directory.CreateDirectory(CONFIG_PATH);
 
 				configList.Add(currentConfig);
@@ -36,14 +36,14 @@ namespace SuperSkidMenu.modules
 			}
 
 			string[] configFiles = Directory.GetFiles(CONFIG_PATH, "*.json");
-			SuperSkidMenuPlugin.Log.LogInfo($"Discovered {configFiles.Length} config files");
+			PalladiumMenuPlugin.Log.LogInfo($"Discovered {configFiles.Length} config files");
 
 			foreach(string file in configFiles)
 			{
 				configList.Add(Path.GetFileNameWithoutExtension(file));
 			}
 
-			// There should always be a config named "SuperSkidMenu" present
+			// There should always be a config named "PalladiumMenu" present
 			if(!configList.Contains(currentConfig))
 			{
 				configList.Add(currentConfig);
@@ -65,7 +65,7 @@ namespace SuperSkidMenu.modules
 			string configLocation = GetConfigPath(configName);
 			if(!File.Exists(configLocation))
 			{
-				SuperSkidMenuPlugin.Log.LogWarning($"Tried to load config {configName} when no such config exists");
+				PalladiumMenuPlugin.Log.LogWarning($"Tried to load config {configName} when no such config exists");
 				// Let's just carry on with our current config
 				return;
 			}
@@ -79,17 +79,17 @@ namespace SuperSkidMenu.modules
 			}
 			catch
 			{
-				SuperSkidMenuPlugin.Log.LogError($"Failed to load config at {configLocation}");
+				PalladiumMenuPlugin.Log.LogError($"Failed to load config at {configLocation}");
 				return;
 			}
 
-			SuperSkidMenuPlugin.mainUI.LoadConfigData(configData.Menu);
-			SuperSkidMenuPlugin.modules.LoadConfigData(configData.Modules);
-			SuperSkidMenuPlugin.routines.LoadConfigData(configData.Routines);
+			PalladiumMenuPlugin.mainUI.LoadConfigData(configData.Menu);
+			PalladiumMenuPlugin.modules.LoadConfigData(configData.Modules);
+			PalladiumMenuPlugin.routines.LoadConfigData(configData.Routines);
 			Anticheat.LoadConfigData(configData.Anticheat);
 
 			currentConfig = configName;
-			SuperSkidMenuPlugin.Log.LogInfo($"Loaded config {configName}");
+			PalladiumMenuPlugin.Log.LogInfo($"Loaded config {configName}");
 		}
 
 		public void SaveConfig(string configName)
@@ -97,9 +97,9 @@ namespace SuperSkidMenu.modules
 			string configLocation = GetConfigPath(configName);
 
 			ConfigData configData = new ConfigData();
-			configData.Menu = SuperSkidMenuPlugin.mainUI.GetConfigData();
-			configData.Modules = SuperSkidMenuPlugin.modules.GetConfigData();
-			configData.Routines = SuperSkidMenuPlugin.routines.GetConfigData();
+			configData.Menu = PalladiumMenuPlugin.mainUI.GetConfigData();
+			configData.Modules = PalladiumMenuPlugin.modules.GetConfigData();
+			configData.Routines = PalladiumMenuPlugin.routines.GetConfigData();
 			configData.Anticheat = Anticheat.GetConfigData();
 
 			JsonSerializerOptions serializerOptions = new JsonSerializerOptions();
@@ -108,7 +108,7 @@ namespace SuperSkidMenu.modules
 			string configString = JsonSerializer.Serialize(configData, serializerOptions);
 			File.WriteAllText(configLocation, configString);
 
-			SuperSkidMenuPlugin.Log.LogInfo($"Config {configName} has been saved to {configLocation}");
+			PalladiumMenuPlugin.Log.LogInfo($"Config {configName} has been saved to {configLocation}");
 		}
 
 		public string GetUnusedConfigName()

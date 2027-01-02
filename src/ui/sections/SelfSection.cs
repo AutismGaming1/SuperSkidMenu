@@ -1,15 +1,15 @@
 ﻿using AmongUs.Data;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Hazel;
-using SuperSkidMenu.assets;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.network;
+using PalladiumMenu.assets;
+using PalladiumMenu.modules;
+using PalladiumMenu.network;
 using InnerNet;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class SelfSection : Section
 	{
@@ -69,13 +69,13 @@ namespace SuperSkidMenu.ui.sections
 				{
 					Utilities.RandomizePlayer(true);
 
-					SuperSkidMenuPlugin.notifications.Send("Player Randomizer", "Your avatar has been randomized for this game.", 5);
+					PalladiumMenuPlugin.notifications.Send("Player Randomizer", "Your avatar has been randomized for this game.", 5);
 				}
 				else
 				{
 					Utilities.RandomizePlayer();
 
-					SuperSkidMenuPlugin.notifications.Send("Player Randomizer", "Your name and avatar has been randomized.", 5);
+					PalladiumMenuPlugin.notifications.Send("Player Randomizer", "Your name and avatar has been randomized.", 5);
 				}
 			}
 
@@ -100,22 +100,22 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Task Finisher", "This option can only be used inside of a game.");
+				PalladiumMenuPlugin.notifications.Send("Task Finisher", "This option can only be used inside of a game.");
 				yield break;
 			}
 
 			Il2CppSystem.Collections.Generic.List<PlayerTask> allTasks = PlayerControl.LocalPlayer.myTasks;
 
-			SuperSkidMenuPlugin.Log.LogInfo("Completing all tasks...");
+			PalladiumMenuPlugin.Log.LogInfo("Completing all tasks...");
 			foreach(PlayerTask task in allTasks)
 			{
 				if(task.IsComplete)
 				{
-					SuperSkidMenuPlugin.Log.LogInfo($"Task {task.Id} has already been completed, skipping");
+					PalladiumMenuPlugin.Log.LogInfo($"Task {task.Id} has already been completed, skipping");
 					continue;
 				}
 
-				SuperSkidMenuPlugin.Log.LogInfo($"Sent CompleteTask RPC for task {task.Id}");
+				PalladiumMenuPlugin.Log.LogInfo($"Sent CompleteTask RPC for task {task.Id}");
 				PlayerControl.LocalPlayer.RpcCompleteTask(task.Id);
 
 				// If we want to complete more than six tasks then a delay needs to be implemented
@@ -123,28 +123,28 @@ namespace SuperSkidMenu.ui.sections
 				yield return Effects.Wait(0.05f);
 			}
 
-			SuperSkidMenuPlugin.notifications.Send("Task Finisher", "All your tasks have been finished.", 5);
+			PalladiumMenuPlugin.notifications.Send("Task Finisher", "All your tasks have been finished.", 5);
 		}
 
 		private void SetScanner(bool scanning)
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Set Scanner", "This option can only be used inside of a game.");
+				PalladiumMenuPlugin.notifications.Send("Set Scanner", "This option can only be used inside of a game.");
 				return;
 			}
 
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Set Scanner", "The game must has started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Set Scanner", "The game must has started in order for this feature to work.");
 				return;
 			}
 
 			bool isDead = PlayerControl.LocalPlayer.Data.IsDead;
 			if(hasAnticheat && isDead)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Set Scanner", "You cannot start the medbay animation while dead.");
+				PalladiumMenuPlugin.notifications.Send("Set Scanner", "You cannot start the medbay animation while dead.");
 			}
 
 			BatchedMessage batch = new BatchedMessage();
@@ -173,19 +173,19 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Play Animation", "This option can only be used inside of a game.");
+				PalladiumMenuPlugin.notifications.Send("Play Animation", "This option can only be used inside of a game.");
 				return;
 			}
 
 			if(ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Play Animation", "There must be an instance of ShipStatus for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Play Animation", "There must be an instance of ShipStatus for this feature to work.");
 				return;
 			}
 
 			if(Utilities.IsAnticheatPresent() && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Play Animation", "The game must has started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Play Animation", "The game must has started in order for this feature to work.");
 				return;
 			}
 

@@ -1,8 +1,8 @@
-﻿using SuperSkidMenu.features;
+﻿using PalladiumMenu.features;
 using InnerNet;
 using UnityEngine;
 
-namespace SuperSkidMenu.modules.visuals
+namespace PalladiumMenu.modules.visuals
 {
 	internal class SpectatePlayer : Module, IPlayerSpecificToggle
 	{
@@ -31,7 +31,7 @@ namespace SuperSkidMenu.modules.visuals
 		{
 			if(client.Character != target) return;
 
-			SuperSkidMenuPlugin.notifications.Send("Spectate Player", "Spectate Player was disabled as the player you were spectating left the game.");
+			PalladiumMenuPlugin.notifications.Send("Spectate Player", "Spectate Player was disabled as the player you were spectating left the game.");
 			Enabled = false;
 		}
 

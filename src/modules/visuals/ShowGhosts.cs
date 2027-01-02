@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.visuals
+namespace PalladiumMenu.modules.visuals
 {
 	internal class ShowGhosts : Module
 	{

@@ -1,9 +1,9 @@
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class ChatSection : Section
 	{
@@ -63,7 +63,7 @@ namespace SuperSkidMenu.ui.sections
 			if(serverAuthoritative)
 			{
 				GUILayout.Label(
-					"Server-authoritative lobby: Among Us anti-cheat kicks for sprite emoji tags, so emojis are sent as normal Unicode text (shown as sprites for SuperSkidMenu users). To show sprites to all vanilla players, host a lobby with Version Spoofer → Enable Version Spoofing + Use Modded Protocol (+25).",
+					"Server-authoritative lobby: Among Us anti-cheat kicks for sprite emoji tags, so emojis are sent as normal Unicode text (shown as sprites for Palladium Menu users). To show sprites to all vanilla players, host a lobby with Version Spoofer → Enable Version Spoofing + Use Modded Protocol (+25).",
 					Styles.LabelMuted);
 			}
 
@@ -131,7 +131,7 @@ namespace SuperSkidMenu.ui.sections
 
 			if(!ChatAvailable)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Chat", "You must be in a lobby or game to send chat messages.");
+				PalladiumMenuPlugin.notifications.Send("Chat", "You must be in a lobby or game to send chat messages.");
 				return false;
 			}
 

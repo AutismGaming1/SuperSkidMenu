@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
 using Hazel;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 
-namespace SuperSkidMenu.modules.self
+namespace PalladiumMenu.modules.self
 {
 	internal class AlwaysShowTaskAnimations : Module
 	{

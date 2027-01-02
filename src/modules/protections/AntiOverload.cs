@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using Hazel;
 
-namespace SuperSkidMenu.modules.protections
+namespace PalladiumMenu.modules.protections
 {
 	internal class AntiOverload : Module
 	{

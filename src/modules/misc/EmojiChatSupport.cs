@@ -3,7 +3,7 @@ using Il2CppInterop.Runtime;
 using TMPro;
 using UnityEngine;
 
-namespace SuperSkidMenu.modules.misc
+namespace PalladiumMenu.modules.misc
 {
 	// Renders Unicode emoji characters in vanilla chat bubbles as the EmojiOne sprites that
 	// ship with Among Us. The game does not assign a default sprite asset, so without this

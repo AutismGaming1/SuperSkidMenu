@@ -1,8 +1,8 @@
-﻿using SuperSkidMenu.network;
+﻿using PalladiumMenu.network;
 using Il2CppInterop.Runtime;
 using System.Collections.Generic;
 
-namespace SuperSkidMenu
+namespace PalladiumMenu
 {
 	internal class Sabotage
 	{
@@ -176,7 +176,7 @@ namespace SuperSkidMenu
 					break;
 
 				default:
-					SuperSkidMenuPlugin.Log.LogError($"Attempted to sabotage unknown system {system}");
+					PalladiumMenuPlugin.Log.LogError($"Attempted to sabotage unknown system {system}");
 					break;
 			}
 
@@ -207,12 +207,12 @@ namespace SuperSkidMenu
 				case SystemTypes.Electrical:
 					SwitchSystem switches = ShipStatus.Instance.Systems[SystemTypes.Electrical].Cast<SwitchSystem>();
 
-					// SuperSkidMenuPlugin.Log.LogMessage($"Actual: {switches.ActualSwitches}, expected: {switches.ExpectedSwitches}");
+					// PalladiumMenuPlugin.Log.LogMessage($"Actual: {switches.ActualSwitches}, expected: {switches.ExpectedSwitches}");
 					int amount = switches.ActualSwitches ^ switches.ExpectedSwitches;
 
 					if(amount == 0)
 					{
-						SuperSkidMenuPlugin.Log.LogInfo($"Attempted to fix lights, XOR operation is 0 so that means we have nothing to fix");
+						PalladiumMenuPlugin.Log.LogInfo($"Attempted to fix lights, XOR operation is 0 so that means we have nothing to fix");
 						break;
 					}
 
@@ -226,7 +226,7 @@ namespace SuperSkidMenu
 				case SystemTypes.MushroomMixupSabotage:
 					if(!AmongUsClient.Instance.AmHost)
 					{
-						SuperSkidMenuPlugin.Log.LogInfo("Attempted to fix Mushroom Mixup, we are not the host so nothing can be done");
+						PalladiumMenuPlugin.Log.LogInfo("Attempted to fix Mushroom Mixup, we are not the host so nothing can be done");
 						break;
 					}
 
@@ -234,18 +234,18 @@ namespace SuperSkidMenu
 
 					if(!mixupSystem.IsActive)
 					{
-						SuperSkidMenuPlugin.Log.LogInfo("Attempted to fix Mushroom Mixup, the sabotage is not enabled so we have nothing to fix");
+						PalladiumMenuPlugin.Log.LogInfo("Attempted to fix Mushroom Mixup, the sabotage is not enabled so we have nothing to fix");
 						break;
 					}
 
-					SuperSkidMenuPlugin.Log.LogInfo("Attempted to fix Mushroom Mixup, we are the host so it can be fixed");
+					PalladiumMenuPlugin.Log.LogInfo("Attempted to fix Mushroom Mixup, we are the host so it can be fixed");
 
 					mixupSystem.currentSecondsUntilHeal = 0.1f;
 					mixupSystem.IsDirty = true;
 					break;
 
 				default:
-					SuperSkidMenuPlugin.Log.LogError($"Attempted to fix unknown sabotage system {system}");
+					PalladiumMenuPlugin.Log.LogError($"Attempted to fix unknown sabotage system {system}");
 					break;
 			}
 
@@ -260,7 +260,7 @@ namespace SuperSkidMenu
 			IActivatable activableSystem = systemType.TryCast<IActivatable>();
 			if(activableSystem == null)
 			{
-				SuperSkidMenuPlugin.Log.LogError($"All sabotage types should extend from IActivatable, but yet {system} doesn't");
+				PalladiumMenuPlugin.Log.LogError($"All sabotage types should extend from IActivatable, but yet {system} doesn't");
 				return false;
 			}
 
@@ -323,7 +323,7 @@ namespace SuperSkidMenu
 			}
 			else
 			{
-				SuperSkidMenuPlugin.Log.LogError($"Door type {doorType.FullName} is unknown, cannot mark it dirty");
+				PalladiumMenuPlugin.Log.LogError($"Door type {doorType.FullName} is unknown, cannot mark it dirty");
 			}
 		}
 

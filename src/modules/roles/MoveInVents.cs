@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using UnityEngine;
 
-namespace SuperSkidMenu.modules.roles
+namespace PalladiumMenu.modules.roles
 {
 	internal class MoveInVents : Module
 	{

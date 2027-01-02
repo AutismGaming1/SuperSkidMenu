@@ -1,12 +1,12 @@
 ﻿using AmongUs.GameOptions;
-using SuperSkidMenu.assets;
-using SuperSkidMenu.features;
+using PalladiumMenu.assets;
+using PalladiumMenu.features;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui
+namespace PalladiumMenu.ui
 {
 	internal class Controls
 	{

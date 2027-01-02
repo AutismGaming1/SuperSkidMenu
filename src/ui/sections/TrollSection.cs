@@ -1,14 +1,14 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
-using SuperSkidMenu.assets;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.modules.troll;
-using SuperSkidMenu.network;
+using PalladiumMenu.assets;
+using PalladiumMenu.modules;
+using PalladiumMenu.modules.troll;
+using PalladiumMenu.network;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class TrollSection : Section
 	{
@@ -29,17 +29,17 @@ namespace SuperSkidMenu.ui.sections
 			Controls.FeatureToggle(ModuleManager.blackout, "Blackout");
 			Controls.FeatureToggle(ModuleManager.crashLobby, "Queue Lobby Crash");
 			Controls.PlayerSpecificToggle("Auto Report Bodies", ModuleManager.autoReportBodies, PlayerControl.LocalPlayer);
-			Controls.FeatureToggle(SuperSkidMenuPlugin.routines.autoTriggerSpores, "Auto Trigger Spores");
+			Controls.FeatureToggle(PalladiumMenuPlugin.routines.autoTriggerSpores, "Auto Trigger Spores");
 			Controls.FeatureToggle(ModuleManager.disableCameras, "Disable Security Cameras");
 			Controls.FeatureToggle(ModuleManager.disableCloseDoors, "Disable Close Doors");
 			Controls.FeatureToggle(ModuleManager.disableSabotages, "Disable Sabotages");
 			Controls.FeatureToggle(ModuleManager.disableVents, "Disable Vents");
-			Controls.FeatureToggle(SuperSkidMenuPlugin.routines.glitterBomb, "Glitterbomb");
+			Controls.FeatureToggle(PalladiumMenuPlugin.routines.glitterBomb, "Glitterbomb");
 
 			if(!hasAnticheat)
 			{
-				Controls.FeatureToggle(SuperSkidMenuPlugin.routines.spamInfluencerCues, "Spam Influencer Cues");
-				Controls.GlobalPlayerSpecificToggle("Zipline Spammer", SuperSkidMenuPlugin.routines.ziplineSpammer);
+				Controls.FeatureToggle(PalladiumMenuPlugin.routines.spamInfluencerCues, "Spam Influencer Cues");
+				Controls.GlobalPlayerSpecificToggle("Zipline Spammer", PalladiumMenuPlugin.routines.ziplineSpammer);
 
 				GUILayout.BeginHorizontal();
 				if(GUILayout.Button("Randomize Start Timer"))
@@ -109,7 +109,7 @@ namespace SuperSkidMenu.ui.sections
 			SortedList<int, string> vents = MapAssets.GetVents();
 
 			Controls.Subheader("Vent Teleport");
-			Controls.GlobalPlayerSpecificToggle("Teleport Flooder", SuperSkidMenuPlugin.routines.teleportSpammer);
+			Controls.GlobalPlayerSpecificToggle("Teleport Flooder", PalladiumMenuPlugin.routines.teleportSpammer);
 
 			GUILayout.Label($"Teleport everyone to vent: {vents.GetValueOrDefault(selectedVent, "N/A")}");
 			selectedVent = Controls.HorizontalVentSlider(vents, selectedVent);
@@ -136,10 +136,10 @@ namespace SuperSkidMenu.ui.sections
 
 			// Automatically close and open all doors at a set interval
 			Controls.Subheader("Door Troller");
-			Controls.FeatureToggle(SuperSkidMenuPlugin.routines.doorTroller, "Enabled");
+			Controls.FeatureToggle(PalladiumMenuPlugin.routines.doorTroller, "Enabled");
 
-			GUILayout.Label($"Lock and Unlock Delay: {SuperSkidMenuPlugin.routines.doorTroller.LockAndUnlockDelay:F2}s");
-			SuperSkidMenuPlugin.routines.doorTroller.LockAndUnlockDelay = GUILayout.HorizontalSlider(SuperSkidMenuPlugin.routines.doorTroller.LockAndUnlockDelay, 0.1f, 2.0f);
+			GUILayout.Label($"Lock and Unlock Delay: {PalladiumMenuPlugin.routines.doorTroller.LockAndUnlockDelay:F2}s");
+			PalladiumMenuPlugin.routines.doorTroller.LockAndUnlockDelay = GUILayout.HorizontalSlider(PalladiumMenuPlugin.routines.doorTroller.LockAndUnlockDelay, 0.1f, 2.0f);
 
 			Controls.Subheader("Auto Expose Impostors");
 			Controls.FeatureToggle(ModuleManager.autoExposeImpostors, "Enabled");
@@ -175,7 +175,7 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(Utilities.GetCurrentMap() != MapNames.Fungle)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Trigger Spores", "This option only works on the Fungle map.");
+				PalladiumMenuPlugin.notifications.Send("Trigger Spores", "This option only works on the Fungle map.");
 				return;
 			}
 
@@ -190,7 +190,7 @@ namespace SuperSkidMenu.ui.sections
 
 			batch.FinishBatch();
 
-			SuperSkidMenuPlugin.notifications.Send("Trigger Spores", "All spores have been triggered.", 5);
+			PalladiumMenuPlugin.notifications.Send("Trigger Spores", "All spores have been triggered.", 5);
 		}
 
 		// In Hide and Seek, completing a task will reduce the HnS hide timer depending on the length of the task (short, common, or long)
@@ -200,7 +200,7 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(!GameManager.Instance.IsHideAndSeek())
 			{
-				SuperSkidMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature can only be used in Hide and Seek.");
+				PalladiumMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature can only be used in Hide and Seek.");
 				yield break;
 			}
 
@@ -215,7 +215,7 @@ namespace SuperSkidMenu.ui.sections
 
 			if(gameFlow.IsFinalCountdown)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature cannot be used during the final hide time.");
+				PalladiumMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature cannot be used during the final hide time.");
 				yield break;
 			}
 
@@ -225,7 +225,7 @@ namespace SuperSkidMenu.ui.sections
 				NormalPlayerTask normalTask = task.TryCast<NormalPlayerTask>();
 				if(normalTask == null) continue;
 
-				SuperSkidMenuPlugin.Log.LogMessage($"Found applicable task {normalTask.TaskType}, task length of {normalTask.Length}");
+				PalladiumMenuPlugin.Log.LogMessage($"Found applicable task {normalTask.TaskType}, task length of {normalTask.Length}");
 				applicableTask = normalTask;
 
 				if(normalTask.Length == NormalPlayerTask.TaskLength.Long) break;
@@ -233,7 +233,7 @@ namespace SuperSkidMenu.ui.sections
 
 			if(applicableTask == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature requires you to have at least one task.");
+				PalladiumMenuPlugin.notifications.Send("Deplete HnS Timer", "This feature requires you to have at least one task.");
 				yield break;
 			}
 
@@ -257,7 +257,7 @@ namespace SuperSkidMenu.ui.sections
 
 			int requiredCompletions = (int)Math.Ceiling(gameFlow.currentHideTime / completeDeduction);
 
-			SuperSkidMenuPlugin.Log.LogInfo($"Current escape time is {gameFlow.currentHideTime} and each task completion reduces the timer by {completeDeduction}s. We need to send the CompleteTask RPC {requiredCompletions} times to deplete the HnS timer.");
+			PalladiumMenuPlugin.Log.LogInfo($"Current escape time is {gameFlow.currentHideTime} and each task completion reduces the timer by {completeDeduction}s. We need to send the CompleteTask RPC {requiredCompletions} times to deplete the HnS timer.");
 
 			BatchedMessage batch = new BatchedMessage();
 

@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.spoofer
+namespace PalladiumMenu.modules.spoofer
 {
 	internal class SpoofVersion : Module
 	{

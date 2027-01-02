@@ -1,14 +1,14 @@
 ﻿using AmongUs.Data;
 using AmongUs.GameOptions;
-using SuperSkidMenu.assets;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.network;
+using PalladiumMenu.assets;
+using PalladiumMenu.modules;
+using PalladiumMenu.network;
 using InnerNet;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class PlayersSection : Section
 	{
@@ -168,14 +168,14 @@ namespace SuperSkidMenu.ui.sections
 			GUILayout.Label(playerInfo);
 
 			Controls.PlayerSpecificToggle("Spectate", ModuleManager.spectatePlayer, target);
-			Controls.PlayerSpecificToggle("Pet Player", SuperSkidMenuPlugin.routines.petPlayer, target);
-			Controls.PlayerSpecificToggle("Follow", SuperSkidMenuPlugin.routines.playerFollower, target);
-			Controls.PlayerSpecificToggle("Place in Jail", SuperSkidMenuPlugin.routines.jailPlayer, target);
-			Controls.PlayerSpecificToggle("Spam Teleports", SuperSkidMenuPlugin.routines.teleportSpammer, target);
+			Controls.PlayerSpecificToggle("Pet Player", PalladiumMenuPlugin.routines.petPlayer, target);
+			Controls.PlayerSpecificToggle("Follow", PalladiumMenuPlugin.routines.playerFollower, target);
+			Controls.PlayerSpecificToggle("Place in Jail", PalladiumMenuPlugin.routines.jailPlayer, target);
+			Controls.PlayerSpecificToggle("Spam Teleports", PalladiumMenuPlugin.routines.teleportSpammer, target);
 
 			if(!hasAnticheat)
 			{
-				Controls.PlayerSpecificToggle("Spam Zipline", SuperSkidMenuPlugin.routines.ziplineSpammer, target);
+				Controls.PlayerSpecificToggle("Spam Zipline", PalladiumMenuPlugin.routines.ziplineSpammer, target);
 			}
 
 			Controls.PlayerSpecificToggle("Whisper", ModuleManager.whisper, target);
@@ -218,7 +218,7 @@ namespace SuperSkidMenu.ui.sections
 			{
 				VoteBanSystem.Instance.CmdAddVote(target.OwnerId);
 
-				SuperSkidMenuPlugin.notifications.Send("Votekick Player", $"{target.Data.PlayerName} has been votekicked. ({Utilities.GetVotekickCount(VoteBanSystem.Instance, target.OwnerId)}/3)");
+				PalladiumMenuPlugin.notifications.Send("Votekick Player", $"{target.Data.PlayerName} has been votekicked. ({Utilities.GetVotekickCount(VoteBanSystem.Instance, target.OwnerId)}/3)");
 			}
 
 			if(GUILayout.Button("Kick Player"))
@@ -239,10 +239,10 @@ namespace SuperSkidMenu.ui.sections
 			Controls.Subheader("Host Only Features" + (AmongUsClient.Instance.AmHost ? "" : "\n(Using these will get you kicked!)"));
 
 			Controls.PlayerSpecificToggle("Auto Report Bodies As", ModuleManager.autoReportBodies, target);
-			Controls.PlayerSpecificToggle("Disco Mode", SuperSkidMenuPlugin.routines.discoHost, target);
-			Controls.PlayerSpecificToggle("Infinite Role Cooldown", SuperSkidMenuPlugin.routines.infiniteRoleCooldown, target);
+			Controls.PlayerSpecificToggle("Disco Mode", PalladiumMenuPlugin.routines.discoHost, target);
+			Controls.PlayerSpecificToggle("Infinite Role Cooldown", PalladiumMenuPlugin.routines.infiniteRoleCooldown, target);
 			Controls.PlayerSpecificToggle("Vote Immune", ModuleManager.voteImmune, target);
-			Controls.PlayerSpecificToggle("Spam Votes As", SuperSkidMenuPlugin.routines.voteSpammer, target);
+			Controls.PlayerSpecificToggle("Spam Votes As", PalladiumMenuPlugin.routines.voteSpammer, target);
 
 			if(GUILayout.Button("Revive Player"))
 			{
@@ -411,13 +411,13 @@ namespace SuperSkidMenu.ui.sections
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Assign Tasks", "You must be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Assign Tasks", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			target.Data.RpcSetTasks(tasks);
 
-			SuperSkidMenuPlugin.notifications.Send("Assign Tasks", $"Assigned {target.Data.PlayerName} {tasks.Length} tasks.", 5f);
+			PalladiumMenuPlugin.notifications.Send("Assign Tasks", $"Assigned {target.Data.PlayerName} {tasks.Length} tasks.", 5f);
 		}
 
 		private void AttemptMurder(PlayerControl target)
@@ -426,43 +426,43 @@ namespace SuperSkidMenu.ui.sections
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Murder Player", $"You can only kill players once the game has started.");
+				PalladiumMenuPlugin.notifications.Send("Murder Player", $"You can only kill players once the game has started.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are the host so we can use the MurderPlayer RPC");
+				PalladiumMenuPlugin.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are the host so we can use the MurderPlayer RPC");
 				PlayerControl.LocalPlayer.RpcMurderPlayer(target, true);
-				SuperSkidMenuPlugin.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
+				PalladiumMenuPlugin.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
 				return;
 			}
 
 			if(!hasAnticheat)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are are in a host-authoritative lobby so we can use the MurderPlayer RPC");
+				PalladiumMenuPlugin.Log.LogInfo($"Attempting to murder {target.Data.PlayerName}, we are are in a host-authoritative lobby so we can use the MurderPlayer RPC");
 				PlayerControl.LocalPlayer.RpcMurderPlayer(target, true);
-				SuperSkidMenuPlugin.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
+				PalladiumMenuPlugin.notifications.Send("Murder Player", $"Killed {target.Data.PlayerName}.", 5);
 				return;
 			}
 
-			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to kill {target.Data.PlayerName}, we are not the host so we have to use the CheckMurder RPC");
+			PalladiumMenuPlugin.Log.LogInfo($"Attempting to kill {target.Data.PlayerName}, we are not the host so we have to use the CheckMurder RPC");
 
 			// The CheckMurder RPC handler will not authorize kills if you are not the imposter, or you are inside a meeting
 			// There are more checks, but I do not think it is worth adding them all here
 			if(!RoleManager.IsImpostorRole(PlayerControl.LocalPlayer.Data.RoleType))
 			{
-				SuperSkidMenuPlugin.notifications.Send("Murder Player", "You can only murder players when you are an Impostor, unless you are the host of the lobby.");
+				PalladiumMenuPlugin.notifications.Send("Murder Player", "You can only murder players when you are an Impostor, unless you are the host of the lobby.");
 				return;
 			}
 
 			if(MeetingHud.Instance != null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Murder Player", "You can only murder players outside of meetings, unless you are the host of the lobby.");
+				PalladiumMenuPlugin.notifications.Send("Murder Player", "You can only murder players outside of meetings, unless you are the host of the lobby.");
 				return;
 			}
 
-			SuperSkidMenuPlugin.notifications.Send("Murder Player", $"Attempted to kill {target.Data.PlayerName}.", 5);
+			PalladiumMenuPlugin.notifications.Send("Murder Player", $"Attempted to kill {target.Data.PlayerName}.", 5);
 			PlayerControl.LocalPlayer.CmdCheckMurder(target);
 		}
 
@@ -470,13 +470,13 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Force Votes", "You must be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Force Votes", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(MeetingHud.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Force Votes", "This option can only be used when there is an active meeting.");
+				PalladiumMenuPlugin.notifications.Send("Force Votes", "This option can only be used when there is an active meeting.");
 				return;
 			}
 
@@ -501,7 +501,7 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Eject Player", "You must be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Eject Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
@@ -523,18 +523,18 @@ namespace SuperSkidMenu.ui.sections
 
 		private void AttemptFrameForKillingAll(PlayerControl target)
 		{
-			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to frame {target.Data.PlayerName} for killing all players...");
+			PalladiumMenuPlugin.Log.LogInfo($"Attempting to frame {target.Data.PlayerName} for killing all players...");
 
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Framer", "You must be the host of the lobby in order to use this option.");
+				PalladiumMenuPlugin.notifications.Send("Framer", "You must be the host of the lobby in order to use this option.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Framer", "The game must have started for this option for this option to work.");
+				PalladiumMenuPlugin.notifications.Send("Framer", "The game must have started for this option for this option to work.");
 				return;
 			}
 
@@ -562,7 +562,7 @@ namespace SuperSkidMenu.ui.sections
 			}
 
 			batch.FinishBatch();
-			SuperSkidMenuPlugin.notifications.Send("Framer", $"Framed {target.Data.PlayerName} for killing all players!");
+			PalladiumMenuPlugin.notifications.Send("Framer", $"Framed {target.Data.PlayerName} for killing all players!");
 		}
 	}
 }

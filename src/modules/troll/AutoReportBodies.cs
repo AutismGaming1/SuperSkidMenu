@@ -1,6 +1,6 @@
-﻿using SuperSkidMenu.features;
+﻿using PalladiumMenu.features;
 
-namespace SuperSkidMenu.modules.troll
+namespace PalladiumMenu.modules.troll
 {
 	internal class AutoReportBodies : Module, IPlayerSpecificToggle
 	{
@@ -21,7 +21,7 @@ namespace SuperSkidMenu.modules.troll
 
 			if(PlayerControl.LocalPlayer.Data.IsDead) return;
 
-			SuperSkidMenuPlugin.notifications.Send("Auto Report Bodies", $"{victim.Data.PlayerName} was killed by {murderer.Data.PlayerName} ({Utilities.GetPlayerColor(murderer.Data)}), their body has been automatically reported.");
+			PalladiumMenuPlugin.notifications.Send("Auto Report Bodies", $"{victim.Data.PlayerName} was killed by {murderer.Data.PlayerName} ({Utilities.GetPlayerColor(murderer.Data)}), their body has been automatically reported.");
 			PlayerControl.LocalPlayer.CmdReportDeadBody(victim.Data);
 		}
 

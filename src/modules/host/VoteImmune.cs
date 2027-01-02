@@ -1,10 +1,10 @@
 ﻿using Hazel;
-using SuperSkidMenu.features;
-using SuperSkidMenu.network;
+using PalladiumMenu.features;
+using PalladiumMenu.network;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SuperSkidMenu.modules.host
+namespace PalladiumMenu.modules.host
 {
 	internal class VoteImmune : Module, IMultiPlayerSpecificToggle
 	{
@@ -16,14 +16,14 @@ namespace SuperSkidMenu.modules.host
 		{
 			if(votee == null || !targets.Contains(votee.Object.GetHashCode())) return;
 
-			SuperSkidMenuPlugin.Log.LogMessage($"{voter.PlayerName} voted for a vote immune player, changing their vote to Skip");
+			PalladiumMenuPlugin.Log.LogMessage($"{voter.PlayerName} voted for a vote immune player, changing their vote to Skip");
 
 			// Find the player that voted for the vote immune player, and make them change their vote to Skip
 			// Democracy at its finest :P
 			PlayerVoteArea voteArea = MeetingHud.Instance.playerStates.FirstOrDefault(area => area.PlayerId == voter.PlayerId);
 			if(voteArea == null)
 			{
-				SuperSkidMenuPlugin.Log.LogError($"Failed to find VoteState for {voter.PlayerName}");
+				PalladiumMenuPlugin.Log.LogError($"Failed to find VoteState for {voter.PlayerName}");
 				return;
 			}
 
@@ -33,7 +33,7 @@ namespace SuperSkidMenu.modules.host
 			// then make the host override their stored VoteStates
 			if(!AmongUsClient.Instance.AmHost && !Utilities.IsAnticheatPresent())
 			{
-				SuperSkidMenuPlugin.Log.LogMessage("Overriding the host's stored VoteState");
+				PalladiumMenuPlugin.Log.LogMessage("Overriding the host's stored VoteState");
 
 				MessageWriter writer = MessageWriter.Get(SendOption.None);
 				writer.WritePacked(1); // VoteStates length

@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
 using Hazel;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 
-namespace SuperSkidMenu.modules.troll
+namespace PalladiumMenu.modules.troll
 {
 	internal class DisableCloseDoors : Module
 	{
@@ -66,7 +66,7 @@ namespace SuperSkidMenu.modules.troll
 		{
 			if(!Sabotage.CanUnlockDoors())
 			{
-				SuperSkidMenuPlugin.notifications.Send("Disable Close Doors", "Disable Close Doors only works if you are the host of the lobby, or you are playing on Polus, Airship, or The Fungle.");
+				PalladiumMenuPlugin.notifications.Send("Disable Close Doors", "Disable Close Doors only works if you are the host of the lobby, or you are playing on Polus, Airship, or The Fungle.");
 			}
 		}
 	}

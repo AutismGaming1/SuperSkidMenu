@@ -1,7 +1,7 @@
-﻿using SuperSkidMenu.modules;
+﻿using PalladiumMenu.modules;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class GeneralSection : Section
 	{
@@ -9,8 +9,8 @@ namespace SuperSkidMenu.ui.sections
 
 		public override void Render()
 		{
-			Controls.BeginCard("Welcome to SuperSkidMenu", "A utility, quality-of-life and trolling mod menu for Among Us.");
-			GUILayout.Label("SuperSkidMenu is a community fork of the classic Among Us BepInEx menu, rebuilt with a fresh interface and new networked clone tools. Use it to host custom lobbies, defend against malicious players, or goof off with friends in private games.");
+			Controls.BeginCard("Welcome to Palladium Menu", "A utility, quality-of-life and trolling mod menu for Among Us.");
+			GUILayout.Label("Palladium Menu is a community fork of the classic Among Us BepInEx menu, rebuilt with a fresh interface and new networked clone tools. Use it to host custom lobbies, defend against malicious players, or goof off with friends in private games.");
 			GUILayout.Space(4 * MainUI.scale);
 			GUILayout.Label("Host-only features such as Self Clones live in the Host tab. Use them responsibly — abusing mods in public lobbies may get your account sanctioned by Innersloth.");
 			Controls.EndCard();
@@ -22,8 +22,8 @@ namespace SuperSkidMenu.ui.sections
 			Controls.Subheader("Notifications");
 			if(GUILayout.Button("Clear Notifications"))
 			{
-				SuperSkidMenuPlugin.notifications.ClearNotifications();
-				SuperSkidMenuPlugin.notifications.Send("Notifications", "All notifications have been cleared.", 5);
+				PalladiumMenuPlugin.notifications.ClearNotifications();
+				PalladiumMenuPlugin.notifications.Send("Notifications", "All notifications have been cleared.", 5);
 			}
 		}
 	}

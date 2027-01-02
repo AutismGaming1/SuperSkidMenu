@@ -1,11 +1,11 @@
-﻿using SuperSkidMenu.features;
+﻿using PalladiumMenu.features;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 
-namespace SuperSkidMenu.modules
+namespace PalladiumMenu.modules
 {
 	internal abstract class Module : IFeature
 	{
@@ -41,13 +41,13 @@ namespace SuperSkidMenu.modules
 		protected virtual void OnEnable()
 		{
 			// Handle module incompatibilities
-			if(SuperSkidMenuPlugin.modules != null)
+			if(PalladiumMenuPlugin.modules != null)
 			{
-				foreach(Module module in SuperSkidMenuPlugin.modules.moduleList)
+				foreach(Module module in PalladiumMenuPlugin.modules.moduleList)
 				{
 					if(!incompatibilities.Contains(module.GetType()) || !module.Enabled) continue;
 
-					SuperSkidMenuPlugin.notifications.Send(name, $"The module {module.name} is incompatible with this module, so it has been disabled.", 5);
+					PalladiumMenuPlugin.notifications.Send(name, $"The module {module.name} is incompatible with this module, so it has been disabled.", 5);
 					module.Enabled = false;
 				}
 			}
@@ -79,7 +79,7 @@ namespace SuperSkidMenu.modules
 				PropertyInfo property = type.GetProperty(propertyName);
 				if(property == null)
 				{
-					SuperSkidMenuPlugin.Log.LogWarning($"Config has setting {propertyName} for module {name} when this module has no such setting");
+					PalladiumMenuPlugin.Log.LogWarning($"Config has setting {propertyName} for module {name} when this module has no such setting");
 					continue;
 				}
 

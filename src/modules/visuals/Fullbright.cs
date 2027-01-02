@@ -1,4 +1,4 @@
-namespace SuperSkidMenu.modules.visuals
+namespace PalladiumMenu.modules.visuals
 {
 	internal class Fullbright : Module
 	{

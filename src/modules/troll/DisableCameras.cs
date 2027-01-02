@@ -1,7 +1,7 @@
 ﻿using Hazel;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 
-namespace SuperSkidMenu.modules.troll
+namespace PalladiumMenu.modules.troll
 {
 	internal class DisableCameras : Module
 	{
@@ -14,7 +14,7 @@ namespace SuperSkidMenu.modules.troll
 			// If we update Comms for the host, then everybody will be affected by Comms
 			if(player.OwnerId == AmongUsClient.Instance.HostId || player == PlayerControl.LocalPlayer) return;
 
-			SuperSkidMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} started to watch cameras, sending Comms system update");
+			PalladiumMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} started to watch cameras, sending Comms system update");
 
 			EnableCommsFor(player);
 		}
@@ -27,11 +27,11 @@ namespace SuperSkidMenu.modules.troll
 			// Prevent an exploit where if the comms sabotage is active, someone could enter and leave the security cameras to remove the comms effect from themselves
 			if(Sabotage.IsSabotageActive(SystemTypes.Comms))
 			{
-				SuperSkidMenuPlugin.Log.LogMessage($"{player.Data.name} updated security cameras, we do not need to do anything as the Comms sabotage is already active");
+				PalladiumMenuPlugin.Log.LogMessage($"{player.Data.name} updated security cameras, we do not need to do anything as the Comms sabotage is already active");
 				return;
 			}
 
-			SuperSkidMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} stopped watching cameras, sending Comms system update");
+			PalladiumMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} stopped watching cameras, sending Comms system update");
 
 			DisableCommsFor(player);
 		}
@@ -41,7 +41,7 @@ namespace SuperSkidMenu.modules.troll
 		// and the player will be able to watch security cameras
 		private void OnCommsRepair()
 		{
-			SuperSkidMenuPlugin.Log.LogMessage($"Comms sabotage was fixed, re-applying comms effect to all players watching security cameras");
+			PalladiumMenuPlugin.Log.LogMessage($"Comms sabotage was fixed, re-applying comms effect to all players watching security cameras");
 
 			// If we are the host, then make sure to flush any queued net objects
 			// It may take up to 100ms for SendAllStreamedObjects to be called by the game, so if we are re-applying the comms effect now
@@ -120,7 +120,7 @@ namespace SuperSkidMenu.modules.troll
 
 			if(Utilities.GetCurrentMap() == MapNames.Fungle)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Disable Security Cameras", "This feature does not work on The Fungle.", 10);
+				PalladiumMenuPlugin.notifications.Send("Disable Security Cameras", "This feature does not work on The Fungle.", 10);
 			}
 
 			EventCoordinator.OnPlayerEnterCameras += OnPlayerEnterCameras;

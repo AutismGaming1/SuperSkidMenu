@@ -1,17 +1,17 @@
-﻿using SuperSkidMenu.modules.host;
-using SuperSkidMenu.modules.misc;
-using SuperSkidMenu.modules.protections;
-using SuperSkidMenu.modules.roles;
-using SuperSkidMenu.modules.self;
-using SuperSkidMenu.modules.spoofer;
-using SuperSkidMenu.modules.troll;
-using SuperSkidMenu.modules.visuals;
+﻿using PalladiumMenu.modules.host;
+using PalladiumMenu.modules.misc;
+using PalladiumMenu.modules.protections;
+using PalladiumMenu.modules.roles;
+using PalladiumMenu.modules.self;
+using PalladiumMenu.modules.spoofer;
+using PalladiumMenu.modules.troll;
+using PalladiumMenu.modules.visuals;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using UnityEngine;
 
-namespace SuperSkidMenu.modules
+namespace PalladiumMenu.modules
 {
 	internal class ModuleManager : MonoBehaviour
 	{
@@ -188,7 +188,7 @@ namespace SuperSkidMenu.modules
 				int moduleIndex = Array.FindIndex(moduleList, r => r.name == moduleName);
 				if(moduleIndex == -1)
 				{
-					SuperSkidMenuPlugin.Log.LogWarning($"Config has entry for module {moduleName} when there is no such module");
+					PalladiumMenuPlugin.Log.LogWarning($"Config has entry for module {moduleName} when there is no such module");
 					continue;
 				}
 

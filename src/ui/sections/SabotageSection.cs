@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class SabotageSection : Section
 	{
@@ -24,13 +24,13 @@ namespace SuperSkidMenu.ui.sections
 			if(GUILayout.Button("Sabotage All"))
 			{
 				Sabotage.SabotageAll();
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", "All sabotages have been enabled.", 5);
+				PalladiumMenuPlugin.notifications.Send("Sabotage", "All sabotages have been enabled.", 5);
 			}
 
 			if(GUILayout.Button("Close All Doors"))
 			{
 				Sabotage.LockAll();
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", "All doors have been closed.", 5);
+				PalladiumMenuPlugin.notifications.Send("Sabotage", "All doors have been closed.", 5);
 			}
 			GUILayout.EndHorizontal();
 
@@ -38,7 +38,7 @@ namespace SuperSkidMenu.ui.sections
 			if(GUILayout.Button("Fix All Sabotages"))
 			{
 				Sabotage.FixAllSabotages();
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", "All sabotages have been repaired.", 5);
+				PalladiumMenuPlugin.notifications.Send("Sabotage", "All sabotages have been repaired.", 5);
 			}
 
 			if(GUILayout.Button("Unlock All Doors"))
@@ -46,11 +46,11 @@ namespace SuperSkidMenu.ui.sections
 				if(Sabotage.CanUnlockDoors())
 				{
 					Sabotage.UnlockAll();
-					SuperSkidMenuPlugin.notifications.Send("Sabotage", "All doors have been unlocked.", 5);
+					PalladiumMenuPlugin.notifications.Send("Sabotage", "All doors have been unlocked.", 5);
 				}
 				else
 				{
-					SuperSkidMenuPlugin.notifications.Send("Sabotage", "The map you are currently on does not support unlocking doors.", 10);
+					PalladiumMenuPlugin.notifications.Send("Sabotage", "The map you are currently on does not support unlocking doors.", 10);
 				}
 			}
 			GUILayout.EndHorizontal();
@@ -79,13 +79,13 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", "This option can only be used inside of a game.");
+				PalladiumMenuPlugin.notifications.Send("Sabotage", "This option can only be used inside of a game.");
 				return;
 			}
 
 			if(ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", "There must be an instance of ShipStatus for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Sabotage", "There must be an instance of ShipStatus for this feature to work.");
 				return;
 			}
 
@@ -94,12 +94,12 @@ namespace SuperSkidMenu.ui.sections
 			if(currentEvent.button == 0)
 			{
 				Sabotage.SabotageSystem(system);
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", $"{system} has been sabotaged.", 5);
+				PalladiumMenuPlugin.notifications.Send("Sabotage", $"{system} has been sabotaged.", 5);
 			}
 			else if(currentEvent.button == 1)
 			{
 				Sabotage.FixSabotage(system);
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", $"{system} has been fixed.", 5);
+				PalladiumMenuPlugin.notifications.Send("Sabotage", $"{system} has been fixed.", 5);
 			}
 		}
 
@@ -107,13 +107,13 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", "This option can only be used inside of a game.");
+				PalladiumMenuPlugin.notifications.Send("Sabotage", "This option can only be used inside of a game.");
 				return;
 			}
 
 			if(ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", "There must be an instance of ShipStatus for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Sabotage", "There must be an instance of ShipStatus for this feature to work.");
 				return;
 			}
 
@@ -127,7 +127,7 @@ namespace SuperSkidMenu.ui.sections
 
 			if(!Sabotage.CanUnlockDoors())
 			{
-				SuperSkidMenuPlugin.notifications.Send("Sabotage", "You can only unlock doors if you are the host or if the map is Polus, Airship, or Fungle.");
+				PalladiumMenuPlugin.notifications.Send("Sabotage", "You can only unlock doors if you are the host or if the map is Polus, Airship, or Fungle.");
 				return;
 			}
 

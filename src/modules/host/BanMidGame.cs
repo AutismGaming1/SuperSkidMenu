@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using InnerNet;
 
-namespace SuperSkidMenu.modules.host
+namespace PalladiumMenu.modules.host
 {
 	internal class BanMidGame : Module
 	{

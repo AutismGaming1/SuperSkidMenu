@@ -1,9 +1,9 @@
-﻿using SuperSkidMenu.features;
-using SuperSkidMenu.network;
+﻿using PalladiumMenu.features;
+using PalladiumMenu.network;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	internal class InfiniteRoleCooldown : Routine, IMultiPlayerSpecificToggle
 	{
@@ -81,14 +81,14 @@ namespace SuperSkidMenu.routines
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Infinite Role Cooldown", "You must be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Infinite Role Cooldown", "You must be the host of the lobby in order to use this feature.");
 				Enabled = false;
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNet.InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Infinite Role Cooldown", "The game must have started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Infinite Role Cooldown", "The game must have started in order for this feature to work.");
 				Enabled = false;
 				return;
 			}

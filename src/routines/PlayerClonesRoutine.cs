@@ -1,10 +1,10 @@
-using SuperSkidMenu.modules;
-using SuperSkidMenu.network;
+using PalladiumMenu.modules;
+using PalladiumMenu.network;
 using InnerNet;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	// Spawns networked copies of the local player. The clones are real PlayerControl net objects owned by the host,
 	// so every client in the lobby receives and renders them. They use the local player's PlayerId, which means
@@ -26,7 +26,7 @@ namespace SuperSkidMenu.routines
 		// disconnects us, so despawns are sent in small chunks instead of all at once.
 		private const int MAX_DESPAWNS_PER_CHUNK = 8;
 
-		// Persisted in the SuperSkidMenu config
+		// Persisted in the Palladium Menu config
 		public int SpawnCount { get; set; } = 10;
 
 		private readonly List<PlayerControl> clones = new List<PlayerControl>();
@@ -91,7 +91,7 @@ namespace SuperSkidMenu.routines
 			if(pendingPositions.Count == 0)
 			{
 				int count = clones.Count;
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, $"Spawned {count} clone{(count == 1 ? "" : "s")}.", 5);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, $"Spawned {count} clone{(count == 1 ? "" : "s")}.", 5);
 			}
 		}
 
@@ -100,25 +100,25 @@ namespace SuperSkidMenu.routines
 			AmongUsClient client = AmongUsClient.Instance;
 			if(PlayerControl.LocalPlayer == null || PlayerControl.LocalPlayer.Data == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "You must be inside of a lobby or game in order for this feature to work.", 10);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, "You must be inside of a lobby or game in order for this feature to work.", 10);
 				return false;
 			}
 
 			if(client == null || (client.GameState != InnerNetClient.GameStates.Joined && client.GameState != InnerNetClient.GameStates.Started))
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "Clones can only be spawned in a lobby or during a game.", 10);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, "Clones can only be spawned in a lobby or during a game.", 10);
 				return false;
 			}
 
 			if(!client.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "You must be the host of the lobby in order to spawn clones.", 10);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, "You must be the host of the lobby in order to spawn clones.", 10);
 				return false;
 			}
 
 			if(client.PlayerPrefab == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The player prefab is not available right now.", 10);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, "The player prefab is not available right now.", 10);
 				return false;
 			}
 
@@ -141,25 +141,25 @@ namespace SuperSkidMenu.routines
 			string normalizedText = CloneTextFont.NormalizeText(text);
 			if(string.IsNullOrEmpty(normalizedText))
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "Enter some supported text to spawn from clones.", 10);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, "Enter some supported text to spawn from clones.", 10);
 				return;
 			}
 
 			if(!CloneTextFont.TryBuildLayout(normalizedText, out List<Vector2> cells, out int lineCount, out _, out float blockHeight))
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The text is too long. Use fewer words or a shorter message.", 10);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, "The text is too long. Use fewer words or a shorter message.", 10);
 				return;
 			}
 
 			if(cells.Count == 0)
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, "The text contains no characters that can be drawn.", 10);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, "The text contains no characters that can be drawn.", 10);
 				return;
 			}
 
 			if(cells.Count > MaxTextClones)
 			{
-				SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, $"That text needs {cells.Count} clones, but the limit is {MaxTextClones}. Use a shorter message.", 10);
+				PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, $"That text needs {cells.Count} clones, but the limit is {MaxTextClones}. Use a shorter message.", 10);
 				return;
 			}
 
@@ -194,7 +194,7 @@ namespace SuperSkidMenu.routines
 			nextActionTime = 0f;
 			if(!Enabled) Enabled = true;
 
-			SuperSkidMenuPlugin.notifications.Send(DISPLAY_NAME, notification, 5);
+			PalladiumMenuPlugin.notifications.Send(DISPLAY_NAME, notification, 5);
 		}
 
 		public void ClearClones()
@@ -361,7 +361,7 @@ namespace SuperSkidMenu.routines
 			}
 			catch(System.Exception e)
 			{
-				SuperSkidMenuPlugin.Log.LogWarning($"Failed to despawn clone chunk cleanly: {e}");
+				PalladiumMenuPlugin.Log.LogWarning($"Failed to despawn clone chunk cleanly: {e}");
 			}
 		}
 
@@ -387,7 +387,7 @@ namespace SuperSkidMenu.routines
 				}
 				catch(System.Exception e)
 				{
-					SuperSkidMenuPlugin.Log.LogWarning($"Failed to despawn clones cleanly: {e}");
+					PalladiumMenuPlugin.Log.LogWarning($"Failed to despawn clones cleanly: {e}");
 				}
 			}
 

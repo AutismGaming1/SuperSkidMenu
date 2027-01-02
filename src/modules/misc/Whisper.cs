@@ -1,11 +1,11 @@
 ﻿using AmongUs.QuickChat;
 using HarmonyLib;
-using SuperSkidMenu.features;
-using SuperSkidMenu.network;
+using PalladiumMenu.features;
+using PalladiumMenu.network;
 using InnerNet;
 using UnityEngine;
 
-namespace SuperSkidMenu.modules.misc
+namespace PalladiumMenu.modules.misc
 {
 	internal class Whisper : Module, IPlayerSpecificToggle
 	{
@@ -103,19 +103,19 @@ namespace SuperSkidMenu.modules.misc
 		{
 			if(client.Character != target) return;
 
-			SuperSkidMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as the player you were whispering to left the game.");
+			PalladiumMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as the player you were whispering to left the game.");
 			Enabled = false;
 		}
 
 		private void OnGameEnd(EndGameResult result)
 		{
-			SuperSkidMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as the game has ended.", 10);
+			PalladiumMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as the game has ended.", 10);
 			Enabled = false;
 		}
 
 		private void OnDisconnect()
 		{
-			SuperSkidMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as you left the game.");
+			PalladiumMenuPlugin.notifications.Send("Whisper", "Whisper was disabled as you left the game.");
 			Enabled = false;
 		}
 

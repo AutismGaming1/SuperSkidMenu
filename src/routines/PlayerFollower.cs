@@ -1,9 +1,9 @@
-﻿using SuperSkidMenu.features;
-using SuperSkidMenu.modules;
+﻿using PalladiumMenu.features;
+using PalladiumMenu.modules;
 using InnerNet;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	public class PlayerFollowerRoutine : Routine, IPlayerSpecificToggle
 	{
@@ -19,7 +19,7 @@ namespace SuperSkidMenu.routines
 			float distance = Vector3.Distance(target.transform.position, PlayerControl.LocalPlayer.transform.position);
 			if(distance > 2)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo($"We drifted too far away from the player we are following, teleporting back to course. Distance: {distance}");
+				PalladiumMenuPlugin.Log.LogInfo($"We drifted too far away from the player we are following, teleporting back to course. Distance: {distance}");
 				Teleporter.TeleportTo(target.transform.position);
 			}
 			*/
@@ -43,7 +43,7 @@ namespace SuperSkidMenu.routines
 		{
 			if(client.Character != target) return;
 
-			SuperSkidMenuPlugin.notifications.Send("Follow Player", "Follow Player was disabled as the player you were following left the game.");
+			PalladiumMenuPlugin.notifications.Send("Follow Player", "Follow Player was disabled as the player you were following left the game.");
 			Enabled = false;
 		}
 

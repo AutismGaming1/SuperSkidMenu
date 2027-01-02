@@ -1,12 +1,12 @@
 ﻿using Hazel;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 using Il2CppInterop.Runtime;
 using InnerNet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SuperSkidMenu.anticheat.rpc
+namespace PalladiumMenu.anticheat.rpc
 {
 	internal class UpdateSystem : RpcCheck
 	{
@@ -169,7 +169,7 @@ namespace SuperSkidMenu.anticheat.rpc
 			// So to avoid wrongly banning players, we just silent flag and block the RPC to prevent hackers from being able to force sabotage lights
 			if(!Sabotage.IsSabotageActive(SystemTypes.Electrical))
 			{
-				SuperSkidMenuPlugin.Log.LogInfo($"Blocked switch update from {player.Data.PlayerName} as lights are not currently sabotaged");
+				PalladiumMenuPlugin.Log.LogInfo($"Blocked switch update from {player.Data.PlayerName} as lights are not currently sabotaged");
 				return false;
 			}
 
@@ -177,7 +177,7 @@ namespace SuperSkidMenu.anticheat.rpc
 			// Maybe we can check to see what state the meeting is in, and if it is after the meeting was animated then flag the player?
 			if(MeetingHud.Instance)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo($"Blocked switch update from {player.Data.PlayerName} as there is a currently active meeting");
+				PalladiumMenuPlugin.Log.LogInfo($"Blocked switch update from {player.Data.PlayerName} as there is a currently active meeting");
 				return false;
 			}
 

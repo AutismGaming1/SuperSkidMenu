@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 
-namespace SuperSkidMenu.modules.roles
+namespace PalladiumMenu.modules.roles
 {
 	internal class FakeShapeshiftBubble : Module
 	{

@@ -2,7 +2,7 @@
 using HarmonyLib;
 using Il2CppSystem.Collections.Generic;
 
-namespace SuperSkidMenu.modules.host
+namespace PalladiumMenu.modules.host
 {
 	internal class AssignRoles : Module
 	{
@@ -24,7 +24,7 @@ namespace SuperSkidMenu.modules.host
 				if(!Instance.Enabled || !AmongUsClient.Instance.AmHost) return;
 
 				RoleTypes assignedRole = Instance.AssignedRole;
-				SuperSkidMenuPlugin.Log.LogInfo($"Attempting to assign ourselves the {assignedRole} role");
+				PalladiumMenuPlugin.Log.LogInfo($"Attempting to assign ourselves the {assignedRole} role");
 
 				// Stupid shenanigans to deal with IL2Cpp interop
 				Il2CppSystem.Predicate<NetworkedPlayerInfo> predicate = (Il2CppSystem.Predicate<NetworkedPlayerInfo>)(player => player == PlayerControl.LocalPlayer.Data);
@@ -34,23 +34,23 @@ namespace SuperSkidMenu.modules.host
 				// If our NetworkedPlayerInfo does not exist in this playerlist, then we shouldn't assign our role now
 				if(playerIndex == -1)
 				{
-					SuperSkidMenuPlugin.Log.LogInfo("Our NetworkedPlayerInfo does not exist in this list, skipping");
+					PalladiumMenuPlugin.Log.LogInfo("Our NetworkedPlayerInfo does not exist in this list, skipping");
 					return;
 				}
 
-				SuperSkidMenuPlugin.Log.LogInfo($"Found our NetworkedPlayerInfo in the players list at index {playerIndex}, removing from the list");
+				PalladiumMenuPlugin.Log.LogInfo($"Found our NetworkedPlayerInfo in the players list at index {playerIndex}, removing from the list");
 				players.RemoveAt(playerIndex);
 
 				Il2CppSystem.Predicate<RoleTypes> predicate2 = (Il2CppSystem.Predicate<RoleTypes>)(roleType => roleType == assignedRole);
 				int roleIndex = roleList.FindIndex(predicate2);
 
-				SuperSkidMenuPlugin.Log.LogMessage($"Player index is {roleIndex}");
+				PalladiumMenuPlugin.Log.LogMessage($"Player index is {roleIndex}");
 
 				// If the role we want to assign ourselves exists in the roleList, then remove it
 				// We don't want there to be four imposters in the game when we intend for three imposters
 				if(roleIndex != -1)
 				{
-					SuperSkidMenuPlugin.Log.LogInfo($"Found an instance of our role in the roles list at index {roleIndex}, removing from the list");
+					PalladiumMenuPlugin.Log.LogInfo($"Found an instance of our role in the roles list at index {roleIndex}, removing from the list");
 					roleList.RemoveAt(roleIndex);
 				}
 
@@ -68,14 +68,14 @@ namespace SuperSkidMenu.modules.host
 				PlayerControl.LocalPlayer.RpcSetRole(assignedRole);
 				rolesAssigned++;
 
-				SuperSkidMenuPlugin.Log.LogInfo($"Assigned ourself the {assignedRole} role!");
+				PalladiumMenuPlugin.Log.LogInfo($"Assigned ourself the {assignedRole} role!");
 			}
 		}
 
 		private void OnGameStart()
 		{
 			if(AmongUsClient.Instance.AmHost || Utilities.IsAnticheatPresent()) return;
-			SuperSkidMenuPlugin.Log.LogMessage($"We are in a host-authoritative lobby, we can hijack the assigned roles");
+			PalladiumMenuPlugin.Log.LogMessage($"We are in a host-authoritative lobby, we can hijack the assigned roles");
 
 			// If we are in Hide and Seek, we can assign everyone the Engineer role so the host doesn't assign a second impostor
 			if(GameManager.Instance.IsHideAndSeek() && RoleManager.IsImpostorRole(AssignedRole))

@@ -1,10 +1,10 @@
-﻿using SuperSkidMenu.features;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.network;
+﻿using PalladiumMenu.features;
+using PalladiumMenu.modules;
+using PalladiumMenu.network;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	internal class VoteSpammer : Routine, IMultiPlayerSpecificToggle, IGlobalPlayerToggle
 	{
@@ -78,7 +78,7 @@ namespace SuperSkidMenu.routines
 
 		private void OnMeetingEnd()
 		{
-			SuperSkidMenuPlugin.notifications.Send("Vote Spammer", "Vote Spammer was disabled as the current meeting has ended.");
+			PalladiumMenuPlugin.notifications.Send("Vote Spammer", "Vote Spammer was disabled as the current meeting has ended.");
 			Enabled = false;
 		}
 
@@ -86,14 +86,14 @@ namespace SuperSkidMenu.routines
 		{
 			if(MeetingHud.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Vote Spammer", "There must be an active meeting for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Vote Spammer", "There must be an active meeting for this feature to work.");
 				Enabled = false;
 				return;
 			}
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Vote Spammer", "Vote Spammer can only be used if you are the host of the lobby.");
+				PalladiumMenuPlugin.notifications.Send("Vote Spammer", "Vote Spammer can only be used if you are the host of the lobby.");
 				Enabled = false;
 				return;
 			}

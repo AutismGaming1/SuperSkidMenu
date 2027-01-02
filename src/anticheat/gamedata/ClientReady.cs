@@ -2,7 +2,7 @@
 using Hazel;
 using InnerNet;
 
-namespace SuperSkidMenu.anticheat.gamedata
+namespace PalladiumMenu.anticheat.gamedata
 {
 	internal class ClientReady : GameDataCheck
 	{

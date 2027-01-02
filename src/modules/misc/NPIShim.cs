@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.misc
+namespace PalladiumMenu.modules.misc
 {
 	internal class NPIShim : Module
 	{

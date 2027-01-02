@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.host
+namespace PalladiumMenu.modules.host
 {
 	internal class DisableZipline : Module
 	{

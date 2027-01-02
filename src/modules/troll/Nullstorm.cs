@@ -4,7 +4,7 @@ using AmongUs.InnerNet.GameDataMessages;
 using Hazel;
 using InnerNet;
 
-namespace SuperSkidMenu.modules.troll
+namespace PalladiumMenu.modules.troll
 {
 	// Ported from Nocturne's Nullstorm
 	// Sends raw SendChat RPCs with oversized messages directly to every other player in the lobby
@@ -45,14 +45,14 @@ namespace SuperSkidMenu.modules.troll
 			PlayerControl me = PlayerControl.LocalPlayer;
 			if(net == null || me == null || me.Data == null || net.GameId == 0)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Nullstorm", "You must be in a game for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Nullstorm", "You must be in a game for this feature to work.");
 				return;
 			}
 
 			string restriction = GetRestrictionReason();
 			if(restriction != null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Nullstorm", restriction);
+				PalladiumMenuPlugin.notifications.Send("Nullstorm", restriction);
 				return;
 			}
 
@@ -72,11 +72,11 @@ namespace SuperSkidMenu.modules.troll
 
 			if(hits > 0)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Nullstorm", $"Stormed {hits} players.", 5);
+				PalladiumMenuPlugin.notifications.Send("Nullstorm", $"Stormed {hits} players.", 5);
 			}
 			else
 			{
-				SuperSkidMenuPlugin.notifications.Send("Nullstorm", "There are no other players in the lobby.");
+				PalladiumMenuPlugin.notifications.Send("Nullstorm", "There are no other players in the lobby.");
 			}
 		}
 

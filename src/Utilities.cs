@@ -1,14 +1,14 @@
 ﻿using AmongUs.GameOptions;
 using Hazel;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.network;
+using PalladiumMenu.modules;
+using PalladiumMenu.network;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using InnerNet;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace SuperSkidMenu
+namespace PalladiumMenu
 {
 	internal class Utilities
 	{
@@ -108,23 +108,23 @@ namespace SuperSkidMenu
 
 		public static void AttemptStartMeeting(PlayerControl reporter, NetworkedPlayerInfo target)
 		{
-			SuperSkidMenuPlugin.Log.LogInfo($"Attempting to start a meeting for {reporter.Data.PlayerName}");
+			PalladiumMenuPlugin.Log.LogInfo($"Attempting to start a meeting for {reporter.Data.PlayerName}");
 
 			bool hasAnticheat = IsAnticheatPresent();
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Start Meeting", "The game must have started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Start Meeting", "The game must have started in order for this feature to work.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo($"We are the host so we can directly use the StartMeeting RPC");
+				PalladiumMenuPlugin.Log.LogInfo($"We are the host so we can directly use the StartMeeting RPC");
 
 				if(ShipStatus.Instance == null)
 				{
-					SuperSkidMenuPlugin.notifications.Send("Start Meeting", "There must be a valid instance of ShipStatus for this feature to work.");
+					PalladiumMenuPlugin.notifications.Send("Start Meeting", "There must be a valid instance of ShipStatus for this feature to work.");
 				}
 				else
 				{
@@ -134,17 +134,17 @@ namespace SuperSkidMenu
 				return;
 			}
 
-			SuperSkidMenuPlugin.Log.LogInfo("We are not the host so we have to use the ReportDeadBody RPC");
+			PalladiumMenuPlugin.Log.LogInfo("We are not the host so we have to use the ReportDeadBody RPC");
 
 			if(hasAnticheat && reporter != PlayerControl.LocalPlayer)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Start Meeting", "You must be the host of the lobby to make another player start a meeting.");
+				PalladiumMenuPlugin.notifications.Send("Start Meeting", "You must be the host of the lobby to make another player start a meeting.");
 				return;
 			}
 
 			if(reporter.Data.IsDead)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Start Meeting", "You can only call meetings or report bodies if you are alive.");
+				PalladiumMenuPlugin.notifications.Send("Start Meeting", "You can only call meetings or report bodies if you are alive.");
 				return;
 			}
 
@@ -152,13 +152,13 @@ namespace SuperSkidMenu
 			{
 				if(!target.IsDead)
 				{
-					SuperSkidMenuPlugin.notifications.Send("Start Meeting", "You can only report bodies of players who have died in this round.");
+					PalladiumMenuPlugin.notifications.Send("Start Meeting", "You can only report bodies of players who have died in this round.");
 					return;
 				}
 
 				if(!DoesDeadBodyExist(target.PlayerId))
 				{
-					SuperSkidMenuPlugin.notifications.Send("Start Meeting", "Unable to find a dead body for this player, you can only report a player's body if they have died this round and their body has not dissolved.");
+					PalladiumMenuPlugin.notifications.Send("Start Meeting", "Unable to find a dead body for this player, you can only report a player's body if they have died this round and their body has not dissolved.");
 					return;
 				}
 			}
@@ -194,19 +194,19 @@ namespace SuperSkidMenu
 			bool hasAnticheat = IsAnticheatPresent();
 			if(hasAnticheat && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Shapeshift Player", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(hasAnticheat && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
+				PalladiumMenuPlugin.notifications.Send("Shapeshift Player", "The game must have started for this option to work.");
 				return;
 			}
 
 			if(hasAnticheat && ModuleManager.npiShim.Enabled)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Shapeshift Player", "This feature is unavailable.");
+				PalladiumMenuPlugin.notifications.Send("Shapeshift Player", "This feature is unavailable.");
 				return;
 			}
 
@@ -301,25 +301,25 @@ namespace SuperSkidMenu
 			if(AmongUsClient.Instance.AmHost)
 			{
 				AmongUsClient.Instance.KickPlayer(player.OwnerId, true);
-				SuperSkidMenuPlugin.notifications.Send("Kick Player", $"{player.Data.PlayerName} has been kicked from the game.", 5);
+				PalladiumMenuPlugin.notifications.Send("Kick Player", $"{player.Data.PlayerName} has been kicked from the game.", 5);
 				return;
 			}
 
 			if(player.OwnerId == AmongUsClient.Instance.HostId)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Kick Player", "You are not able to kick out the host of the lobby.");
+				PalladiumMenuPlugin.notifications.Send("Kick Player", "You are not able to kick out the host of the lobby.");
 				return;
 			}
 
 			if(ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Kick Player", "The game must have started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Kick Player", "The game must have started in order for this feature to work.");
 				return;
 			}
 
 			if(!IsAnticheatPresent())
 			{
-				SuperSkidMenuPlugin.notifications.Send("Kick Player", "This feature only works in server-authoritative lobbies.");
+				PalladiumMenuPlugin.notifications.Send("Kick Player", "This feature only works in server-authoritative lobbies.");
 				return;
 			}
 
@@ -341,20 +341,20 @@ namespace SuperSkidMenu
 			enterVent.Recycle();
 			bootFromVent.Recycle();
 
-			SuperSkidMenuPlugin.notifications.Send("Kick Player", $"{player.Data.PlayerName} has been kicked from the game.", 5);
+			PalladiumMenuPlugin.notifications.Send("Kick Player", $"{player.Data.PlayerName} has been kicked from the game.", 5);
 		}
 
 		public static void RevivePlayer(PlayerControl player)
 		{
 			if(!AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Revive", "You must be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Revive", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Revive", "The game must have started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Revive", "The game must have started in order for this feature to work.");
 				return;
 			}
 
@@ -419,13 +419,13 @@ namespace SuperSkidMenu
 
 			if(!AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Noclip", "You must be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Noclip", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Noclip", "The game must have started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Noclip", "The game must have started in order for this feature to work.");
 				return;
 			}
 
@@ -459,13 +459,13 @@ namespace SuperSkidMenu
 
 			if(!AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Set Level", "You must be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Set Level", "You must be the host of the lobby in order to use this feature.");
 				return;
 			}
 
 			if(AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Set Level", "The game must have started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Set Level", "The game must have started in order for this feature to work.");
 				return;
 			}
 

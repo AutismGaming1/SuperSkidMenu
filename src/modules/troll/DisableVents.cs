@@ -1,4 +1,4 @@
-﻿namespace SuperSkidMenu.modules.troll
+﻿namespace PalladiumMenu.modules.troll
 {
 	internal class DisableVents : Module
 	{

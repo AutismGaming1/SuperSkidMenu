@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui
+namespace PalladiumMenu.ui
 {
 	internal class NotificationManager : MonoBehaviour
 	{
@@ -160,7 +160,7 @@ namespace SuperSkidMenu.ui
 		// The time to live value for a notification should be five seconds if it's a success message, and ten seconds if it's a failure message
 		public void Send(string title, string message, float ttl = 10)
 		{
-			SuperSkidMenuPlugin.Log.LogMessage($"[Notification] [{title}] {message}");
+			PalladiumMenuPlugin.Log.LogMessage($"[Notification] [{title}] {message}");
 
 			if(DisableNotifications) return;
 

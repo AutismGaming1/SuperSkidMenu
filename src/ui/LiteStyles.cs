@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui
+namespace PalladiumMenu.ui
 {
 	// Flat, cached styles for Lite GUI mode. Everything here is built once per theme/scale change and
 	// uses 1x1 solid textures instead of rounded 9-sliced gradients, so opening the menu on weaker PCs

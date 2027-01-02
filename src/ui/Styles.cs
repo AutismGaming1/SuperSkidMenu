@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui
+namespace PalladiumMenu.ui
 {
 	public class Styles
 	{

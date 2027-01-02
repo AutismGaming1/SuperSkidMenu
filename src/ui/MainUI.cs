@@ -1,9 +1,9 @@
 ﻿using InnerNet;
-using SuperSkidMenu.ui.sections;
+using PalladiumMenu.ui.sections;
 using System;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui
+namespace PalladiumMenu.ui
 {
 	public class MainUI : MonoBehaviour
 	{
@@ -189,7 +189,7 @@ namespace SuperSkidMenu.ui
 			if(Input.GetKeyDown(KeyCode.F6))
 			{
 				System.Random random = new System.Random();
-				SuperSkidMenuPlugin.notifications.Send("Test", $"The quick brown fox jumps over the lazy dog. {random.Next(0, 100)}");
+				PalladiumMenuPlugin.notifications.Send("Test", $"The quick brown fox jumps over the lazy dog. {random.Next(0, 100)}");
 			}
 
 			if(!visible) return;
@@ -223,7 +223,7 @@ namespace SuperSkidMenu.ui
 
 			// Desktop builds keep the original behavior (hidden until Insert is pressed).
 			// On Android there is no Insert key, so the menu opens automatically, is scaled
-			// for phone screens and can be toggled back with a 3-finger tap or the floating S button.
+			// for phone screens and can be toggled back with a 3-finger tap or the floating P button.
 			if(!MobilePlatform) return;
 
 			visible = true;
@@ -316,13 +316,13 @@ namespace SuperSkidMenu.ui
 
 			Styles.ApplySkin();
 
-			// Floating S button is always available on Android (both when the menu is
+			// Floating P button is always available on Android (both when the menu is
 			// open and when it is hidden), so users never depend on a keyboard shortcut.
 			if(MobilePlatform)
 			{
 				float buttonSize = Mathf.Clamp(Screen.height * 0.075f, 52f, 84f);
 				Rect buttonRect = new Rect(18f, 18f, buttonSize, buttonSize);
-				if(GUI.Button(buttonRect, "S", Styles.FloatingButton))
+				if(GUI.Button(buttonRect, "P", Styles.FloatingButton))
 				{
 					ToggleVisibility();
 				}
@@ -443,9 +443,9 @@ namespace SuperSkidMenu.ui
 			Rect footer = new Rect(FooterPosition.x, FooterPosition.y, FooterSize.x, FooterSize.y);
 			GUI.Box(footer, GUIContent.none, LiteStyles.Footer);
 
-			string hint = MobilePlatform ? "S button / 3-finger tap · toggle menu" : $"{menuKey} · toggle menu";
+			string hint = MobilePlatform ? "P button / 3-finger tap · toggle menu" : $"{menuKey} · toggle menu";
 			GUI.Label(new Rect(footer.x, footer.y, footer.width * 0.55f, footer.height), "LITE · " + hint, LiteStyles.FooterText);
-			GUI.Label(new Rect(footer.x + footer.width * 0.45f, footer.y, footer.width * 0.55f, footer.height), "config: " + SuperSkidMenuPlugin.config.currentConfig, LiteStyles.FooterTextRight);
+			GUI.Label(new Rect(footer.x + footer.width * 0.45f, footer.y, footer.width * 0.55f, footer.height), "config: " + PalladiumMenuPlugin.config.currentConfig, LiteStyles.FooterTextRight);
 		}
 
 		private void RenderHeader(Rect windowRect, float s)
@@ -455,7 +455,7 @@ namespace SuperSkidMenu.ui
 			// Brand mark
 			Rect markRect = new Rect(windowRect.x + 18 * s, windowRect.y + 15 * s, 34 * s, 34 * s);
 			GUI.Box(markRect, GUIContent.none, Styles.BrandMark);
-			GUI.Label(markRect, "S", Styles.BrandMarkText);
+			GUI.Label(markRect, "P", Styles.BrandMarkText);
 
 			// Title + version pill + subtitle
 			string title = MyPluginInfo.PLUGIN_NAME;
@@ -553,12 +553,12 @@ namespace SuperSkidMenu.ui
 			style.alignment = TextAnchor.MiddleLeft;
 			style.clipping = TextClipping.Clip;
 
-			string hint = MobilePlatform ? "S button / 3-finger tap  ·  toggle menu" : $"{menuKey}  ·  toggle menu";
+			string hint = MobilePlatform ? "P button / 3-finger tap  ·  toggle menu" : $"{menuKey}  ·  toggle menu";
 			GUI.Label(new Rect(footer.x + 20 * s, footer.y + 4 * s, footer.width * 0.55f, footer.height - 4 * s), hint, style);
 
 			GUIStyle rightStyle = new GUIStyle(style);
 			rightStyle.alignment = TextAnchor.MiddleRight;
-			string configText = $"config: {SuperSkidMenuPlugin.config.currentConfig}";
+			string configText = $"config: {PalladiumMenuPlugin.config.currentConfig}";
 			GUI.Label(new Rect(footer.x + footer.width * 0.4f, footer.y + 4 * s, footer.width * 0.6f - 20 * s, footer.height - 4 * s), configText, rightStyle);
 		}
 
@@ -656,7 +656,7 @@ namespace SuperSkidMenu.ui
 				PrimaryColor = Styles.primaryColor,
 				MenuOpacity = Styles.menuOpacity,
 				UiScale = scale,
-				DisableNotifications = SuperSkidMenuPlugin.notifications.DisableNotifications,
+				DisableNotifications = PalladiumMenuPlugin.notifications.DisableNotifications,
 				LiteMode = Styles.liteMode
 			};
 		}
@@ -667,13 +667,13 @@ namespace SuperSkidMenu.ui
 
 			if(configData.MenuKey != KeyCode.None)
 			{
-				SuperSkidMenuPlugin.mainUI.menuKey = configData.MenuKey;
+				PalladiumMenuPlugin.mainUI.menuKey = configData.MenuKey;
 			}
 
 			Styles.primaryColor = (Styles.UIColors)Math.Clamp((int)configData.PrimaryColor, 0, Styles.ColorValues.Count - 1);
 			Styles.menuOpacity = Mathf.Clamp(configData.MenuOpacity, 0.0f, 1.0f);
 			scale = Mathf.Clamp(configData.UiScale, 0.5f, 2.0f);
-			SuperSkidMenuPlugin.notifications.DisableNotifications = configData.DisableNotifications;
+			PalladiumMenuPlugin.notifications.DisableNotifications = configData.DisableNotifications;
 			Styles.SetLiteMode(configData.LiteMode);
 		}
 	}

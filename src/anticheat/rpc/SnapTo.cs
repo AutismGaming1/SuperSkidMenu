@@ -1,7 +1,7 @@
 ﻿using Hazel;
 using System;
 
-namespace SuperSkidMenu.anticheat.rpc
+namespace PalladiumMenu.anticheat.rpc
 {
 	internal class SnapTo : RpcCheck
 	{

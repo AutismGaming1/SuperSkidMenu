@@ -1,6 +1,6 @@
-# SuperSkidMenu
+# Palladium Menu
 
-SuperSkidMenu is an Among Us mod menu built with [BepInEx](https://github.com/BepInEx/BepInEx) for IL2CPP. It combines host tools, quality-of-life tweaks, visual overrides, protections and an anticheat in a redesigned, modern interface.
+Palladium Menu is an Among Us mod menu built with [BepInEx](https://github.com/BepInEx/BepInEx) for IL2CPP. It combines host tools, quality-of-life tweaks, visual overrides, protections and an anticheat in a redesigned, modern interface.
 
 It is a community fork of **Hydra**, the classic Among Us mod menu originally created by **MrDiamond64**, rebuilt with a new UI and extended with networked clone tools.
 
@@ -33,20 +33,20 @@ It is a community fork of **Hydra**, the classic Among Us mod menu originally cr
 - **Players** — inspect players, teleport, murder, copy avatar, reports, votes, kicks, game-option modifiers, color/level changes
 - **Movement** — noclip, speed modifier, teleport locations
 - **Visual** — fullbright, ghosts, ghost chat, anonymous/realtime votes, Hide & Seek animation skips
-- **Chat** — send emojis and custom messages to the lobby: in server-authoritative lobbies emojis are sent as safe Unicode text (rendered as EmojiOne sprites for SuperSkidMenu users), while host-authoritative / Modded Protocol (+25) lobbies send real emoji sprites visible to all clients
+- **Chat** — send emojis and custom messages to the lobby: in server-authoritative lobbies emojis are sent as safe Unicode text (rendered as EmojiOne sprites for Palladium Menu users), while host-authoritative / Modded Protocol (+25) lobbies send real emoji sprites visible to all clients
 - **Protections** — anti-crash, anti-overload, anti-kick, DTLS enforcement, server update filters
-- **Anticheat** — SuperSkidMenu Anticheat: configurable RPC checks, spoofed-platform detection, notifications and punishments
+- **Anticheat** — Palladium Menu Anticheat: configurable RPC checks, spoofed-platform detection, notifications and punishments
 - **Spoofer** — version, level and platform spoofing
 - **Menu** — theme, opacity, scale, configs and eject
 
 ## Installation
 
 1. Install **BepInEx 6 (IL2CPP)** into your Among Us folder (the folder containing `Among Us.exe` and `GameAssembly.dll`). See the [BepInEx installation guide](https://docs.bepinex.dev/) if you need help.
-2. Download `SuperSkidMenu.dll` from the [Releases](https://github.com/AutismGaming1/SuperSkidMenu/releases) page or build it from source (see below).
-3. Copy `SuperSkidMenu.dll` into `Among Us/BepInEx/plugins/`.
-4. Launch Among Us. A terminal window will open while BepInEx loads; the SuperSkidMenu window can then be opened with `Insert` (or the on-screen **S** button on Android).
+2. Download `PalladiumMenu.dll` from the [Releases](https://github.com/AutismGaming1/PalladiumMenu/releases) page or build it from source (see below).
+3. Copy `PalladiumMenu.dll` into `Among Us/BepInEx/plugins/`.
+4. Launch Among Us. A terminal window will open while BepInEx loads; the Palladium Menu window can then be opened with `Insert` (or the on-screen **P** button on Android).
 
-Configs are stored in `BepInEx/config/SuperSkidMenu/SuperSkidMenu.json`.
+Configs are stored in `BepInEx/config/PalladiumMenu/PalladiumMenu.json`.
 
 ## Usage
 
@@ -67,27 +67,27 @@ Configs are stored in `BepInEx/config/SuperSkidMenu/SuperSkidMenu.json`.
 
 Requirements:
 - .NET SDK 6.0 or newer
-- Among Us Steam game libs matching the version referenced in `src/SuperSkidMenu.csproj` (`AmongUs.GameLibs.Steam`)
+- Among Us Steam game libs matching the version referenced in `src/PalladiumMenu.csproj` (`AmongUs.GameLibs.Steam`)
 
 ```powershell
-git clone https://github.com/AutismGaming1/SuperSkidMenu.git
-cd SuperSkidMenu
-dotnet build SuperSkidMenu.sln -c Release
+git clone https://github.com/AutismGaming1/PalladiumMenu.git
+cd PalladiumMenu
+dotnet build PalladiumMenu.sln -c Release
 ```
 
-The built plugin is placed at `src/bin/Release/net6.0/SuperSkidMenu.dll`. If your Among Us version differs, update the `AmongUs.GameLibs.Steam` package version in `src/SuperSkidMenu.csproj` and rebuild.
+The built plugin is placed at `src/bin/Release/net6.0/PalladiumMenu.dll`. If your Among Us version differs, update the `AmongUs.GameLibs.Steam` package version in `src/PalladiumMenu.csproj` and rebuild.
 
 ## Credits
 
-- **MrDiamond64** — creator of the original **Hydra** mod menu, which SuperSkidMenu is forked from.
-- **Kawasaki** — creator of the mod menu where the **Nullstorm** feature originated; Nullstorm in SuperSkidMenu was taken from his menu.
-- **DeepSeek V4.1 Flash 1214** - AI used in the process of making UI re-design, self clone feature, and porting Nullstorm to SuperSkidMenu.
+- **MrDiamond64** — creator of the original **Hydra** mod menu, which Palladium Menu is forked from.
+- **Kawasaki** — creator of the mod menu where the **Nullstorm** feature originated; Nullstorm in Palladium Menu was taken from his menu.
+- **DeepSeek V4.1 Flash 1214** - AI used in the process of making UI re-design, self clone feature, and porting Nullstorm to Palladium Menu.
 
 ## Disclaimer
 
-SuperSkidMenu is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials referenced are property of Innersloth LLC. © Innersloth LLC.
+Palladium Menu is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials referenced are property of Innersloth LLC. © Innersloth LLC.
 
-Use the menu responsibly: prefer private lobbies with consenting friends, and follow the Innersloth Code of Conduct. Abusing mods in public lobbies may result in sanctions against your Among Us account. You use SuperSkidMenu at your own risk.
+Use the menu responsibly: prefer private lobbies with consenting friends, and follow the Innersloth Code of Conduct. Abusing mods in public lobbies may result in sanctions against your Among Us account. You use Palladium Menu at your own risk.
 
 ## License
 

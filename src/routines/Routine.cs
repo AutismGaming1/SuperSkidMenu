@@ -1,10 +1,10 @@
-﻿using SuperSkidMenu.features;
+﻿using PalladiumMenu.features;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text.Json;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	public abstract class Routine : IFeature
 	{
@@ -64,7 +64,7 @@ namespace SuperSkidMenu.routines
 				PropertyInfo property = type.GetProperty(propertyName);
 				if(property == null)
 				{
-					SuperSkidMenuPlugin.Log.LogWarning($"Config has setting {propertyName} for routine {name} when this routine has no such setting");
+					PalladiumMenuPlugin.Log.LogWarning($"Config has setting {propertyName} for routine {name} when this routine has no such setting");
 					continue;
 				}
 

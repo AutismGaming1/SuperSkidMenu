@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	// Small 5x7 bitmap font used to lay clones out in the shape of text.
 	// Supports Latin letters, Russian Cyrillic letters (including Ё/Й/Щ/Ъ/Ы/Ь/Э/Ю/Я),
@@ -192,7 +192,7 @@ namespace SuperSkidMenu.routines
 					continue;
 				}
 
-				// Split long words into evenly sized chunks, e.g. SKIDMENU -> SKID + MENU
+				// Split long words into evenly sized chunks, e.g. PALLADIUM -> PALLA + DIUM
 				int chunks = (word.Length + MaxWordLength - 1) / MaxWordLength;
 				int chunkLength = word.Length / chunks;
 				int extra = word.Length % chunks;

@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.self
+namespace PalladiumMenu.modules.self
 {
 	internal class SpeedModifier : Module
 	{

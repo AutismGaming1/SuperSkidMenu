@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
 using Hazel;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 
-namespace SuperSkidMenu.modules.host
+namespace PalladiumMenu.modules.host
 {
 	internal class ExtendLobbyTimer : Module
 	{
@@ -46,7 +46,7 @@ namespace SuperSkidMenu.modules.host
 					extensionTime = reader.ReadPackedInt32();
 				}
 
-				SuperSkidMenuPlugin.Log.LogMessage($"Time remaining: {timeRemaining}, Extension Available: {extensionAvailable}, Host ID: {hostId}, Extension ID: {extensionId}, Extension Time: {extensionTime}");
+				PalladiumMenuPlugin.Log.LogMessage($"Time remaining: {timeRemaining}, Extension Available: {extensionAvailable}, Host ID: {hostId}, Extension ID: {extensionId}, Extension Time: {extensionTime}");
 				if(!extensionAvailable) return true;
 
 				BatchedMessage batch = new BatchedMessage();

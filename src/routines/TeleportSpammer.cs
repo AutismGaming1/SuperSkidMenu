@@ -1,8 +1,8 @@
-﻿using SuperSkidMenu.features;
+﻿using PalladiumMenu.features;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	public class TeleportSpammer : Routine, IMultiPlayerSpecificToggle, IGlobalPlayerToggle
 	{
@@ -72,7 +72,7 @@ namespace SuperSkidMenu.routines
 		{
 			if(PlayerControl.LocalPlayer == null || ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Teleport Spammer", "Teleport Spammer can only be used once the game has started.", 10);
+				PalladiumMenuPlugin.notifications.Send("Teleport Spammer", "Teleport Spammer can only be used once the game has started.", 10);
 				Enabled = false;
 				return;
 			}

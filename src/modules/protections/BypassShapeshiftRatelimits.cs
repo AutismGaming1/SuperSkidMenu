@@ -1,7 +1,7 @@
 ﻿using AmongUs.GameOptions;
 using InnerNet;
 
-namespace SuperSkidMenu.modules.protections
+namespace PalladiumMenu.modules.protections
 {
 	internal class BypassShapeshiftRatelimits : Module
 	{

@@ -1,9 +1,9 @@
 ﻿using AmongUs.GameOptions;
 using Hazel;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.network;
+using PalladiumMenu.modules;
+using PalladiumMenu.network;
 
-namespace SuperSkidMenu
+namespace PalladiumMenu
 {
 	internal class GameOptions
 	{
@@ -52,14 +52,14 @@ namespace SuperSkidMenu
 			{
 				GameLogicComponent component = GameManager.Instance.LogicComponents[i];
 
-				SuperSkidMenuPlugin.Log.LogMessage($"Found component {component.GetType()} at index {i}");
+				PalladiumMenuPlugin.Log.LogMessage($"Found component {component.GetType()} at index {i}");
 				if(component.GetType() != typeof(LogicOptions)) continue;
 
 				logicIndex = i;
 				break;
 			}
 
-			SuperSkidMenuPlugin.Log.LogMessage($"Found LogicOptions at index {logicIndex}");
+			PalladiumMenuPlugin.Log.LogMessage($"Found LogicOptions at index {logicIndex}");
 			return logicIndex;
 		}
 	}

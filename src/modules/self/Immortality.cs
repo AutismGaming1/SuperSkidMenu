@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using InnerNet;
 
-namespace SuperSkidMenu.modules.self
+namespace PalladiumMenu.modules.self
 {
 	internal class Immortality : Module
 	{
@@ -37,10 +37,10 @@ namespace SuperSkidMenu.modules.self
 			{
 				if(Instance.Enabled && ventId != CUSTOM_VENT_ID && (op == VentilationSystem.Operation.Enter || op == VentilationSystem.Operation.Exit || op == VentilationSystem.Operation.Move))
 				{
-					// SuperSkidMenuPlugin.Log.LogInfo($"Our client send VentilationSystem operation {op} for vent {ventId}. Resending Immortality RPC");
+					// PalladiumMenuPlugin.Log.LogInfo($"Our client send VentilationSystem operation {op} for vent {ventId}. Resending Immortality RPC");
 					// VentilationSystem.Update(VentilationSystem.Operation.Enter, CUSTOM_VENT_ID);
 
-					SuperSkidMenuPlugin.Log.LogInfo($"Our client sent VentilationSystem operation {op} for vent {ventId}, cancelling..");
+					PalladiumMenuPlugin.Log.LogInfo($"Our client sent VentilationSystem operation {op} for vent {ventId}, cancelling..");
 					return false;
 				}
 
@@ -52,7 +52,7 @@ namespace SuperSkidMenu.modules.self
 		{
 			if(!EventCoordinator.ShipNetObjects.Contains(obj.GetIl2CppType())) return;
 
-			SuperSkidMenuPlugin.Log.LogMessage($"A new instance of ShipStatus has spawned, sending the immortality RPC");
+			PalladiumMenuPlugin.Log.LogMessage($"A new instance of ShipStatus has spawned, sending the immortality RPC");
 			VentilationSystem.Update(VentilationSystem.Operation.Enter, CUSTOM_VENT_ID);
 		}
 
@@ -60,14 +60,14 @@ namespace SuperSkidMenu.modules.self
 		{
 			if(victim != PlayerControl.LocalPlayer) return;
 
-			SuperSkidMenuPlugin.notifications.Send("Immortality", $"{murderer.Data.PlayerName} attempted to kill you!", 5);
+			PalladiumMenuPlugin.notifications.Send("Immortality", $"{murderer.Data.PlayerName} attempted to kill you!", 5);
 		}
 
 		private void OnMeetingEnd()
 		{
 			if(PlayerControl.LocalPlayer.Data.IsDead) return;
 
-			SuperSkidMenuPlugin.Log.LogInfo("Meeting has ended, resending Immortality RPC to retain immortal status");
+			PalladiumMenuPlugin.Log.LogInfo("Meeting has ended, resending Immortality RPC to retain immortal status");
 			VentilationSystem.Update(VentilationSystem.Operation.Enter, CUSTOM_VENT_ID);
 		}
 
@@ -79,7 +79,7 @@ namespace SuperSkidMenu.modules.self
 
 			if(PlayerControl.LocalPlayer != null)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo("Immortality was enabled, sending a VentilationSystem update with operation Enter");
+				PalladiumMenuPlugin.Log.LogInfo("Immortality was enabled, sending a VentilationSystem update with operation Enter");
 				VentilationSystem.Update(VentilationSystem.Operation.Enter, CUSTOM_VENT_ID);
 			}
 		}
@@ -92,7 +92,7 @@ namespace SuperSkidMenu.modules.self
 
 			if(PlayerControl.LocalPlayer != null)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo("Immortality was disabled, sending a VentilationSystem update with operation Exit");
+				PalladiumMenuPlugin.Log.LogInfo("Immortality was disabled, sending a VentilationSystem update with operation Exit");
 				VentilationSystem.Update(VentilationSystem.Operation.Exit, CUSTOM_VENT_ID);
 			}
 		}

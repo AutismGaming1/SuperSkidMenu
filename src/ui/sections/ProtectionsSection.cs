@@ -1,7 +1,7 @@
-﻿using SuperSkidMenu.modules;
+﻿using PalladiumMenu.modules;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class ProtectionsSection : Section
 	{

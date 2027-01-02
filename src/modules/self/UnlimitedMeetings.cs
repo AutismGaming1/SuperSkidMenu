@@ -1,6 +1,6 @@
 ﻿using Il2CppInterop.Runtime;
 
-namespace SuperSkidMenu.modules.self
+namespace PalladiumMenu.modules.self
 {
 	internal class UnlimitedMeetings : Module
 	{

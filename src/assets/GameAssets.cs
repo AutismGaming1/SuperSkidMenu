@@ -1,7 +1,7 @@
 ﻿using AmongUs.GameOptions;
 using System.Collections.Generic;
 
-namespace SuperSkidMenu.assets
+namespace PalladiumMenu.assets
 {
 	internal class GameAssets
 	{

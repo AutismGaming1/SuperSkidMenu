@@ -1,8 +1,8 @@
 ﻿using AmongUs.GameOptions;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 
-namespace SuperSkidMenu.modules.troll
+namespace PalladiumMenu.modules.troll
 {
 	internal class Blackout : Module
 	{
@@ -22,7 +22,7 @@ namespace SuperSkidMenu.modules.troll
 		private void OnGameStart()
 		{
 			if(AmongUsClient.Instance.AmHost || method != BlackoutMethods.DespawnPlayerPhysics) return;
-			SuperSkidMenuPlugin.Log.LogMessage($"Using despawn PlayerPhysics blackout method");
+			PalladiumMenuPlugin.Log.LogMessage($"Using despawn PlayerPhysics blackout method");
 
 			BatchedMessage batch = new BatchedMessage(AmongUsClient.Instance.HostId);
 			batch.QueueDespawn(PlayerControl.LocalPlayer.MyPhysics);
@@ -40,7 +40,7 @@ namespace SuperSkidMenu.modules.troll
 		{
 			EventCoordinator.OnGameStart += OnGameStart;
 
-			SuperSkidMenuPlugin.notifications.Send("Blackout", "Blackout has been enabled. This will freeze all players on a black screen when the game starts.");
+			PalladiumMenuPlugin.notifications.Send("Blackout", "Blackout has been enabled. This will freeze all players on a black screen when the game starts.");
 		}
 
 		protected override void OnDisable()

@@ -1,10 +1,10 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
 using HarmonyLib;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 using System.Collections;
 using UnityEngine;
 
-namespace SuperSkidMenu.modules.roles
+namespace PalladiumMenu.modules.roles
 {
 	internal class NoPhantomAnimation : Module
 	{
@@ -53,12 +53,12 @@ namespace SuperSkidMenu.modules.roles
 			PhantomRole role = PlayerControl.LocalPlayer.Data.Role.TryCast<PhantomRole>();
 			if(role == null)
 			{
-				SuperSkidMenuPlugin.Log.LogWarning("Our player started the phantom animation when our role is not Phantom");
+				PalladiumMenuPlugin.Log.LogWarning("Our player started the phantom animation when our role is not Phantom");
 				yield break;
 			}
 
 			// We need to pause our NetTransform or our player will end up back to our old position once we move
-			SuperSkidMenuPlugin.Log.LogInfo($"Phantom vanish animation started, teleporting ourself to the void");
+			PalladiumMenuPlugin.Log.LogInfo($"Phantom vanish animation started, teleporting ourself to the void");
 			PlayerControl.LocalPlayer.NetTransform.SetPaused(true);
 			PlayerControl.LocalPlayer.NetTransform.sendQueue.Clear();
 			PlayerControl.LocalPlayer.NetTransform.ClearDirtyBits();
@@ -73,7 +73,7 @@ namespace SuperSkidMenu.modules.roles
 			// We have to use a hardcoded time here to account for ping differences, and for the little animation at the end of the vanish poof
 			yield return Effects.Wait(0.75f);
 
-			SuperSkidMenuPlugin.Log.LogInfo("Phantom vanish animation ended, unpausing our CustomNetworkTransform");
+			PalladiumMenuPlugin.Log.LogInfo("Phantom vanish animation ended, unpausing our CustomNetworkTransform");
 			PlayerControl.LocalPlayer.NetTransform.SetPaused(false);
 		}
 	}

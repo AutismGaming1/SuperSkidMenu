@@ -1,4 +1,4 @@
-﻿namespace SuperSkidMenu.modules.self
+﻿namespace PalladiumMenu.modules.self
 {
 	internal class NoLadderCooldown : Module
 	{

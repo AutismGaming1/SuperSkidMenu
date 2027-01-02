@@ -1,8 +1,8 @@
 ﻿using HarmonyLib;
-using SuperSkidMenu.assets;
+using PalladiumMenu.assets;
 using InnerNet;
 
-namespace SuperSkidMenu.anticheat
+namespace PalladiumMenu.anticheat
 {
 	internal class PlatformSpoofer
 	{

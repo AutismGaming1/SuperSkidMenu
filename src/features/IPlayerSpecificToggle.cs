@@ -1,4 +1,4 @@
-﻿namespace SuperSkidMenu.features
+﻿namespace PalladiumMenu.features
 {
 	internal interface IPlayerSpecificToggle
 	{

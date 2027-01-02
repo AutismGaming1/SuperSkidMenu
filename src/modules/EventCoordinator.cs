@@ -1,15 +1,15 @@
 ﻿using HarmonyLib;
 using Hazel;
-using SuperSkidMenu.assets;
-using SuperSkidMenu.network;
-using SuperSkidMenu.ui.sections;
+using PalladiumMenu.assets;
+using PalladiumMenu.network;
+using PalladiumMenu.ui.sections;
 using Il2CppInterop.Runtime;
 using InnerNet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SuperSkidMenu.modules
+namespace PalladiumMenu.modules
 {
 	internal class EventCoordinator
 	{
@@ -94,7 +94,7 @@ namespace SuperSkidMenu.modules
 		{
 			static void Prefix()
 			{
-				SuperSkidMenuPlugin.Log.LogInfo("[Disconnect Logger] Our player was disconnected from the lobby");
+				PalladiumMenuPlugin.Log.LogInfo("[Disconnect Logger] Our player was disconnected from the lobby");
 
 				HostSection.lobbyList.Clear();
 				HostSection.shipList.Clear();
@@ -126,7 +126,7 @@ namespace SuperSkidMenu.modules
 		{
 			static void Prefix(Minigame __instance)
 			{
-				SuperSkidMenuPlugin.Log.LogMessage($"Minigame of type {__instance.GetIl2CppType().Name} was opened");
+				PalladiumMenuPlugin.Log.LogMessage($"Minigame of type {__instance.GetIl2CppType().Name} was opened");
 
 				PublishEvent(OnOpenMinigame, __instance);
 			}
@@ -138,7 +138,7 @@ namespace SuperSkidMenu.modules
 		{
 			static void Postfix(Ladder __instance)
 			{
-				SuperSkidMenuPlugin.Log.LogMessage($"Ladder {__instance.Id} was used");
+				PalladiumMenuPlugin.Log.LogMessage($"Ladder {__instance.Id} was used");
 
 				PublishEvent(OnUseLadder, __instance.Destination);
 			}
@@ -154,7 +154,7 @@ namespace SuperSkidMenu.modules
 				ZiplineConsole console = __instance.lastUsedConsole;
 				if(console == null) return;
 
-				SuperSkidMenuPlugin.Log.LogMessage("Zipline " + (__instance.lastUsedConsole.atTop ? "at top" : "at bottom") + " was used");
+				PalladiumMenuPlugin.Log.LogMessage("Zipline " + (__instance.lastUsedConsole.atTop ? "at top" : "at bottom") + " was used");
 
 				PublishEvent(OnUseZipline, console);
 			}
@@ -171,13 +171,13 @@ namespace SuperSkidMenu.modules
 				if(clientData != null)
 				{
 					PlatformSpecificData platformData = clientData.PlatformData;
-					SuperSkidMenuPlugin.Log.LogMessage($"[PlayerLogger] {clientData.PlayerName} ({__instance.NetId}) joined on {GameAssets.GetPlatformName(platformData.Platform)}. Friendcode {clientData.FriendCode}, PUID {clientData.ProductUserId}");
+					PalladiumMenuPlugin.Log.LogMessage($"[PlayerLogger] {clientData.PlayerName} ({__instance.NetId}) joined on {GameAssets.GetPlatformName(platformData.Platform)}. Friendcode {clientData.FriendCode}, PUID {clientData.ProductUserId}");
 				}
 				else
 				{
 					// We should use NetworkedPlayerInfo::PlayerName instead of PlayerControl::name whenever possible to get the player's name
 					// however if the PlayerControl object has just spawned, then it is unlikely that a NetworkedPlayerInfo object has spawned yet
-					SuperSkidMenuPlugin.Log.LogMessage($"[PlayerLogger] {__instance.name} ({__instance.NetId}) joined.");
+					PalladiumMenuPlugin.Log.LogMessage($"[PlayerLogger] {__instance.name} ({__instance.NetId}) joined.");
 				}
 
 				PublishEvent(OnPlayerJoin, __instance, clientData);
@@ -191,7 +191,7 @@ namespace SuperSkidMenu.modules
 			{
 				if(data.Character == null || data.Character.Data == null) return;
 
-				SuperSkidMenuPlugin.Log.LogInfo($"[Disconnect Logger] {data.Character.Data.PlayerName} was disconnected with reason {reason}");
+				PalladiumMenuPlugin.Log.LogInfo($"[Disconnect Logger] {data.Character.Data.PlayerName} was disconnected with reason {reason}");
 
 				PublishEvent(OnPlayerDisconnect, data, reason);
 			}
@@ -242,17 +242,17 @@ namespace SuperSkidMenu.modules
 
 					if(!inOld && inNew)
 					{
-						SuperSkidMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} entered vent {newVent}");
+						PalladiumMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} entered vent {newVent}");
 						PublishEvent(OnPlayerEnterVent, player, newVent);
 					}
 					else if(inOld && !inNew)
 					{
-						SuperSkidMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} left vent {oldVent}");
+						PalladiumMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} left vent {oldVent}");
 						PublishEvent(OnPlayerExitVent, player, oldVent);
 					}
 					else if(oldVent != newVent)
 					{
-						SuperSkidMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} moved from vent {oldVent} to {newVent}");
+						PalladiumMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} moved from vent {oldVent} to {newVent}");
 						PublishEvent(OnPlayerMoveVent, player, oldVent, newVent);
 					}
 				}
@@ -384,7 +384,7 @@ namespace SuperSkidMenu.modules
 		{
 			static void Postfix(VoteBanSystem __instance, int srcClient, int clientId)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo($"[VotekickLogger] {srcClient} voted to kick out {clientId}");
+				PalladiumMenuPlugin.Log.LogInfo($"[VotekickLogger] {srcClient} voted to kick out {clientId}");
 
 				ClientData source = AmongUsClient.Instance.FindClientById(srcClient);
 				ClientData target = AmongUsClient.Instance.FindClientById(clientId);
@@ -394,7 +394,7 @@ namespace SuperSkidMenu.modules
 				{
 					int voteCount = Utilities.GetVotekickCount(__instance, clientId);
 
-					SuperSkidMenuPlugin.notifications.Send("Votekick Logger", $"{source.PlayerName} has voted to kick you out. ({voteCount}/{VotekickThreshold})");
+					PalladiumMenuPlugin.notifications.Send("Votekick Logger", $"{source.PlayerName} has voted to kick you out. ({voteCount}/{VotekickThreshold})");
 				}
 
 				PublishEvent(OnPlayerVotekick, source, target);
@@ -469,12 +469,12 @@ namespace SuperSkidMenu.modules
 
 				if(operation.HasFlag(HudOverrideSystemOperation.Sabotage))
 				{
-					SuperSkidMenuPlugin.Log.LogMessage($"HudOverride system was sabotaged");
+					PalladiumMenuPlugin.Log.LogMessage($"HudOverride system was sabotaged");
 					PublishEvent(OnHudOverrideSabotage);
 				}
 				else
 				{
-					SuperSkidMenuPlugin.Log.LogMessage($"HudOverride system was repaired");
+					PalladiumMenuPlugin.Log.LogMessage($"HudOverride system was repaired");
 					PublishEvent(OnHudOverrideRepair);
 				}
 			}
@@ -491,12 +491,12 @@ namespace SuperSkidMenu.modules
 
 				if(!wasActive && isActive)
 				{
-					SuperSkidMenuPlugin.Log.LogMessage($"HudOverride system was sabotaged");
+					PalladiumMenuPlugin.Log.LogMessage($"HudOverride system was sabotaged");
 					PublishEvent(OnHudOverrideSabotage);
 				}
 				else if(wasActive && !isActive)
 				{
-					SuperSkidMenuPlugin.Log.LogMessage($"HudOverride system was repaired");
+					PalladiumMenuPlugin.Log.LogMessage($"HudOverride system was repaired");
 					PublishEvent(OnHudOverrideRepair);
 				}
 			}

@@ -1,4 +1,4 @@
-﻿namespace SuperSkidMenu.ui
+﻿namespace PalladiumMenu.ui
 {
 	public class Notification
 	{

@@ -1,8 +1,8 @@
-﻿using SuperSkidMenu.modules;
+﻿using PalladiumMenu.modules;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class MovementSection : Section
 	{
@@ -42,7 +42,7 @@ namespace SuperSkidMenu.ui.sections
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Teleport", "This option can only be used inside of a game.");
+				PalladiumMenuPlugin.notifications.Send("Teleport", "This option can only be used inside of a game.");
 				return;
 			}
 

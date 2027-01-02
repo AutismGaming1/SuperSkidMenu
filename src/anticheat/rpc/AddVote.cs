@@ -2,7 +2,7 @@
 using InnerNet;
 using System;
 
-namespace SuperSkidMenu.anticheat.rpc
+namespace PalladiumMenu.anticheat.rpc
 {
 	internal class AddVote : RpcCheck
 	{
@@ -14,7 +14,7 @@ namespace SuperSkidMenu.anticheat.rpc
 			ClientData client = AmongUsClient.Instance.FindClientById(source);
 			if(client == null || client.Character == null)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo($"An unknown client id ({source}) attempted to votekick {target}");
+				PalladiumMenuPlugin.Log.LogInfo($"An unknown client id ({source}) attempted to votekick {target}");
 				return false;
 			}
 

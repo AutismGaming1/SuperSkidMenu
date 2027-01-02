@@ -1,4 +1,4 @@
-﻿namespace SuperSkidMenu.modules.misc
+﻿namespace PalladiumMenu.modules.misc
 {
 	internal class ChatLogger : Module
 	{
@@ -11,7 +11,7 @@
 		{
 			if(sender.Data == null) return;
 
-			SuperSkidMenuPlugin.Log.LogMessage($"[ChatLogger] {sender.Data.PlayerName}: {text}");
+			PalladiumMenuPlugin.Log.LogMessage($"[ChatLogger] {sender.Data.PlayerName}: {text}");
 		}
 
 		protected override void OnEnable()

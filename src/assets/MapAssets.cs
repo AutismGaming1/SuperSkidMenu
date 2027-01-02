@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace SuperSkidMenu.assets
+namespace PalladiumMenu.assets
 {
 	internal class MapAssets
 	{

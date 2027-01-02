@@ -1,9 +1,9 @@
-﻿using SuperSkidMenu.assets;
-using SuperSkidMenu.modules;
+﻿using PalladiumMenu.assets;
+using PalladiumMenu.modules;
 using System;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class SpooferSection : Section
 	{
@@ -53,7 +53,7 @@ namespace SuperSkidMenu.ui.sections
 			if(Controls.PrimaryButton("Send Level Update"))
 			{
 				PlayerControl.LocalPlayer.RpcSetLevel(ModuleManager.spoofLevel.SpoofedLevel - 1);
-				SuperSkidMenuPlugin.notifications.Send("Level Updater", $"Your level has been changed to {ModuleManager.spoofLevel.SpoofedLevel}", 5);
+				PalladiumMenuPlugin.notifications.Send("Level Updater", $"Your level has been changed to {ModuleManager.spoofLevel.SpoofedLevel}", 5);
 			}
 
 			Controls.Subheader("Platform Spoofer");

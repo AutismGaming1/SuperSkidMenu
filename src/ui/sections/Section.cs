@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal abstract class Section
 	{

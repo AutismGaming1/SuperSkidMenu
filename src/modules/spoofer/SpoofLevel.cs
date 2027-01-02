@@ -1,7 +1,7 @@
 ﻿using AmongUs.Data;
 using HarmonyLib;
 
-namespace SuperSkidMenu.modules.spoofer
+namespace PalladiumMenu.modules.spoofer
 {
 	internal class SpoofLevel : Module
 	{

@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
-    <AssemblyName>SuperSkidMenu</AssemblyName>
-    <Product>SuperSkidMenu</Product>
+    <AssemblyName>PalladiumMenu</AssemblyName>
+    <Product>Palladium Menu</Product>
     <Version>1.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
@@ -12,7 +12,8 @@
       https://nuget.bepinex.dev/v3/index.json;
       https://nuget.samboy.dev/v3/index.json
     </RestoreAdditionalProjectSources>
-    <RootNamespace>SuperSkidMenu</RootNamespace>
+    <RootNamespace>PalladiumMenu</RootNamespace>
+    <BepInExPluginGuid>com.autismgaming.palladiummenu</BepInExPluginGuid>
     <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
   </PropertyGroup>
 

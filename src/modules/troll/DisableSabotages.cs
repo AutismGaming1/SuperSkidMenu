@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.troll
+namespace PalladiumMenu.modules.troll
 {
 	internal class DisableSabotages : Module
 	{
@@ -37,14 +37,14 @@ namespace SuperSkidMenu.modules.troll
 			{
 				if(!Instance.Enabled || AmongUsClient.Instance.AmHost || __instance.Timer > Instance.MINIMUM_TIMER_DURATION || MeetingHud.Instance) return;
 
-				SuperSkidMenuPlugin.Log.LogMessage($"Sabotage cooldown has depleted to {__instance.Timer}, sending Sabotage system update");
+				PalladiumMenuPlugin.Log.LogMessage($"Sabotage cooldown has depleted to {__instance.Timer}, sending Sabotage system update");
 				ShipStatus.Instance.RpcUpdateSystem(SystemTypes.Sabotage, Instance.INVALID_SYSTEM_TYPE);
 			}
 		}
 
 		private void OnMeetingEnd()
 		{
-			SuperSkidMenuPlugin.Log.LogMessage($"Meeting has ended, sending Sabotage system update");
+			PalladiumMenuPlugin.Log.LogMessage($"Meeting has ended, sending Sabotage system update");
 			ShipStatus.Instance.RpcUpdateSystem(SystemTypes.Sabotage, Instance.INVALID_SYSTEM_TYPE);
 		}
 

@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.roles
+namespace PalladiumMenu.modules.roles
 {
 	internal class NoShapeshiftAnimation : Module
 	{

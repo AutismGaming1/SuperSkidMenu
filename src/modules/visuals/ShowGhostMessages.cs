@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace SuperSkidMenu.modules.visuals
+namespace PalladiumMenu.modules.visuals
 {
 	internal class ShowGhostMessages : Module
 	{

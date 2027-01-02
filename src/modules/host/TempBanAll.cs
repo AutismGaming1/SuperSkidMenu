@@ -1,13 +1,13 @@
 ﻿using AmongUs.GameOptions;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using HarmonyLib;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 using InnerNet;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace SuperSkidMenu.modules.host
+namespace PalladiumMenu.modules.host
 {
 	internal class TempBanAll : Module
 	{
@@ -146,7 +146,7 @@ namespace SuperSkidMenu.modules.host
 
 			if(AmongUsClient.Instance.NetworkMode != NetworkModes.LocalGame && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Temp Ban All", "You need to be the host of the lobby in order to use this feature.");
+				PalladiumMenuPlugin.notifications.Send("Temp Ban All", "You need to be the host of the lobby in order to use this feature.");
 				Enabled = false;
 				return;
 			}

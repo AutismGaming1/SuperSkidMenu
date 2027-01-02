@@ -2,18 +2,18 @@
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
-using SuperSkidMenu.assets;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.routines;
-using SuperSkidMenu.ui;
+using PalladiumMenu.assets;
+using PalladiumMenu.modules;
+using PalladiumMenu.routines;
+using PalladiumMenu.ui;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu;
+namespace PalladiumMenu;
 
-[BepInPlugin("com.autismgaming.superskidmenu", "SuperSkidMenu", "1.1")]
+[BepInPlugin("com.autismgaming.palladiummenu", "Palladium Menu", "1.1")]
 [BepInProcess("Among Us.exe")]
-internal class SuperSkidMenuPlugin : BasePlugin
+internal class PalladiumMenuPlugin : BasePlugin
 {
 	internal static new ManualLogSource Log;
 	private static readonly Harmony harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
@@ -39,7 +39,7 @@ internal class SuperSkidMenuPlugin : BasePlugin
 		}
 		catch
 		{
-			notifications.Send("Fatal Error", "Harmony patches failed to load, you are likely using an unsupported version. Check https://github.com/AutismGaming1/SuperSkidMenu for more information.", 9999);
+			notifications.Send("Fatal Error", "Harmony patches failed to load, you are likely using an unsupported version. Check https://github.com/AutismGaming1/PalladiumMenu for more information.", 9999);
 			throw;
 		}
 
@@ -59,11 +59,11 @@ internal class SuperSkidMenuPlugin : BasePlugin
 		System.Collections.Generic.List<System.Type> allTypes = new System.Collections.Generic.List<System.Type>();
 		try
 		{
-			allTypes.AddRange(typeof(SuperSkidMenuPlugin).Assembly.GetTypes());
+			allTypes.AddRange(typeof(PalladiumMenuPlugin).Assembly.GetTypes());
 		}
 		catch(System.Reflection.ReflectionTypeLoadException e)
 		{
-			Log.LogError($"Some SuperSkidMenu types failed to load on this platform: {e.Message}");
+			Log.LogError($"Some Palladium Menu types failed to load on this platform: {e.Message}");
 			foreach(System.Type loadedType in e.Types)
 			{
 				if(loadedType != null) allTypes.Add(loadedType);

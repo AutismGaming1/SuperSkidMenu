@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace SuperSkidMenu.modules.protections
+namespace PalladiumMenu.modules.protections
 {
 	internal class AntiCrash : Module
 	{
@@ -28,7 +28,7 @@ namespace SuperSkidMenu.modules.protections
 				// GameManager::GameHasStarted is set to true after the intro cutscene, when the game has fully loaded
 				if(!Instance.Enabled || GameManager.Instance.GameHasStarted) return true;
 
-				SuperSkidMenuPlugin.notifications.Send("Protections Alert", $"{__instance.Data.PlayerName} attempted to use a lobby crash exploit!");
+				PalladiumMenuPlugin.notifications.Send("Protections Alert", $"{__instance.Data.PlayerName} attempted to use a lobby crash exploit!");
 				return false;
 			}
 		}

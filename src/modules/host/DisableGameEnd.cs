@@ -1,9 +1,9 @@
 ﻿using AmongUs.GameOptions;
 using HarmonyLib;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 using InnerNet;
 
-namespace SuperSkidMenu.modules.host
+namespace PalladiumMenu.modules.host
 {
 	internal class DisableGameEnd : Module
 	{
@@ -43,7 +43,7 @@ namespace SuperSkidMenu.modules.host
 		{
 			if(!ShouldDespawnGameManager) return;
 
-			SuperSkidMenuPlugin.Log.LogMessage($"Game has fully loaded, despawning GameManager");
+			PalladiumMenuPlugin.Log.LogMessage($"Game has fully loaded, despawning GameManager");
 			GameManager.Instance.Despawn();
 		}
 
@@ -51,7 +51,7 @@ namespace SuperSkidMenu.modules.host
 		{
 			if(netObject.SpawnId != (uint)SpawnType.GameManager || !ShouldDespawnGameManager) return;
 
-			SuperSkidMenuPlugin.Log.LogMessage($"A new instance of GameManager was spawned, despawning...");
+			PalladiumMenuPlugin.Log.LogMessage($"A new instance of GameManager was spawned, despawning...");
 			netObject.Despawn();
 		}
 
@@ -62,7 +62,7 @@ namespace SuperSkidMenu.modules.host
 
 			if(AmongUsClient.Instance != null && ShouldDespawnGameManager)
 			{
-				SuperSkidMenuPlugin.Log.LogMessage($"NoGameEnd was enabled in a Local lobby as non-host, despawning GameManager");
+				PalladiumMenuPlugin.Log.LogMessage($"NoGameEnd was enabled in a Local lobby as non-host, despawning GameManager");
 				GameManager.Instance.Despawn();
 			}
 		}
@@ -75,7 +75,7 @@ namespace SuperSkidMenu.modules.host
 			// Even after respawning in an instance of GameManager, the game remains in a buggy state
 			if(AmongUsClient.Instance != null && GameManager.Instance == null && !AmongUsClient.Instance.AmHost && AmongUsClient.Instance.NetworkMode == NetworkModes.LocalGame)
 			{
-				SuperSkidMenuPlugin.Log.LogMessage($"NoGameEnd was disabled in a Local lobby as non-host, respawning GameManager");
+				PalladiumMenuPlugin.Log.LogMessage($"NoGameEnd was disabled in a Local lobby as non-host, respawning GameManager");
 				IGameOptions cloneOptions = GameOptions.CreateCloneOptions(GameManager.Instance.LogicOptions.currentGameOptions);
 
 				GameManager netObjParent = GameManagerCreator.CreateGameManager(GameOptionsManager.Instance.CurrentGameOptions.GameMode);

@@ -1,7 +1,7 @@
 ﻿using AmongUs.Data.Player;
 using HarmonyLib;
 
-namespace SuperSkidMenu.modules.self
+namespace PalladiumMenu.modules.self
 {
 	internal class UpdateStatsFreeplay : Module
 	{

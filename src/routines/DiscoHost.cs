@@ -1,10 +1,10 @@
-﻿using SuperSkidMenu.features;
-using SuperSkidMenu.network;
+﻿using PalladiumMenu.features;
+using PalladiumMenu.network;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	public class DiscoHostRoutine : Routine, IMultiPlayerSpecificToggle, IGlobalPlayerToggle
 	{
@@ -99,14 +99,14 @@ namespace SuperSkidMenu.routines
 		{
 			if(PlayerControl.LocalPlayer == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Disco Party", "Disco Party can only be used inside of a game.", 10);
+				PalladiumMenuPlugin.notifications.Send("Disco Party", "Disco Party can only be used inside of a game.", 10);
 				Enabled = false;
 				return;
 			}
 
 			if(Utilities.IsAnticheatPresent() && !AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Disco Party", "Disco Party can only be used if you are the host of the lobby.", 10);
+				PalladiumMenuPlugin.notifications.Send("Disco Party", "Disco Party can only be used if you are the host of the lobby.", 10);
 				Enabled = false;
 				return;
 			}

@@ -1,9 +1,9 @@
 ﻿using AmongUs.GameOptions;
-using SuperSkidMenu.modules;
-using SuperSkidMenu.network;
+using PalladiumMenu.modules;
+using PalladiumMenu.network;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	public class GlitterBomb : Routine
 	{
@@ -33,7 +33,7 @@ namespace SuperSkidMenu.routines
 		{
 			if(target != PlayerControl.LocalPlayer) return;
 
-			SuperSkidMenuPlugin.notifications.Send("Glitter Bomb", "Glitter Bomb was disabled as you have been killed.", 10);
+			PalladiumMenuPlugin.notifications.Send("Glitter Bomb", "Glitter Bomb was disabled as you have been killed.", 10);
 			Enabled = false;
 		}
 
@@ -43,7 +43,7 @@ namespace SuperSkidMenu.routines
 
 			if(PlayerControl.LocalPlayer == null || PlayerControl.LocalPlayer.Data == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Glitter Bomb", "You must be inside of a game in order for this feature to work.", 10);
+				PalladiumMenuPlugin.notifications.Send("Glitter Bomb", "You must be inside of a game in order for this feature to work.", 10);
 				Enabled = false;
 				return;
 			}
@@ -56,7 +56,7 @@ namespace SuperSkidMenu.routines
 
 			if(!amPhantom && !canChangeRole)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Glitter Bomb", "You must be Phantom in order for this feature to work.", 10);
+				PalladiumMenuPlugin.notifications.Send("Glitter Bomb", "You must be Phantom in order for this feature to work.", 10);
 				Enabled = false;
 				return;
 			}

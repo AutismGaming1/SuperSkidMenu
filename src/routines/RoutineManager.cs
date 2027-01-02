@@ -1,10 +1,10 @@
-﻿using SuperSkidMenu.modules;
+﻿using PalladiumMenu.modules;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	internal class RoutineManager : MonoBehaviour
 	{
@@ -49,7 +49,7 @@ namespace SuperSkidMenu.routines
 			{
 				if(!routine.Enabled) continue;
 
-				SuperSkidMenuPlugin.notifications.Send(routine.name, $"{routine.name} was disabled as you left the game.", 10);
+				PalladiumMenuPlugin.notifications.Send(routine.name, $"{routine.name} was disabled as you left the game.", 10);
 				routine.Enabled = false;
 			}
 		}
@@ -60,7 +60,7 @@ namespace SuperSkidMenu.routines
 			{
 				if(!routine.Enabled) continue;
 
-				SuperSkidMenuPlugin.notifications.Send(routine.name, $"{routine.name} was disabled as the game has ended.", 10);
+				PalladiumMenuPlugin.notifications.Send(routine.name, $"{routine.name} was disabled as the game has ended.", 10);
 				routine.Enabled = false;
 			}
 		}
@@ -96,7 +96,7 @@ namespace SuperSkidMenu.routines
 				int routineIndex = Array.FindIndex(routineList, r => r.name == routineName);
 				if(routineIndex == -1)
 				{
-					SuperSkidMenuPlugin.Log.LogWarning($"Config has entry for routine {routineName} when there is no such routine");
+					PalladiumMenuPlugin.Log.LogWarning($"Config has entry for routine {routineName} when there is no such routine");
 					continue;
 				}
 

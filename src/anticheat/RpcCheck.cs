@@ -1,8 +1,8 @@
 ﻿using Hazel;
-using SuperSkidMenu.features;
+using PalladiumMenu.features;
 using System;
 
-namespace SuperSkidMenu.anticheat
+namespace PalladiumMenu.anticheat
 {
 	internal abstract class RpcCheck : IFeature
 	{

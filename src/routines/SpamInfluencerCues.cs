@@ -1,7 +1,7 @@
-﻿using SuperSkidMenu.network;
+﻿using PalladiumMenu.network;
 using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	internal class SpamInfluencerCues : Routine
 	{
@@ -48,7 +48,7 @@ namespace SuperSkidMenu.routines
 		{
 			if(PlayerControl.LocalPlayer == null || ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Spam Influencer Cues", "Spam Influencer Cues can only be used once the game has started.", 10);
+				PalladiumMenuPlugin.notifications.Send("Spam Influencer Cues", "Spam Influencer Cues can only be used once the game has started.", 10);
 				Enabled = false;
 				return;
 			}

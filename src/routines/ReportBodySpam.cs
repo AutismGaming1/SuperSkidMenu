@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace SuperSkidMenu.routines
+namespace PalladiumMenu.routines
 {
 	public class ReportBodySpam : Routine
 	{
@@ -31,14 +31,14 @@ namespace SuperSkidMenu.routines
 		{
 			if(PlayerControl.LocalPlayer == null || ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Report Body Spam", "Report Body Spam can only be used once the game has started.", 10);
+				PalladiumMenuPlugin.notifications.Send("Report Body Spam", "Report Body Spam can only be used once the game has started.", 10);
 				Enabled = false;
 				return;
 			}
 
 			if(!AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Report Body Spam", "Report Body Spam can only be used if you are the host of the lobby.", 10);
+				PalladiumMenuPlugin.notifications.Send("Report Body Spam", "Report Body Spam can only be used if you are the host of the lobby.", 10);
 				Enabled = false;
 				return;
 			}

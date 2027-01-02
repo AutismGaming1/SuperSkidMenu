@@ -1,6 +1,6 @@
 ﻿using Hazel;
 
-namespace SuperSkidMenu.anticheat.rpc
+namespace PalladiumMenu.anticheat.rpc
 {
 	internal class SetStartCounter : RpcCheck
 	{

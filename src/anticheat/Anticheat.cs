@@ -1,12 +1,12 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using HarmonyLib;
 using Hazel;
-using SuperSkidMenu.anticheat.gamedata;
-using SuperSkidMenu.anticheat.rpc;
+using PalladiumMenu.anticheat.gamedata;
+using PalladiumMenu.anticheat.rpc;
 using System;
 using System.Collections.Generic;
 
-namespace SuperSkidMenu.anticheat
+namespace PalladiumMenu.anticheat
 {
 	internal class Anticheat
 	{
@@ -141,12 +141,12 @@ namespace SuperSkidMenu.anticheat
 		{
 			// Sanity check, make sure that we are not flagging ourselves
 			// On servers without net object impersonation checks, it may be possible to send an invalid RPC on the behalf of the host
-			// which would result in SuperSkidMenu Anticheat flagging ourselves and banning us from our own lobby
+			// which would result in Palladium Menu Anticheat flagging ourselves and banning us from our own lobby
 			if(player == PlayerControl.LocalPlayer) return;
 
 			if(sendNotification)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Anticheat", reason, NotificationDuration);
+				PalladiumMenuPlugin.notifications.Send("Anticheat", reason, NotificationDuration);
 			}
 
 			if(AmongUsClient.Instance.AmHost && shouldPunish)
@@ -160,7 +160,7 @@ namespace SuperSkidMenu.anticheat
 		{
 			if(sendNotification)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Anticheat", reason, NotificationDuration);
+				PalladiumMenuPlugin.notifications.Send("Anticheat", reason, NotificationDuration);
 			}
 		}
 
@@ -173,7 +173,7 @@ namespace SuperSkidMenu.anticheat
 
 				case Punishments.Kick:
 				case Punishments.ErrorKick:
-					SuperSkidMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} was kicked by SuperSkidMenu Anticheat for hacking");
+					PalladiumMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} was kicked by Palladium Menu Anticheat for hacking");
 
 					// The vanilla anticheat prevents using the ErrorKick method if the game has not started yet
 					if(punishment == Punishments.Kick || AmongUsClient.Instance.GameState != InnerNet.InnerNetClient.GameStates.Started)
@@ -192,7 +192,7 @@ namespace SuperSkidMenu.anticheat
 					break;
 
 				case Punishments.Ban:
-					SuperSkidMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} was automatically banned by SuperSkidMenu Anticheat for hacking");
+					PalladiumMenuPlugin.Log.LogMessage($"{player.Data.PlayerName} was automatically banned by Palladium Menu Anticheat for hacking");
 					AmongUsClient.Instance.KickPlayer(player.OwnerId, true);
 					break;
 			}

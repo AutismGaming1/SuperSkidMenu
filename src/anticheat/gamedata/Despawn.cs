@@ -1,9 +1,9 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using Hazel;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 using InnerNet;
 
-namespace SuperSkidMenu.anticheat.gamedata
+namespace PalladiumMenu.anticheat.gamedata
 {
 	internal class Despawn : GameDataCheck
 	{

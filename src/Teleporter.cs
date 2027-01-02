@@ -1,9 +1,9 @@
 ﻿using Hazel;
-using SuperSkidMenu.network;
+using PalladiumMenu.network;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SuperSkidMenu
+namespace PalladiumMenu
 {
 	internal class Teleporter
 	{
@@ -183,7 +183,7 @@ namespace SuperSkidMenu
 		{
 			if(ShipStatus.Instance == null)
 			{
-				SuperSkidMenuPlugin.notifications.Send("Vent TP", "The game must have started in order for this feature to work.");
+				PalladiumMenuPlugin.notifications.Send("Vent TP", "The game must have started in order for this feature to work.");
 				return;
 			}
 

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace SuperSkidMenu.network
+namespace PalladiumMenu.network
 {
 	public enum OwnerIds
 	{

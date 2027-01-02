@@ -1,7 +1,7 @@
-﻿using SuperSkidMenu.anticheat;
+﻿using PalladiumMenu.anticheat;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class AnticheatSection : Section
 	{
@@ -10,7 +10,7 @@ namespace SuperSkidMenu.ui.sections
 		public override void Render()
 		{
 			Controls.Subheader("Detection");
-			Anticheat.Enabled = Controls.Toggle(Anticheat.Enabled, "Enable SuperSkidMenu Anticheat");
+			Anticheat.Enabled = Controls.Toggle(Anticheat.Enabled, "Enable Palladium Menu Anticheat");
 			Anticheat.CheckSpoofedPlatforms = Controls.Toggle(Anticheat.CheckSpoofedPlatforms, "Flag Spoofed Platform Data");
 
 			Controls.Subheader("Checked RPCs");

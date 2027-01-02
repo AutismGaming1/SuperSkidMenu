@@ -1,8 +1,8 @@
 ﻿using AmongUs.GameOptions;
-using SuperSkidMenu.modules;
+using PalladiumMenu.modules;
 using UnityEngine;
 
-namespace SuperSkidMenu.ui.sections
+namespace PalladiumMenu.ui.sections
 {
 	internal class RolesSection : Section
 	{
@@ -48,7 +48,7 @@ namespace SuperSkidMenu.ui.sections
 
 		public static void UpdateRole(RoleTypes role)
 		{
-			SuperSkidMenuPlugin.Log.LogInfo($"Updating role to {role}");
+			PalladiumMenuPlugin.Log.LogInfo($"Updating role to {role}");
 
 			bool isGhost = RoleManager.IsGhostRole(role);
 
@@ -61,11 +61,11 @@ namespace SuperSkidMenu.ui.sections
 
 			if(AmongUsClient.Instance.AmHost)
 			{
-				SuperSkidMenuPlugin.Log.LogInfo("Since we are host, we can send the SetRole RPC to sync the new role to the server");
+				PalladiumMenuPlugin.Log.LogInfo("Since we are host, we can send the SetRole RPC to sync the new role to the server");
 				PlayerControl.LocalPlayer.RpcSetRole(role, true);
 			}
 
-			SuperSkidMenuPlugin.notifications.Send("Update Role", $"Your role has been updated to {role}.");
+			PalladiumMenuPlugin.notifications.Send("Update Role", $"Your role has been updated to {role}.");
 		}
 	}
 }

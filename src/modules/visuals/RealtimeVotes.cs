@@ -1,9 +1,9 @@
-﻿using SuperSkidMenu.network;
+﻿using PalladiumMenu.network;
 using InnerNet;
 using System.Linq;
 using UnityEngine;
 
-namespace SuperSkidMenu.modules.visuals
+namespace PalladiumMenu.modules.visuals
 {
 	internal class RealtimeVotes : Module
 	{
